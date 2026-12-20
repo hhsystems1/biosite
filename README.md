@@ -1,4 +1,6 @@
-# HHS link-in-bio pages
+# biosite
+minisite for people to put into their bios
+
 
 One builder for HHS link-in-bio pages. React + Tailwind + motion, prerendered to `site/`.
 
