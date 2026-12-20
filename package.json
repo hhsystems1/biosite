@@ -1,0 +1,24 @@
+{
+  "name": "linkinbio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build --outDir dist/client && vite build --ssr src/entry-server.tsx --outDir dist/server && node prerender.mjs",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0",
+    "motion": "11.15.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.0.17",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "tailwindcss": "4.0.17",
+    "typescript": "5.6.3",
+    "vite": "5.4.11"
+  }
+}

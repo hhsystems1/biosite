@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@theme {
+  --color-mist: #a9b6cf;
+  --font-sans: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-display: "Big Shoulders Display", "Geist", ui-sans-serif, sans-serif;
+}
+html { background: #04060c; color: #fff; scroll-behavior: smooth; }
+body { overflow-x: hidden; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+.t-guide { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; background: #020c18; }
+
+/* names: a solid lit first line, a gradient second line */
+.name-a { background: linear-gradient(100deg, #e0f2fe 40%, #fff 50%, #e0f2fe 60%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #e0f2fe; animation: sweep 9s ease-in-out infinite; filter: drop-shadow(0 0 22px rgba(56,189,248,.35)); }
+.name-b { background: linear-gradient(180deg, var(--a, #7dd3fc), var(--a2, #7c3aed)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #38bdf8; filter: drop-shadow(0 0 22px rgba(37,99,235,.55)); }
+.gname-a { background: linear-gradient(100deg, #eaf6fc 40%, #fff 50%, #eaf6fc 60%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #eaf6fc; animation: sweep 9s ease-in-out infinite; filter: drop-shadow(0 0 22px rgba(111,211,255,.35)); }
+.gname-b { background: linear-gradient(180deg, var(--a, #6fd3ff), var(--a2, #1b78b8)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #2aa6dd; filter: drop-shadow(0 0 22px rgba(42,166,221,.55)); }
+@keyframes sweep { from { background-position: 100% 0 } to { background-position: 0 0 } }
+
+/* frosted glass */
+.glass { position: relative; background: linear-gradient(135deg, rgba(255,255,255,.11), rgba(255,255,255,.035) 42%, rgba(139,92,246,.07)); border: 1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 24px 60px -28px rgba(124,58,237,.6); }
+.gglass { position: relative; background: linear-gradient(140deg, rgba(255,255,255,.10), rgba(255,255,255,.035) 45%, rgba(42,166,221,.07)); border: 1px solid rgba(255,255,255,.13);
+  -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 28px 64px -30px rgba(0,0,0,.85), 0 20px 60px -34px rgba(42,166,221,.55); transition: border-color .2s ease, box-shadow .2s ease; }
+a.gglass:hover { border-color: rgba(111,211,255,.55); }
+.sheen, .gsheen { overflow: hidden; }
+.sheen::before, .gsheen::before { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.25) 48%, transparent 60%) -150% 0 / 250% 100% no-repeat; animation: sheen 7s ease-in-out infinite; }
+@keyframes sheen { 0%, 60% { background-position: 150% 0 } 100% { background-position: -150% 0 } }
+
+.btn-neon { background: linear-gradient(120deg, #4cc9ff, #3b82f6 55%, #7c3aed); color: #fff; text-shadow: 0 1px 2px rgba(2,16,36,.45); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 0 0 1px rgba(167,139,250,.55), 0 10px 40px -10px rgba(124,58,237,.85); transition: box-shadow .2s ease, transform .15s ease; }
+.btn-neon:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 0 0 1px rgba(221,214,254,.9), 0 12px 50px -8px rgba(139,92,246,1); }
+.btn-neon:active { transform: scale(.97); }
+
+/* the bio link lights up, and a drop of light falls from it into the phone */
+.bio-link { animation: linkglow 2.4s ease-in-out infinite; }
+@keyframes linkglow { 0%, 100% { background: rgba(56,189,248,.08); box-shadow: none } 50% { background: rgba(56,189,248,.18); box-shadow: 0 0 22px rgba(56,189,248,.6) } }
+.drop { animation: drop 2.4s ease-in infinite; }
+@keyframes drop { 0% { top: 0; opacity: 0 } 15% { opacity: 1 } 90% { opacity: 1 } 100% { top: 100%; opacity: 0 } }
+.caret { animation: caret 1s steps(1) infinite; color: #7dd3fc; }
+@keyframes caret { 50% { opacity: 0 } }
+
+/* water: rising bubbles and a slow light beam */
+.g-bub { animation: rise var(--d, 14s) linear var(--del, 0s) infinite; will-change: transform, opacity; }
+@keyframes rise { 0% { transform: translate3d(0,0,0); opacity: 0 } 12% { opacity: var(--o, .5) } 85% { opacity: var(--o, .5) } 100% { transform: translate3d(20px,-110vh,0); opacity: 0 } }
+.g-beam { animation: beam 7s ease-in-out infinite; }
+@keyframes beam { 0%, 100% { opacity: .6 } 50% { opacity: 1 } }
+
+/* lite page: painted stars, nothing moves */
+.stars { background-image: radial-gradient(1px 1px at 12% 22%, #cfe9ff 50%, transparent 51%), radial-gradient(1px 1px at 68% 14%, #9fd6ff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 41% 63%, #e0f2fe 50%, transparent 51%), radial-gradient(1px 1px at 84% 48%, #7dd3fc 50%, transparent 51%), radial-gradient(1px 1px at 23% 81%, #bae6fd 50%, transparent 51%), radial-gradient(2px 2px at 92% 86%, #38bdf8 50%, transparent 51%);
+  background-size: 260px 260px, 340px 340px, 420px 420px, 300px 300px, 380px 380px, 520px 520px; opacity: .6; }
+html.lite *, html.lite *::before, html.lite *::after { animation: none !important; transition: none !important; }
+html.lite .glass, html.lite .gglass { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(20,26,48,.9); }
+html.lite .gglass { background: rgba(6,34,58,.92); }
+html.lite { scroll-behavior: auto; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

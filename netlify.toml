@@ -1,0 +1,40 @@
+# HHS link-in-bio pages: landing page, builder and every customer's page.
+# Build: Vite (client + server) then prerender.mjs writes real HTML into site/.
+[build]
+  command = "npm run build"
+  publish = "site"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[images]
+  remote_images = ["https://img1\\.wsimg\\.com/isteam/ip/7651c147-a340-408a-bd12-b1dcf2b578ce/.*"]
+
+# Walk-in frames and cut-outs (Higgsfield uploads) and product renders, served same-origin
+[[redirects]]
+  from = "/m/:file"
+  to = "https://d2ol7oe51mr4n9.cloudfront.net/user_32HmnlrLmAdtc9VabobL9Kk51Ae/:file"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/r/:file"
+  to = "https://d8j0ntlcm91z4.cloudfront.net/user_32HmnlrLmAdtc9VabobL9Kk51Ae/:file"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(self)"
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://checkout.stripe.com; img-src 'self' data: blob: https:; media-src 'self' blob: https://d2ol7oe51mr4n9.cloudfront.net; font-src 'self' data: https:; style-src 'self' 'unsafe-inline' https:; script-src 'self' 'unsafe-inline' https://www.clarity.ms https://*.clarity.ms https://js.stripe.com https://www.googletagmanager.com https://connect.facebook.net; connect-src 'self' https://nominatim.openstreetmap.org https://*.clarity.ms https://c.bing.com https://api.stripe.com https://www.google-analytics.com https://www.facebook.com; frame-src https://player.vimeo.com https://js.stripe.com https://checkout.stripe.com https://www.youtube.com https://www.youtube-nocookie.com; upgrade-insecure-requests; block-all-mixed-content"
+
+[[headers]]
+  for = "/app/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
