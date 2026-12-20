@@ -9,6 +9,13 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 
 
 
+## Dec 20, 4:40 PM: pushed to hhsystems1/biosite (public)
+- Ask: Stephen made the repo as biosite and chose "Push it public".
+- Change: pushed the builder with the realistic phones on top of biosite's first commit, keeping its README line, MIT license and .gitignore (merged with ours). The repo stays public, so anyone can read and copy this code.
+- Next: Stephen links the Netlify project hhs-linkinbio (https://app.netlify.com/projects/hhs-linkinbio) to this repo, then the first build is checked on phone and desktop.
+- Credits: 0.
+- Link: https://github.com/hhsystems1/biosite
+
 ## Dec 20, 4:35 PM: phones look like real phones
 - Ask: Stephen: "need to get the phones looking more realistic and not look like posters on top of eachother".
 - Change: on the landing page, every phone now has a metal edge, a black bezel, side buttons, the camera island, a light glass glare and a soft shadow under it. The hero phone leans slightly in 3D on desktop (flat on phones). In the hero and the examples, the phone frame is drawn once and only its screen changes, so two phones no longer fade over each other. The screen recordings, stills, labels and dots all stay as they were.
