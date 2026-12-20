@@ -83,23 +83,61 @@ function PhoneVideo({ mp4, poster, active = true, onLoop }: { mp4: string; poste
       aria-hidden="true" tabIndex={-1} className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top" />
   );
 }
-function Phone({ src, p, label, className = "", active = true, onLoop }: { src: string; p: BioPage; label?: string; lite?: boolean; className?: string; active?: boolean; onLoop?: () => void }) {
+// A real-looking phone: metal edge, black bezel, side buttons, the camera island, a little glass glare
+// and a soft shadow under it. The frame is drawn once; rotators swap only what's on its screen,
+// so two phones never sit on top of each other.
+function PhoneFrame({ label, className = "", tilt = false, children }: { label: string; className?: string; tilt?: boolean; children: React.ReactNode }) {
+  return (
+    <div role="img" aria-label={label} className={`relative select-none ${tilt ? "[perspective:1600px]" : ""} ${className}`}>
+      <div className={`relative ${tilt ? "md:[transform:rotateY(-9deg)_rotateX(3deg)] md:[transform-style:preserve-3d]" : ""}`}>
+        <span aria-hidden="true" className="pointer-events-none absolute -bottom-7 left-[10%] right-[10%] h-10 rounded-[50%] bg-black/80 blur-2xl" />
+        <span aria-hidden="true" className="absolute -left-[3px] top-[17%] h-[5%] w-[4px] rounded-l-[2px] bg-gradient-to-r from-[#3a4050] to-[#7d8597]" />
+        <span aria-hidden="true" className="absolute -left-[3px] top-[25%] h-[9%] w-[4px] rounded-l-[2px] bg-gradient-to-r from-[#3a4050] to-[#7d8597]" />
+        <span aria-hidden="true" className="absolute -left-[3px] top-[36%] h-[9%] w-[4px] rounded-l-[2px] bg-gradient-to-r from-[#3a4050] to-[#7d8597]" />
+        <span aria-hidden="true" className="absolute -right-[3px] top-[28%] h-[13%] w-[4px] rounded-r-[2px] bg-gradient-to-l from-[#3a4050] to-[#7d8597]" />
+        <div className="relative rounded-[54px] bg-[linear-gradient(145deg,#b4bccb_0%,#4a5163_18%,#1b1f2a_48%,#3c4354_80%,#aab2c3_100%)] p-[3px] shadow-[0_60px_90px_-40px_rgba(0,0,0,.95),0_30px_120px_-50px_rgba(124,58,237,.6)]">
+          <div className="rounded-[51px] bg-[#040509] p-[10px] shadow-[inset_0_0_0_1px_rgba(255,255,255,.07),inset_0_1px_2px_rgba(255,255,255,.12)]">
+            <div className="relative aspect-[390/844] overflow-hidden rounded-[41px] bg-black">
+              {children}
+              <span aria-hidden="true" className="absolute left-1/2 top-[10px] z-20 h-[24px] w-[30%] -translate-x-1/2 rounded-full bg-black shadow-[inset_0_0_0_1px_rgba(255,255,255,.05)]" />
+              <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 rounded-[41px] bg-[linear-gradient(118deg,rgba(255,255,255,.13)_0%,rgba(255,255,255,.04)_26%,transparent_40%)]" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+// What's on the screen: the recording, or its still on slow phones, or the person's photo and name.
+function Screen({ src, p, active = true, onLoop }: { src: string; p: BioPage; active?: boolean; onLoop?: () => void }) {
   const lite = useLite();
   const vid = VIDEOS[src];
   const shot = vid?.poster || SHOTS[src];
+  return vid && !lite
+    ? <PhoneVideo mp4={vid.mp4} poster={vid.poster} active={active} onLoop={onLoop} />
+    : shot
+    ? <img src={shot} alt="" loading="lazy" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top" />
+    : <span className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_50%_35%,#1b2350,#04060c)] text-center">
+        <span><img src={p.portrait} alt="" className="mx-auto h-24 w-24 rounded-full object-cover ring-2 ring-sky-300/60" /><span className="mt-3 block font-display text-3xl font-black uppercase">{p.first}</span></span>
+      </span>;
+}
+function Phone({ src, p, label, className = "", active = true, onLoop, tilt = false }: { src: string; p: BioPage; label?: string; lite?: boolean; className?: string; active?: boolean; onLoop?: () => void; tilt?: boolean }) {
   return (
-    <div role="img" aria-label={label || `${p.first} ${p.last}'s page on a phone`} className={`relative select-none rounded-[44px] bg-[linear-gradient(160deg,#2a2f45,#0c0f1c)] p-[10px] shadow-[0_40px_90px_-30px_rgba(124,58,237,.8),inset_0_0_0_1px_rgba(255,255,255,.14)] ${className}`}>
-      <div className="relative aspect-[390/844] overflow-hidden rounded-[34px] bg-black">
-        {vid && !lite
-          ? <PhoneVideo mp4={vid.mp4} poster={vid.poster} active={active} onLoop={onLoop} />
-          : shot
-          ? <img src={shot} alt="" loading="lazy" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top" />
-          : <span className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_50%_35%,#1b2350,#04060c)] text-center">
-              <span><img src={p.portrait} alt="" className="mx-auto h-24 w-24 rounded-full object-cover ring-2 ring-sky-300/60" /><span className="mt-3 block font-display text-3xl font-black uppercase">{p.first}</span></span>
-            </span>}
-        <span aria-hidden="true" className="absolute left-1/2 top-2 h-[22px] w-[90px] -translate-x-1/2 rounded-full bg-black" />
-      </div>
-    </div>
+    <PhoneFrame label={label || `${p.first} ${p.last}'s page on a phone`} className={className} tilt={tilt}>
+      <Screen src={src} p={p} active={active} onLoop={onLoop} />
+    </PhoneFrame>
+  );
+}
+// One phone whose screen moves through several pages (the hero and the examples).
+function RotatingPhone({ items, i, label, onLoop, tilt = false }: { items: { src: string; p: BioPage }[]; i: number; label: string; onLoop?: () => void; tilt?: boolean }) {
+  return (
+    <PhoneFrame label={label} tilt={tilt}>
+      {items.map((x, n) => (
+        <div key={x.src} aria-hidden="true" className={`absolute inset-0 transition-opacity duration-700 ${n === i ? "opacity-100" : "opacity-0"}`}>
+          <Screen src={x.src} p={x.p} active={n === i} onLoop={n === i ? onLoop : undefined} />
+        </div>
+      ))}
+    </PhoneFrame>
   );
 }
 
@@ -169,11 +207,7 @@ function HeroPhones({ lite }: { lite: boolean }) {
       </div>
       <div aria-hidden="true" className="relative mx-auto h-12 w-[2px] bg-gradient-to-b from-sky-300 to-violet-500 shadow-[0_0_16px_rgba(56,189,248,.9)]"><span className="drop absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 rounded-full bg-sky-200 shadow-[0_0_14px_4px_rgba(56,189,248,.9)]" /></div>
       <div className="relative mx-auto w-[76%]">
-        {HERO.map((x, n) => (
-          <div key={x.src} aria-hidden={n !== i} className={`${n === 0 ? "relative" : "absolute inset-0"} transition-opacity duration-700 ${n === i ? "opacity-100" : "opacity-0"}`}>
-            <Phone src={x.src} p={x.p} active={n === i} onLoop={n === i && !lite ? next : undefined} label={`${x.name}'s link-in-bio page on a phone`} />
-          </div>
-        ))}
+        <RotatingPhone items={HERO} i={i} tilt onLoop={!lite ? next : undefined} label={`${h.name}'s link-in-bio page on a phone`} />
       </div>
     </div>
   );
@@ -323,11 +357,7 @@ function Examples({ lite }: { lite: boolean }) {
         </Fade>
         <Fade lite={lite}>
           <div className="relative mx-auto w-[74%] max-w-[320px]">
-            {EXAMPLES.map((x, n) => (
-              <div key={x.src} aria-hidden={n !== i} className={`${n === 0 ? "relative" : "absolute inset-0"} transition-opacity duration-700 ${n === i ? "opacity-100" : "opacity-0"}`}>
-                <Phone src={x.src} p={x.p} active={n === i} onLoop={n === i && !lite && !held ? () => setI((k) => (k + 1) % EXAMPLES.length) : undefined} label={`${x.p.first} ${x.p.last}'s page in the ${x.look} look`} />
-              </div>
-            ))}
+            <RotatingPhone items={EXAMPLES} i={i} onLoop={!lite && !held ? () => setI((k) => (k + 1) % EXAMPLES.length) : undefined} label={`${e.p.first} ${e.p.last}'s page in the ${e.look} look`} />
           </div>
           <p className="mt-5 text-center text-[16px] font-semibold" aria-live="polite">{e.p.first} {e.p.last} · {e.look}</p>
           <p className="mx-auto mt-1 max-w-[36ch] text-center text-[14px] text-mist">{e.line}</p>

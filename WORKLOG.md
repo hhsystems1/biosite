@@ -9,6 +9,12 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 
 
 
+## Dec 20, 4:35 PM: phones look like real phones
+- Ask: Stephen: "need to get the phones looking more realistic and not look like posters on top of eachother".
+- Change: on the landing page, every phone now has a metal edge, a black bezel, side buttons, the camera island, a light glass glare and a soft shadow under it. The hero phone leans slightly in 3D on desktop (flat on phones). In the hero and the examples, the phone frame is drawn once and only its screen changes, so two phones no longer fade over each other. The screen recordings, stills, labels and dots all stay as they were.
+- How: src/landing/Landing.tsx (new PhoneFrame, Screen and RotatingPhone; Phone now uses them). No packages installed; the first Netlify build is the check.
+- Credits: 0.
+
 ## Dec 20, 3:20 PM: moved into its own repo
 - Ask: Stephen: "make the link in bio land page its own repo that is our own product ... so i can give it a domain."
 - Change: copied apps/bio from hhsystems1/hhsdemos (branch link-bio-builder, commit 4011f2f, pull request 40) to the top of this repo, with its three functions (sign-ups, tracking, stats).
