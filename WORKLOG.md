@@ -21,6 +21,8 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
   - Real examples: the four pages now stand side by side on the planet edge, the middle one playing; tap a side one (or a dot) to bring it forward. On phones only the middle one shows, so nothing overlaps.
   - Space: sections roughly twice as tall in padding.
   - Moving between pages on the site (landing to a page, to the builder) now fades and slides softly in browsers that support it.
+- Checked on the preview at 1440 and 500 wide, then fixed: the planet edge now runs the full screen width (it was cut off at the sides), phones that aren't in front show their still instead of a black screen, and section gaps are a bit tighter so no screen sits empty while scrolling.
+- Preview: https://deploy-preview-1--hhs-linkinbio.netlify.app/ (pull request https://github.com/hhsystems1/biosite/pull/1, draft, not live).
 - Kept as they are: the Orbit and Guide looks (Stephen's and Shayne's pages), since those are the product people buy.
 - How: src/landing/Landing.tsx, src/index.css (l- classes), src/build/Builder.tsx (one button). Not built locally; Netlify's deploy preview is the check.
 - Credits: 0.
