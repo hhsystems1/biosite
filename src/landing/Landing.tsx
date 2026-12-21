@@ -193,7 +193,7 @@ function Quiet({ links }: { links: { href: string; label: string }[] }) {
   );
 }
 function Fade({ lite, className = "", children }: { lite: boolean; className?: string; children: React.ReactNode }) {
-  return <motion.div initial={lite ? false : { opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-12% 0px" }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }} className={className}>{children}</motion.div>;
+  return <motion.div initial={lite ? false : { opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-6% 0px" }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className={className}>{children}</motion.div>;
 }
 // A planet's glowing edge, drawn across a band of the section; pictures stand on it.
 function Arc({ top, height = 420 }: { top: string; height?: number }) {
@@ -305,7 +305,7 @@ function LookRow({ l, i, lite }: { l: (typeof LOOKS)[number]; i: number; lite: b
 }
 function Looks({ lite }: { lite: boolean }) {
   return (
-    <section id="looks" className="relative scroll-mt-16 px-5 py-24 md:py-40">
+    <section id="looks" className="relative scroll-mt-16 px-5 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
         <Fade lite={lite} className="mx-auto max-w-[640px] text-center">
           <Heading big center><Two a="Pick a" b="look" /></Heading>
@@ -323,7 +323,7 @@ function Looks({ lite }: { lite: boolean }) {
 function Does({ lite }: { lite: boolean }) {
   const rows: [string, number][] = [["Message me on WhatsApp", 31], ["Free guide", 18], ["Shop", 12]];
   return (
-    <section id="what" className="relative scroll-mt-16 px-5 py-24 md:py-40">
+    <section id="what" className="relative scroll-mt-16 px-5 py-24 md:py-32">
       <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-20">
         <Fade lite={lite}>
           <Heading big><Two a="What it does" b="for you" /></Heading>
@@ -386,7 +386,7 @@ function Examples({ lite }: { lite: boolean }) {
   const N = EXAMPLES.length;
   const pick = (n: number) => { setI(n); setHeld(true); };
   return (
-    <section id="examples" className="relative scroll-mt-16 px-5 py-24 md:py-40">
+    <section id="examples" className="relative scroll-mt-16 px-5 py-24 md:py-32">
       <Fade lite={lite} className="relative z-[2] mx-auto max-w-[720px] text-center">
         <Heading big center><Two a="Real" b="examples" /></Heading>
         <p className="mx-auto mt-6 max-w-[44ch] text-[18px] leading-relaxed text-white/70">These are real pages, shown the way people see them on a phone.</p>
@@ -455,7 +455,7 @@ const STEPS: { t: string; b: string; list?: string[]; addr?: boolean }[] = [
 // Four short steps, one button, and one picture: the same page shown in the other look.
 function How({ lite }: { lite: boolean }) {
   return (
-    <section id="how" className="relative px-5 py-24 md:py-40">
+    <section id="how" className="relative px-5 py-24 md:py-32">
       <div className="mx-auto grid max-w-6xl items-start gap-14 md:grid-cols-[1.1fr_.9fr] md:gap-20">
         <Fade lite={lite}>
           <Heading big><Two a="How it" b="works" /></Heading>
@@ -488,7 +488,7 @@ function How({ lite }: { lite: boolean }) {
 
 function Start({ lite }: { lite: boolean }) {
   return (
-    <section id="start" className="relative scroll-mt-16 overflow-hidden px-5 pb-28 pt-24 md:pb-44 md:pt-40">
+    <section id="start" className="relative scroll-mt-16 overflow-hidden px-5 pb-28 pt-24 md:pb-40 md:pt-32">
       <Arc top="70%" height={420} />
       <Fade lite={lite} className="relative z-[1] mx-auto max-w-[760px] text-center">
         <Heading big center><Two a="Start" b="yours" /></Heading>
