@@ -9,6 +9,22 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 
 
 
+## Dec 21, 10:05 AM: one clean structure for the landing page (preview, branch clean-structure)
+- Ask: Stephen: the bio landing pages have "very mixed design work"; use AI for Savages as the reference for how clean it is, how much depth and space it has, and the transitions.
+- What I took from the reference (looked at aiforsavages.fyi at desktop size): one heavy sans font everywhere; headings in light metal with the key word in a gradient; centered section openings; glass pill buttons with a lit violet primary; glass cards with a glow and a ring of light behind; phones fanned out standing on a glowing planet edge; very large gaps between sections.
+- Change (landing page only, all text kept):
+  - One font (Geist, heavy, tight) for every heading. The condensed all-caps hero font, the small bar under headings and the code-style labels are gone from this page; the label text stays.
+  - Headings: light metal first words, gradient last word. Hero, Real examples, Pick a look and Start yours are centered.
+  - Buttons: one lit violet pill for Start building everywhere (header, sections, builder's Pay and publish), glass pills for the rest.
+  - Checkmarks in centered sections show as glass pills in a row; side-by-side sections keep the list.
+  - Depth: a glowing planet edge under the hero phone, under the examples and behind Start yours; a soft glow and a ring of light behind each phone and the stats card; the stats card leans slightly in 3D on desktop.
+  - Real examples: the four pages now stand side by side on the planet edge, the middle one playing; tap a side one (or a dot) to bring it forward. On phones only the middle one shows, so nothing overlaps.
+  - Space: sections roughly twice as tall in padding.
+  - Moving between pages on the site (landing to a page, to the builder) now fades and slides softly in browsers that support it.
+- Kept as they are: the Orbit and Guide looks (Stephen's and Shayne's pages), since those are the product people buy.
+- How: src/landing/Landing.tsx, src/index.css (l- classes), src/build/Builder.tsx (one button). Not built locally; Netlify's deploy preview is the check.
+- Credits: 0.
+
 ## Dec 20, 4:40 PM: pushed to hhsystems1/biosite (public)
 - Ask: Stephen made the repo as biosite and chose "Push it public".
 - Change: pushed the builder with the realistic phones on top of biosite's first commit, keeping its README line, MIT license and .gitignore (merged with ours). The repo stays public, so anyone can read and copy this code.

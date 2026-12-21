@@ -227,7 +227,7 @@ export default function Builder() {
               <input className={field} type="email" inputMode="email" autoComplete="email" value={d.email} onChange={(e) => up({ email: e.target.value })} placeholder="you@example.com" />
             </Field>
             {!canPublish && <p className="text-[14px] text-mist">Add your first name, your main button, a username and your email to publish.</p>}
-            <button type="button" disabled={!canPublish || sending} onClick={startPublish} className="btn-neon min-h-[56px] rounded-[4px] text-[17px] font-semibold disabled:opacity-40">{sending ? "One moment…" : "Pay and publish"}</button>
+            <button type="button" disabled={!canPublish || sending} onClick={startPublish} className="l-btn l-btn-primary !min-h-[56px] w-full !text-[17px] disabled:opacity-40">{sending ? "One moment…" : "Pay and publish"}</button>
             {publish && (
               <div className="glass rounded-[16px] p-5">
                 <p className="text-[17px] font-semibold">Checkout comes next.</p>

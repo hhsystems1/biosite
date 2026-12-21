@@ -10,7 +10,7 @@ import { linkLabel } from "../config";
 import ChatWidget from "../chat/ChatWidget";
 import { LANDING_TOPICS, MONKEY, HHS_WHATSAPP } from "../chat/scripts";
 
-// The page that sells link-in-bio pages. HHS's own look (deep space, neon blue).
+// The page that sells link-in-bio pages. HHS's own look: deep space, light metal headings, glass, lots of room.
 // Walks visitors down: what it is, what it does, real examples, the looks, how it works, start.
 // Phones are pictures only; nothing on this page sends people away except into the builder.
 // Each section is kept simple: a heading, a line or two, checkmarks, one button, one picture.
@@ -26,10 +26,10 @@ function Header() {
   const [solid, set] = useState(false);
   useEffect(() => { const f = () => set(scrollY > 40); f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${solid ? "border-b border-white/10 bg-[#0b0a1f]/55 backdrop-blur-xl" : ""}`}>
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-5">
+    <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${solid ? "border-b border-white/[.08] bg-[#05061a]/60 backdrop-blur-xl" : ""}`}>
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <a href="#top" className="flex items-center gap-2.5" aria-label="Helping Hands Systems"><img src="/media/stephen/logo.webp" alt="" width={32} height={32} className="h-8 w-8" /><span className="text-[14px] font-semibold tracking-tight sm:text-[15px]">Helping Hands Systems</span></a>
-        <a href="/build/" className="btn-neon shrink-0 rounded-full px-4 py-2.5 text-sm font-semibold">Start building</a>
+        <a href="/build/" className="l-btn l-btn-primary !min-h-[42px] shrink-0 !px-5 !text-[14px]">Start building</a>
       </div>
     </header>
   );
@@ -141,43 +141,70 @@ function RotatingPhone({ items, i, label, onLoop, tilt = false }: { items: { src
   );
 }
 
-// Shared pieces for the simple section style: a heading with a short bar under it,
-// a checkmark list, one main button, and a quiet text link for anything extra.
-function Heading({ kicker, children, big = false }: { kicker?: string; children: React.ReactNode; big?: boolean }) {
+// Shared pieces, one system for the whole page (Dec 21, modeled on the clean, deep, spacious feel Stephen pointed to):
+// one heavy font, headings in light metal with the key words in a blue-to-violet gradient, glass pill buttons,
+// glass cards with a glow behind them, light arcs for depth, and a lot of room between sections.
+function Two({ a, b }: { a: string; b?: string }) {
+  return <><span className="l-metal">{a}</span>{b && <> <span className="l-accent">{b}</span></>}</>;
+}
+function Heading({ kicker, children, big = false, center = false }: { kicker?: string; children: React.ReactNode; big?: boolean; center?: boolean }) {
   return (
-    <div>
-      {kicker && <p className="mb-2 font-mono text-[12px] tracking-[0.2em] text-violet-300">{kicker}</p>}
-      <h2 className={`font-semibold tracking-tight text-white ${big ? "text-[clamp(38px,9vw,64px)] leading-[1.02]" : "text-[clamp(30px,7vw,46px)] leading-[1.08]"}`}>{children}</h2>
-      <span aria-hidden="true" className="mt-4 block h-[3px] w-14 rounded-full bg-gradient-to-r from-sky-300 to-violet-500" />
+    <div className={center ? "text-center" : ""}>
+      {kicker && <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.24em] text-indigo-200/70">{kicker}</p>}
+      <h2 className={`l-h pb-[.06em] ${big ? "text-[clamp(44px,9.5vw,88px)]" : "text-[clamp(38px,8vw,64px)]"}`}>{children}</h2>
     </div>
+  );
+}
+function Tick() {
+  return (
+    <span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-b from-indigo-300/25 to-violet-500/20 text-indigo-100 shadow-[inset_0_1px_0_rgba(255,255,255,.3),inset_0_0_0_1px_rgba(165,180,252,.35)]">
+      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+    </span>
   );
 }
 function Checks({ items }: { items: string[] }) {
   return (
-    <ul className="mt-6 flex flex-col gap-3.5">
+    <ul className="mt-7 flex flex-col gap-4">
       {items.map((x) => (
-        <li key={x} className="flex items-start gap-3 text-[16.5px] leading-snug text-white">
-          <span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-sky-300/15 text-sky-300 shadow-[inset_0_0_0_1px_rgba(125,211,252,.35)]">
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-          </span>
-          <span className="pt-[3px]">{x}</span>
-        </li>
+        <li key={x} className="flex items-start gap-3 text-[16.5px] leading-snug text-white/90"><Tick /><span className="pt-[3px]">{x}</span></li>
       ))}
     </ul>
   );
 }
-function Button({ href, children }: { href: string; children: React.ReactNode }) {
-  return <a href={href} className="btn-neon mt-7 inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full px-7 text-[16px] font-semibold sm:w-auto">{children} <Arrow /></a>;
+// The same checkmarks as glass pills in a centered row, for the centered sections.
+function Chips({ items }: { items: string[] }) {
+  return (
+    <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2.5">
+      {items.map((x) => (
+        <li key={x} className="l-btn-glass flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 text-[15px] text-white/90"><Tick /><span>{x}</span></li>
+      ))}
+    </ul>
+  );
+}
+function Button({ href, children, center = false }: { href: string; children: React.ReactNode; center?: boolean }) {
+  return <div className={`mt-9 ${center ? "flex justify-center" : ""}`}><a href={href} className="l-btn l-btn-primary w-full sm:w-auto">{children} <Arrow /></a></div>;
 }
 function Quiet({ links }: { links: { href: string; label: string }[] }) {
   return (
-    <p className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[15px] sm:justify-start">
-      {links.map((l) => <a key={l.href} href={l.href} className="font-medium text-sky-300 underline decoration-sky-300/40 underline-offset-4 hover:decoration-sky-300">{l.label}</a>)}
+    <p className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px]">
+      {links.map((l) => <a key={l.href} href={l.href} className="font-medium text-indigo-200 underline decoration-indigo-200/30 underline-offset-4 hover:decoration-indigo-200">{l.label}</a>)}
     </p>
   );
 }
 function Fade({ lite, className = "", children }: { lite: boolean; className?: string; children: React.ReactNode }) {
-  return <motion.div initial={lite ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-10% 0px" }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }} className={className}>{children}</motion.div>;
+  return <motion.div initial={lite ? false : { opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-12% 0px" }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }} className={className}>{children}</motion.div>;
+}
+// A planet's glowing edge, drawn across a band of the section; pictures stand on it.
+function Arc({ top, height = 420 }: { top: string; height?: number }) {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 overflow-hidden [mask-image:linear-gradient(180deg,#000_55%,transparent)]" style={{ top, height }}>
+      <div className="l-horizon top-0" />
+    </div>
+  );
+}
+// A soft glow and a tilted ring of light behind a picture.
+function Depth({ ring = true }: { ring?: boolean }) {
+  return <><span aria-hidden="true" className="l-glow" />{ring && <span aria-hidden="true" className="l-ring" />}</>;
 }
 
 // The opening: a short line, what you get, one button, and the profile link that opens the page.
@@ -194,7 +221,7 @@ function HeroPhones({ lite }: { lite: boolean }) {
   return (
     <div className="relative mx-auto w-full max-w-[360px]">
       {/* a social profile, drawn: photo, name, bio, and the one link that matters */}
-      <div className="glass relative z-10 rounded-[22px] p-4">
+      <div className="l-card relative z-10 rounded-[24px] p-4">
         <div className="flex items-center gap-3">
           <img src={h.photo} alt="" className="h-14 w-14 rounded-full bg-black/40 object-cover ring-2 ring-pink-400/70" />
           <div><p className="text-[15px] font-semibold">{h.name}</p><p className="text-[13px] leading-snug text-mist">{h.line}</p></div>
@@ -206,7 +233,7 @@ function HeroPhones({ lite }: { lite: boolean }) {
         <p className="mt-2 text-[11px] text-white/40">How it looks in a profile</p>
       </div>
       <div aria-hidden="true" className="relative mx-auto h-12 w-[2px] bg-gradient-to-b from-sky-300 to-violet-500 shadow-[0_0_16px_rgba(56,189,248,.9)]"><span className="drop absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 rounded-full bg-sky-200 shadow-[0_0_14px_4px_rgba(56,189,248,.9)]" /></div>
-      <div className="relative mx-auto w-[76%]">
+      <div className="relative mx-auto w-[76%]"><Depth ring={false} />
         <RotatingPhone items={HERO} i={i} tilt onLoop={!lite ? next : undefined} label={`${h.name}'s link-in-bio page on a phone`} />
       </div>
     </div>
@@ -215,19 +242,22 @@ function HeroPhones({ lite }: { lite: boolean }) {
 
 function Hero({ lite }: { lite: boolean }) {
   return (
-    <section id="top" className="relative px-5 pb-14 pt-24 md:pb-20 md:pt-36">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1.05fr_.95fr]">
-        <div>
-          <h1 className="font-display text-[clamp(44px,11vw,96px)] font-black uppercase leading-[0.9]">
-            <span className="name-a block">The link in your bio</span><span className="name-b block">is their first tap.</span>
-          </h1>
-          <span aria-hidden="true" className="mt-5 block h-[3px] w-14 rounded-full bg-gradient-to-r from-sky-300 to-violet-500" />
-          <p className="mt-5 max-w-[40ch] text-[18px] leading-relaxed text-mist">Most of the time it opens a plain list of buttons. It could open you. Build your own page in a few minutes, on one short link:</p>
-          <Checks items={["Your face and one line about you", "The way people reach you", "Your free offer", "What you sell", "Your socials"]} />
-          <Button href="/build/">Start building</Button>
-          <Quiet links={[{ href: "#examples", label: "See real examples" }, { href: "#looks", label: "See the looks" }]} />
+    <section id="top" className="relative px-5 pb-10 pt-28 md:pb-16 md:pt-40">
+      <div className="relative z-[2] mx-auto max-w-5xl text-center">
+        <h1 className="l-h pb-[.06em] text-[clamp(46px,10.5vw,116px)]">
+          <span className="l-metal block">The link in your bio</span><span className="l-accent block">is their first tap.</span>
+        </h1>
+        <p className="mx-auto mt-7 max-w-[46ch] text-[18px] leading-relaxed text-white/75 md:text-[20px]">Most of the time it opens a plain list of buttons. It could open you. Build your own page in a few minutes, on one short link:</p>
+        <Chips items={["Your face and one line about you", "The way people reach you", "Your free offer", "What you sell", "Your socials"]} />
+        <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+          <a href="/build/" className="l-btn l-btn-primary">Start building <Arrow /></a>
+          <a href="#examples" className="l-btn l-btn-glass">See real examples</a>
         </div>
-        <HeroPhones lite={lite} />
+        <Quiet links={[{ href: "#looks", label: "See the looks" }]} />
+      </div>
+      <div className="relative mx-auto mt-16 max-w-6xl md:mt-24">
+        <Arc top="58%" height={520} />
+        <div className="relative z-[1]"><HeroPhones lite={lite} /></div>
       </div>
     </section>
   );
@@ -241,10 +271,10 @@ const LOOK_CHECKS: Record<string, string[]> = {
 };
 function Switch({ value, onChange, label }: { value: "orbit" | "guide"; onChange: (v: "orbit" | "guide") => void; label: string }) {
   return (
-    <div role="group" aria-label={label} className="mx-auto mt-5 flex w-fit gap-1 rounded-full p-1 shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)]">
+    <div role="group" aria-label={label} className="l-btn-glass mx-auto mt-5 flex w-fit gap-1 rounded-full p-1">
       {(["orbit", "guide"] as const).map((v) => (
         <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)}
-          className={`min-h-[40px] rounded-full px-5 text-[14px] font-semibold ${value === v ? "bg-sky-300 text-[#04060c]" : "text-white"}`}>{v === "orbit" ? "Orbit" : "Guide"}</button>
+          className={`min-h-[40px] rounded-full px-5 text-[14px] font-semibold ${value === v ? "l-btn-primary text-white" : "text-white/80"}`}>{v === "orbit" ? "Orbit" : "Guide"}</button>
       ))}
     </div>
   );
@@ -253,17 +283,20 @@ function LookRow({ l, i, lite }: { l: (typeof LOOKS)[number]; i: number; lite: b
   const [shown, setShown] = useState<"orbit" | "guide">(l.id);
   const src = shown === l.p.template ? `/${l.p.slug}/` : `/${l.p.slug}/${shown}/`;
   return (
-    <Fade lite={lite} className={`grid items-center gap-10 md:grid-cols-2 md:gap-14 ${i % 2 ? "" : "md:[&>*:first-child]:order-2"}`}>
+    <Fade lite={lite} className={`grid items-center gap-12 md:grid-cols-2 md:gap-20 ${i % 2 ? "" : "md:[&>*:first-child]:order-2"}`}>
       <div>
-        <Heading kicker={`LOOK 0${i + 1}`}>{l.name}</Heading>
-        <p className="mt-5 max-w-[44ch] text-[17px] leading-relaxed text-mist">{l.line}</p>
+        <Heading kicker={`LOOK 0${i + 1}`}><Two a={l.name} /></Heading>
+        <p className="mt-6 max-w-[44ch] text-[17.5px] leading-relaxed text-white/70">{l.line}</p>
         <Checks items={LOOK_CHECKS[l.id]} />
-        <p className="mt-5 text-[14px] text-mist">Shown with {l.p.first} {l.p.last}'s page.</p>
+        <p className="mt-6 text-[14px] text-white/55">Shown with {l.p.first} {l.p.last}'s page.</p>
         <Button href={`/build/?look=${l.id}`}>Build with {l.name}</Button>
       </div>
       <div>
-        <Phone src={src} p={l.p} label={`${l.p.first} ${l.p.last}'s page in the ${shown === "orbit" ? "Orbit" : "Guide"} look`} className="mx-auto w-[74%] max-w-[320px]" />
-        <p className="mt-4 text-center text-[14px] text-mist">Same page in the other look:</p>
+        <div className="relative mx-auto w-[74%] max-w-[320px]">
+          <Depth />
+          <Phone src={src} p={l.p} label={`${l.p.first} ${l.p.last}'s page in the ${shown === "orbit" ? "Orbit" : "Guide"} look`} className="relative" />
+        </div>
+        <p className="mt-10 text-center text-[14px] text-white/55">Same page in the other look:</p>
         <Switch value={shown} onChange={setShown} label={`Show ${l.p.first}'s page in a look`} />
       </div>
     </Fade>
@@ -271,13 +304,13 @@ function LookRow({ l, i, lite }: { l: (typeof LOOKS)[number]; i: number; lite: b
 }
 function Looks({ lite }: { lite: boolean }) {
   return (
-    <section id="looks" className="relative scroll-mt-16 px-5 py-14 md:py-20">
+    <section id="looks" className="relative scroll-mt-16 px-5 py-24 md:py-40">
       <div className="mx-auto max-w-6xl">
-        <Fade lite={lite} className="max-w-[560px]">
-          <Heading big>Pick a look</Heading>
-          <p className="mt-5 text-[17px] leading-relaxed text-mist">Each one is a real page. Pick one, fill in your details, and switch looks any time without starting over.</p>
+        <Fade lite={lite} className="mx-auto max-w-[640px] text-center">
+          <Heading big center><Two a="Pick a" b="look" /></Heading>
+          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70">Each one is a real page. Pick one, fill in your details, and switch looks any time without starting over.</p>
         </Fade>
-        <div className="mt-14 flex flex-col gap-20 md:gap-28">
+        <div className="mt-20 flex flex-col gap-28 md:mt-28 md:gap-40">
           {LOOKS.map((l, i) => <LookRow key={l.id} l={l} i={i} lite={lite} />)}
         </div>
       </div>
@@ -289,11 +322,11 @@ function Looks({ lite }: { lite: boolean }) {
 function Does({ lite }: { lite: boolean }) {
   const rows: [string, number][] = [["Message me on WhatsApp", 31], ["Free guide", 18], ["Shop", 12]];
   return (
-    <section id="what" className="relative scroll-mt-16 px-5 py-14 md:py-20">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2 md:gap-14">
+    <section id="what" className="relative scroll-mt-16 px-5 py-24 md:py-40">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-20">
         <Fade lite={lite}>
-          <Heading big>What it does for you</Heading>
-          <p className="mt-5 max-w-[44ch] text-[17px] leading-relaxed text-mist">One link that does what a plain list of buttons can't.</p>
+          <Heading big><Two a="What it does" b="for you" /></Heading>
+          <p className="mt-6 max-w-[44ch] text-[17.5px] leading-relaxed text-white/70">One link that does what a plain list of buttons can't.</p>
           <Checks items={[
             "Shows who you are before anyone messages you",
             "Puts your main button one tap away: WhatsApp, text, call or booking",
@@ -303,24 +336,25 @@ function Does({ lite }: { lite: boolean }) {
           ]} />
           <Button href="/build/">Start building</Button>
         </Fade>
-        <Fade lite={lite} className="mx-auto w-full max-w-[400px]">
-          <div className="glass rounded-[22px] p-5" role="img" aria-label="A sample of the stats you see for your page">
-            <p className="font-mono text-[11px] tracking-[0.2em] text-violet-300">SAMPLE · YOUR PAGE THIS WEEK</p>
-            <div className="mt-4 grid grid-cols-3">
+        <Fade lite={lite} className="relative mx-auto w-full max-w-[420px]">
+          <Depth />
+          <div className="l-card relative rounded-[28px] p-6 md:[transform:perspective(1400px)_rotateY(-7deg)_rotateX(3deg)]" role="img" aria-label="A sample of the stats you see for your page">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-indigo-200/70">SAMPLE · YOUR PAGE THIS WEEK</p>
+            <div className="mt-5 grid grid-cols-3">
               {[["Views", "214"], ["New visitors", "167"], ["Taps", "61"]].map(([k, v]) => (
-                <div key={k} className="border-l border-white/10 pl-3 first:border-l-0 first:pl-0"><p className="text-[12px] text-mist">{k}</p><p className="mt-1 text-[26px] font-semibold tabular-nums leading-none">{v}</p></div>
+                <div key={k} className="border-l border-white/10 pl-3 first:border-l-0 first:pl-0"><p className="text-[12px] text-white/55">{k}</p><p className="l-metal mt-1 text-[30px] font-bold tabular-nums leading-none tracking-tight">{v}</p></div>
               ))}
             </div>
-            <p className="mt-6 text-[13px] text-mist">Most tapped</p>
-            <ul className="mt-2 flex flex-col gap-3">
+            <p className="mt-7 text-[13px] text-white/55">Most tapped</p>
+            <ul className="mt-3 flex flex-col gap-3.5">
               {rows.map(([k, v]) => (
                 <li key={k}>
                   <div className="flex justify-between text-[14px]"><span>{k}</span><span className="tabular-nums">{v}</span></div>
-                  <div className="mt-1 h-[6px] rounded-full bg-white/[.06]"><div className="h-full rounded-full bg-sky-300" style={{ width: `${(v / 31) * 100}%` }} /></div>
+                  <div className="mt-1.5 h-[6px] rounded-full bg-white/[.06]"><div className="h-full rounded-full bg-gradient-to-r from-sky-300 to-violet-400 shadow-[0_0_12px_rgba(139,123,255,.7)]" style={{ width: `${(v / 31) * 100}%` }} /></div>
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-[13px] text-mist">Top source: <span className="text-white">Instagram</span> · Mostly <span className="text-white">phones</span></p>
+            <p className="mt-6 text-[13px] text-white/55">Top source: <span className="text-white">Instagram</span> · Mostly <span className="text-white">phones</span></p>
           </div>
         </Fade>
       </div>
@@ -335,6 +369,8 @@ const EXAMPLES: { src: string; p: BioPage; look: string; line: string }[] = [
   { src: "/stephen/guide/", p: stephen, look: "Guide", line: "The same details as his Orbit page, laid out as a guide." },
   { src: "/shayne/orbit/", p: shayne, look: "Orbit", line: "The same details as his Guide page, his machines circling him." },
 ];
+// Real examples: the pages we've built, fanned out on a lit horizon. The middle one plays; tap a side one to bring it forward.
+// They're pictures only, nothing taps away to. On a phone only the middle one shows, so they never overlap.
 function Examples({ lite }: { lite: boolean }) {
   const [i, setI] = useState(0);
   const [held, setHeld] = useState(false);
@@ -346,29 +382,45 @@ function Examples({ lite }: { lite: boolean }) {
     return () => clearTimeout(t);
   }, [lite, held, i]);
   const e = EXAMPLES[i];
+  const N = EXAMPLES.length;
+  const pick = (n: number) => { setI(n); setHeld(true); };
   return (
-    <section id="examples" className="relative scroll-mt-16 px-5 py-14 md:py-20">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2 md:gap-14">
-        <Fade lite={lite}>
-          <Heading big>Real examples</Heading>
-          <p className="mt-5 max-w-[44ch] text-[17px] leading-relaxed text-mist">These are real pages, shown the way people see them on a phone.</p>
-          <Checks items={["Two real people, two different businesses", "Each page shown in both looks", "Yours gets your photo, your links and your colors"]} />
-          <Button href="/build/">Start building</Button>
-        </Fade>
-        <Fade lite={lite}>
-          <div className="relative mx-auto w-[74%] max-w-[320px]">
-            <RotatingPhone items={EXAMPLES} i={i} onLoop={!lite && !held ? () => setI((k) => (k + 1) % EXAMPLES.length) : undefined} label={`${e.p.first} ${e.p.last}'s page in the ${e.look} look`} />
-          </div>
-          <p className="mt-5 text-center text-[16px] font-semibold" aria-live="polite">{e.p.first} {e.p.last} · {e.look}</p>
-          <p className="mx-auto mt-1 max-w-[36ch] text-center text-[14px] text-mist">{e.line}</p>
-          <div className="mt-4 flex justify-center gap-1" role="group" aria-label="Pick an example">
-            {EXAMPLES.map((x, n) => (
-              <button key={x.src} type="button" aria-label={`${x.p.first} ${x.p.last}, ${x.look}`} aria-pressed={n === i} onClick={() => { setI(n); setHeld(true); }}
-                className="grid h-10 w-10 place-items-center"><span className={`block h-2.5 rounded-full transition-all ${n === i ? "w-6 bg-sky-300" : "w-2.5 bg-white/30"}`} /></button>
-            ))}
-          </div>
-        </Fade>
+    <section id="examples" className="relative scroll-mt-16 px-5 py-24 md:py-40">
+      <Fade lite={lite} className="relative z-[2] mx-auto max-w-[720px] text-center">
+        <Heading big center><Two a="Real" b="examples" /></Heading>
+        <p className="mx-auto mt-6 max-w-[44ch] text-[18px] leading-relaxed text-white/70">These are real pages, shown the way people see them on a phone.</p>
+      </Fade>
+      <div className="relative mx-auto mt-16 max-w-6xl md:mt-24">
+        <Arc top="62%" height={460} />
+        <div className="relative z-[1] mx-auto w-[70%] max-w-[300px]">
+          {EXAMPLES.map((x, n) => {
+            const rel = (n - i + N) % N;
+            const pos = rel === 0 ? "c" : rel === 1 ? "r" : rel === N - 1 ? "l" : "h";
+            const transform = { c: "translate3d(0,0,0) scale(1)", r: "translate3d(106%,7%,0) scale(.8) rotate(6deg)", l: "translate3d(-106%,7%,0) scale(.8) rotate(-6deg)", h: "translate3d(0,12%,0) scale(.6)" }[pos];
+            const label = `${x.p.first} ${x.p.last}'s page in the ${x.look} look`;
+            return (
+              <div key={x.src} aria-hidden={pos !== "c"} style={{ transform }}
+                className={`${n === 0 ? "relative" : "absolute inset-0"} transition-[transform,opacity,filter] duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${pos === "c" ? "z-20 opacity-100" : pos === "h" ? "pointer-events-none z-0 opacity-0" : "z-10 opacity-0 brightness-[.7] max-md:pointer-events-none md:opacity-70 md:hover:opacity-90"}`}>
+                {pos === "c"
+                  ? <Phone src={x.src} p={x.p} active onLoop={!lite && !held ? () => setI((k) => (k + 1) % N) : undefined} label={label} />
+                  : <button type="button" tabIndex={-1} onClick={() => pick(n)} className="block w-full cursor-pointer text-left"><Phone src={x.src} p={x.p} active={false} label={label} /></button>}
+              </div>
+            );
+          })}
+        </div>
       </div>
+      <Fade lite={lite} className="relative z-[2] mx-auto mt-14 max-w-[720px] text-center">
+        <p className="text-[17px] font-semibold" aria-live="polite">{e.p.first} {e.p.last} · {e.look}</p>
+        <p className="mx-auto mt-1 max-w-[36ch] text-[15px] text-white/60">{e.line}</p>
+        <div className="mt-4 flex justify-center gap-1" role="group" aria-label="Pick an example">
+          {EXAMPLES.map((x, n) => (
+            <button key={x.src} type="button" aria-label={`${x.p.first} ${x.p.last}, ${x.look}`} aria-pressed={n === i} onClick={() => pick(n)}
+              className="grid h-10 w-10 place-items-center"><span className={`block h-2.5 rounded-full transition-all ${n === i ? "w-7 bg-gradient-to-r from-sky-300 to-violet-400" : "w-2.5 bg-white/30"}`} /></button>
+          ))}
+        </div>
+        <Chips items={["Two real people, two different businesses", "Each page shown in both looks", "Yours gets your photo, your links and your colors"]} />
+        <Button href="/build/" center>Start building</Button>
+      </Fade>
     </section>
   );
 }
@@ -402,28 +454,31 @@ const STEPS: { t: string; b: string; list?: string[]; addr?: boolean }[] = [
 // Four short steps, one button, and one picture: the same page shown in the other look.
 function How({ lite }: { lite: boolean }) {
   return (
-    <section id="how" className="relative px-5 py-14 md:py-20">
-      <div className="mx-auto grid max-w-6xl items-start gap-12 md:grid-cols-[1.1fr_.9fr] md:gap-14">
+    <section id="how" className="relative px-5 py-24 md:py-40">
+      <div className="mx-auto grid max-w-6xl items-start gap-14 md:grid-cols-[1.1fr_.9fr] md:gap-20">
         <Fade lite={lite}>
-          <Heading big>How it works</Heading>
-          <ol className="mt-8 flex flex-col gap-7">
+          <Heading big><Two a="How it" b="works" /></Heading>
+          <ol className="mt-10 flex flex-col gap-9">
             {STEPS.map((s, i) => (
-              <li key={s.t} className="grid grid-cols-[36px_1fr] gap-4">
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-sky-300 font-display text-[19px] font-black text-[#04060c]">{i + 1}</span>
-                <div className="min-w-0 pt-1">
-                  <h3 className="text-[20px] font-semibold leading-tight">{s.t}</h3>
-                  <p className="mt-1.5 max-w-[50ch] text-[15.5px] leading-relaxed text-mist">{s.b}</p>
-                  {s.list && <div className="-mt-2"><Checks items={s.list} /></div>}
+              <li key={s.t} className="grid grid-cols-[44px_1fr] gap-4">
+                <span className="l-btn-glass grid h-11 w-11 place-items-center rounded-full text-[18px] font-bold"><span className="l-accent">{i + 1}</span></span>
+                <div className="min-w-0 pt-1.5">
+                  <h3 className="text-[21px] font-semibold leading-tight tracking-tight">{s.t}</h3>
+                  <p className="mt-2 max-w-[50ch] text-[16px] leading-relaxed text-white/65">{s.b}</p>
+                  {s.list && <div className="-mt-1"><Checks items={s.list} /></div>}
                   {s.addr && <div className="mt-4 min-w-0 max-w-full"><Address lite={lite} /></div>}
                 </div>
               </li>
             ))}
           </ol>
-          <div className="pl-0 sm:pl-[52px]"><Button href="/build/">Start building</Button></div>
+          <div className="pl-0 sm:pl-[60px]"><Button href="/build/">Start building</Button></div>
         </Fade>
         <Fade lite={lite} className="md:sticky md:top-24">
-          <Phone src="/stephen/guide/" p={stephen} lite={lite} className="mx-auto w-[74%] max-w-[320px]" />
-          <p className="mt-4 text-center text-[14px] text-mist">Stephen's page again, switched to Guide.</p>
+          <div className="relative mx-auto w-[74%] max-w-[320px]">
+            <Depth />
+            <Phone src="/stephen/guide/" p={stephen} lite={lite} className="relative" />
+          </div>
+          <p className="mt-10 text-center text-[14px] text-white/55">Stephen's page again, switched to Guide.</p>
         </Fade>
       </div>
     </section>
@@ -432,20 +487,21 @@ function How({ lite }: { lite: boolean }) {
 
 function Start({ lite }: { lite: boolean }) {
   return (
-    <section id="start" className="relative scroll-mt-16 px-5 py-14 md:py-20">
-      <Fade lite={lite} className="mx-auto max-w-[640px]">
-        <Heading big>Start yours</Heading>
-        <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-mist">Pick a look and start filling it in.</p>
-        <Checks items={["It saves on your phone as you go", "Nothing is charged until you publish", "Switch looks any time"]} />
-        <div className="mt-8 grid grid-cols-2 gap-3">
+    <section id="start" className="relative scroll-mt-16 overflow-hidden px-5 pb-28 pt-24 md:pb-44 md:pt-40">
+      <Arc top="70%" height={420} />
+      <Fade lite={lite} className="relative z-[1] mx-auto max-w-[760px] text-center">
+        <Heading big center><Two a="Start" b="yours" /></Heading>
+        <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70">Pick a look and start filling it in.</p>
+        <Chips items={["It saves on your phone as you go", "Nothing is charged until you publish", "Switch looks any time"]} />
+        <div className="mx-auto mt-12 grid max-w-[560px] grid-cols-2 gap-4">
           {LOOKS.map((l) => (
-            <a key={l.id} href={`/build/?look=${l.id}`} className="group overflow-hidden rounded-[14px] shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)] hover:shadow-[0_0_0_2px_#38bdf8]">
-              <img src={SHOTS[`/${l.p.slug}/`]} alt="" loading="lazy" className={`aspect-[4/3] w-full object-cover object-top ${lite ? "" : "transition-transform duration-300 group-hover:scale-[1.03]"}`} />
-              <span className="flex items-center justify-between gap-2 px-3 py-3"><span className="text-[18px] font-semibold">{l.name}</span><Arrow /></span>
+            <a key={l.id} href={`/build/?look=${l.id}`} className="l-card group overflow-hidden rounded-[22px] text-left transition-[border-color,box-shadow] hover:border-indigo-300/50 hover:shadow-[0_0_0_1px_rgba(165,180,252,.5),0_30px_80px_-30px_rgba(110,80,255,.8)]">
+              <img src={SHOTS[`/${l.p.slug}/`]} alt="" loading="lazy" className={`aspect-[4/3] w-full object-cover object-top ${lite ? "" : "transition-transform duration-500 group-hover:scale-[1.04]"}`} />
+              <span className="flex items-center justify-between gap-2 px-4 py-3.5"><span className="text-[18px] font-semibold tracking-tight">{l.name}</span><Arrow /></span>
             </a>
           ))}
         </div>
-        <Button href="/build/">Start building</Button>
+        <Button href="/build/" center>Start building</Button>
       </Fade>
     </section>
   );
@@ -456,6 +512,7 @@ export default function Landing() {
   return (
     <div className="t-orbit relative min-h-screen overflow-x-clip text-white">
       <Stars lite={lite} />
+      <div aria-hidden="true" className="l-nebula" />
       <div className="relative z-[1]">
         <Header />
         <main>
@@ -466,10 +523,10 @@ export default function Landing() {
           <How lite={lite} />
           <Start lite={lite} />
         </main>
-        <footer className="border-t border-white/10 px-5 py-10 text-[14px] text-mist">
+        <footer className="border-t border-white/[.08] px-5 py-10 text-[14px] text-white/55">
           <div className="mx-auto flex max-w-6xl flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <span className="flex items-center gap-2.5"><img src="/media/stephen/logo.webp" alt="" width={26} height={26} className="h-6 w-6" />Helping Hands Systems · Victoria, Texas</span>
-            <span className="text-white/80">Helping Hands Systems, <span className="text-sky-300">powered by RivRyn</span></span>
+            <span className="text-white/80">Helping Hands Systems, <span className="l-accent">powered by RivRyn</span></span>
           </div>
         </footer>
       </div>
