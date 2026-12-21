@@ -113,7 +113,8 @@ function Screen({ src, p, active = true, onLoop }: { src: string; p: BioPage; ac
   const lite = useLite();
   const vid = VIDEOS[src];
   const shot = vid?.poster || SHOTS[src];
-  return vid && !lite
+  // A phone that isn't the one in front shows its still, so it never sits black while its recording loads.
+  return vid && !lite && active
     ? <PhoneVideo mp4={vid.mp4} poster={vid.poster} active={active} onLoop={onLoop} />
     : shot
     ? <img src={shot} alt="" loading="lazy" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top" />
@@ -197,7 +198,7 @@ function Fade({ lite, className = "", children }: { lite: boolean; className?: s
 // A planet's glowing edge, drawn across a band of the section; pictures stand on it.
 function Arc({ top, height = 420 }: { top: string; height?: number }) {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 overflow-hidden [mask-image:linear-gradient(180deg,#000_55%,transparent)]" style={{ top, height }}>
+    <div aria-hidden="true" className="pointer-events-none absolute left-1/2 w-screen -translate-x-1/2 overflow-hidden [mask-image:linear-gradient(180deg,#000_55%,transparent)]" style={{ top, height }}>
       <div className="l-horizon top-0" />
     </div>
   );
