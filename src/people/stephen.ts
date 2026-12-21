@@ -20,7 +20,7 @@ export const stephen: BioPage = {
     { id: "web", name: "Websites", line: "Sites that bring in customers, built around how your business really runs.", href: "https://deploy-preview-39--hhsdemos.netlify.app/work/", cta: "See sites we've built", image: M + "victory-work.webp", mark: M + "logo.webp", glow: "rgba(56,189,248,.75)" },
     { id: "phone", name: "Phone agent", line: "Picks up when you can't, books the job and texts you the details.", href: "#chat", cta: "Ask me about it", image: M + "front-office.webp", mark: "/m/12576c8d-1a1a-461b-b966-f9d645ca25f5.webp", glow: "rgba(251,191,36,.6)" },
     { id: "rivryn", name: "RivRyn", line: "Every customer, lead and follow-up in one place, so nothing slips.", href: "https://core.helpinghandssystems.com", cta: "Open RivRyn", image: M + "rivryn.webp", fit: "contain", mark: M + "rivryn.webp", glow: "rgba(124,58,237,.8)" },
-    { id: "solar", name: "Solar", line: "Solar and battery for homes and buildings, with nothing to pay upfront.", href: "/solar-v3/", cta: "See the solar site", image: M + "solar.webp", glyph: "sun", glow: "rgba(251,191,36,.7)" },
+    { id: "solar", name: "Solar", line: "Solar and battery for homes and buildings, with nothing to pay upfront.", href: "https://helpinghandssystems.com/solar", cta: "See the solar site", image: M + "solar.webp", glyph: "sun", glow: "rgba(251,191,36,.7)" },
   ],
   quiz: {
     q: "What would help your business most right now?",

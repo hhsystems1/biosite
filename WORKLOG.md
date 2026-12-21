@@ -25,6 +25,11 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 - Preview: https://deploy-preview-1--hhs-linkinbio.netlify.app/ (pull request https://github.com/hhsystems1/biosite/pull/1, draft, not live).
 - Kept as they are: the Orbit and Guide looks (Stephen's and Shayne's pages), since those are the product people buy.
 - How: src/landing/Landing.tsx, src/index.css (l- classes), src/build/Builder.tsx (one button). Not built locally; Netlify's deploy preview is the check.
+## Dec 21, 1:50 AM: checked the live site, fixed the solar link (not pushed yet)
+- Check: openhand.helpinghandssystems.com built from main (Dec 20, 4:42 PM). Checked the landing page, the builder and Stephen's page at 1440 and 500 wide: the phones show as real phones with one frame each, recordings play, the builder loads.
+- Broken: "See the solar site" on Stephen's page, the HHS page and the chat pointed to /solar-v3/, a demos-site address that doesn't exist here. Changed to https://helpinghandssystems.com/solar in src/people/stephen.ts, src/people/hhs.ts and src/chat/scripts.ts.
+- Not pushed: pushing to main changes the live site, so it waits for Stephen's yes.
+- Also noticed: Netlify's own "Powered by Netlify" badge sits over the "Ask me" chat button in the bottom corner.
 - Credits: 0.
 
 ## Dec 20, 4:40 PM: pushed to hhsystems1/biosite (public)

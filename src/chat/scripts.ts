@@ -20,6 +20,6 @@ export const STEPHEN_TOPICS: Topic[] = [
   { q: "Websites", words: ["website", "site", "web"], a: "Sites that bring in customers, built around how your business really runs.", link: { label: "See sites we've built", href: "https://deploy-preview-39--hhsdemos.netlify.app/work/" } },
   { q: "Phone agent", words: ["phone", "agent", "calls", "answer"], a: "It picks up when you can't, books the job and texts you the details. Want Stephen to show you how it would work for you?", ask: true },
   { q: "RivRyn", words: ["rivryn", "crm", "leads", "follow"], a: "Every customer, lead and follow-up in one place, so nothing slips.", link: { label: "Open RivRyn", href: "https://core.helpinghandssystems.com" } },
-  { q: "Solar", words: ["solar", "battery", "power", "bill"], a: "Solar and battery for homes and buildings, with nothing to pay upfront.", link: { label: "See the solar site", href: "/solar-v3/" } },
+  { q: "Solar", words: ["solar", "battery", "power", "bill"], a: "Solar and battery for homes and buildings, with nothing to pay upfront.", link: { label: "See the solar site", href: "https://helpinghandssystems.com/solar" } },
   { q: "Talk to Stephen", words: ["stephen", "person", "human", "talk", "call me", "price", "cost"], a: "Sure. What's your name and the best email or phone to reach you?", ask: true },
 ];
