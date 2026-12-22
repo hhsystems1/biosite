@@ -9,7 +9,7 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 
 
 
-## Dec 22, 6:10 PM: the landing page explains the avatar page first (preview, branch clean-structure, PR 1)
+## Dec 22, 5:48 PM: the landing page explains the avatar page first (preview, branch clean-structure, PR 1)
 - Ask (Stephen, Dec 22): get things organized; the bio avatar pages need a landing page that says what the page is, what it does, and the next step into the builder.
 - Change:
   - New "What's an avatar page?" section right under the opening: a plain line, three checkmarks, one Start building button, and Shayne's real page on a phone.
@@ -18,6 +18,8 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
   - Top bar follows SITE-STANDARDS: brand on the left, a menu button on the right, fully solid. The Start building button moved into the menu. Section jumps stop below the bar (scroll padding).
   - Took out the planet arcs and tilted light rings (the standard says no invented decoration); the soft glow behind the phones stays. Nothing else removed.
   - Includes the solar link fix (links go to helpinghandssystems.com/solar).
+- Separate reviewer grade, first pass: D at phone and desktop. Lower sections were slow to appear (blank starfield), uneven gaps, the phone screen went black between loops, captions under 15px.
+- Fixes after the grade: sections start showing a little before they reach the screen and always show after a few seconds; one section gap on desktop; hero phone moved up; a still sits behind each phone recording so the screen never goes black; captions 15px in one color; centered subtext uses balanced line breaks.
 - How: edited src/landing/Landing.tsx and src/index.css; checked on the Netlify deploy preview at phone and desktop width.
 - Credits: none.
 - Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/

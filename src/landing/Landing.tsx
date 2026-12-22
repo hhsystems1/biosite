@@ -104,8 +104,11 @@ function PhoneVideo({ mp4, poster, active = true, onLoop }: { mp4: string; poste
   }, [mp4, active]);
   if (still) return <img src={poster} alt="" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top" />;
   return (
+    <>
+    <img src={poster} alt="" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top" />
     <video key={mp4} ref={ref} src={mp4} poster={poster} muted loop playsInline preload="metadata" disablePictureInPicture
       aria-hidden="true" tabIndex={-1} className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top" />
+    </>
   );
 }
 // A real-looking phone: metal edge, black bezel, side buttons, the camera island, a little glass glare
@@ -217,8 +220,24 @@ function Quiet({ links }: { links: { href: string; label: string }[] }) {
     </p>
   );
 }
+// Sections rise in once as they come on screen. They start showing a little before they reach the screen,
+// and everything shows after a few seconds anyway, so a slow or odd browser never leaves a blank space.
 function Fade({ lite, className = "", children }: { lite: boolean; className?: string; children: React.ReactNode }) {
-  return <motion.div initial={lite ? false : { opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-6% 0px" }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className={className}>{children}</motion.div>;
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(lite);
+  useEffect(() => {
+    if (lite || shown) return;
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) setShown(true); }, { rootMargin: "0px 0px 15% 0px" });
+    io.observe(el);
+    const t = setTimeout(() => setShown(true), 3500);
+    return () => { io.disconnect(); clearTimeout(t); };
+  }, [lite, shown]);
+  return (
+    <motion.div ref={ref} initial={lite ? false : { opacity: 0, y: 24 }} animate={shown ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className={className}>{children}</motion.div>
+  );
 }
 // A soft glow behind a picture, for depth. (The tilted light rings and planet arcs came out Dec 22: invented decoration.)
 function Depth(_: { ring?: boolean }) {
@@ -274,7 +293,7 @@ function Hero({ lite }: { lite: boolean }) {
         </div>
         <Quiet links={[{ href: "#looks", label: "See the looks" }]} />
       </div>
-      <div className="relative mx-auto mt-16 max-w-6xl md:mt-24">
+      <div className="relative mx-auto mt-14 max-w-6xl md:mt-16">
         <div className="relative z-[1]"><HeroPhones lite={lite} /></div>
       </div>
     </section>
@@ -306,7 +325,7 @@ function LookRow({ l, i, lite }: { l: (typeof LOOKS)[number]; i: number; lite: b
         <Heading kicker={`LOOK 0${i + 1}`}><Two a={l.name} /></Heading>
         <p className="mt-6 max-w-[44ch] text-[17.5px] leading-relaxed text-white/70">{l.line}</p>
         <Checks items={LOOK_CHECKS[l.id]} />
-        <p className="mt-6 text-[14px] text-white/55">Shown with {l.p.first} {l.p.last}'s page.</p>
+        <p className="mt-6 text-[15px] text-white/65">Shown with {l.p.first} {l.p.last}'s page.</p>
         <Button href={`/build/?look=${l.id}`}>Build with {l.name}</Button>
       </div>
       <div>
@@ -314,7 +333,7 @@ function LookRow({ l, i, lite }: { l: (typeof LOOKS)[number]; i: number; lite: b
           <Depth />
           <Phone src={src} p={l.p} label={`${l.p.first} ${l.p.last}'s page in the ${shown === "orbit" ? "Orbit" : "Guide"} look`} className="relative" />
         </div>
-        <p className="mt-10 text-center text-[14px] text-white/55">Same page in the other look:</p>
+        <p className="mt-10 text-center text-[15px] text-white/65">Same page in the other look:</p>
         <Switch value={shown} onChange={setShown} label={`Show ${l.p.first}'s page in a look`} />
       </div>
     </Fade>
@@ -322,11 +341,11 @@ function LookRow({ l, i, lite }: { l: (typeof LOOKS)[number]; i: number; lite: b
 }
 function Looks({ lite }: { lite: boolean }) {
   return (
-    <section id="looks" className="relative scroll-mt-16 px-5 py-24 md:py-32">
+    <section id="looks" className="relative scroll-mt-16 px-5 py-20 md:py-28">
       <div className="mx-auto max-w-6xl">
         <Fade lite={lite} className="mx-auto max-w-[640px] text-center">
           <Heading big center><Two a="Pick a" b="look" /></Heading>
-          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70">Each one is a real page. Pick one, fill in your details, and switch looks any time without starting over.</p>
+          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Each one is a real page. Pick one, fill in your details, and switch looks any time without starting over.</p>
         </Fade>
         <div className="mt-20 flex flex-col gap-28 md:mt-28 md:gap-40">
           {LOOKS.map((l, i) => <LookRow key={l.id} l={l} i={i} lite={lite} />)}
@@ -341,7 +360,7 @@ function Looks({ lite }: { lite: boolean }) {
 // Shayne's pages were made for them by hand, so the note under the phone says so.
 function Avatar({ lite }: { lite: boolean }) {
   return (
-    <section id="avatar" className="relative scroll-mt-16 px-5 py-24 md:py-32">
+    <section id="avatar" className="relative scroll-mt-16 px-5 py-20 md:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-20">
         <Fade lite={lite}>
           <Heading big><Two a="What's an" b="avatar page?" /></Heading>
@@ -358,7 +377,7 @@ function Avatar({ lite }: { lite: boolean }) {
             <Depth />
             <Phone src="/shayne/" p={shayne} lite={lite} className="relative" label="Shayne McCarthy's avatar page on a phone" />
           </div>
-          <p className="mx-auto mt-10 max-w-[38ch] text-center text-[14px] leading-relaxed text-white/55">Shayne's page. His and Stephen's pages use a moving cut-out of them that we made by hand. In the builder, your page starts with your photo.</p>
+          <p className="mx-auto mt-10 max-w-[38ch] text-center text-[15px] leading-relaxed text-white/65">Shayne's page. His and Stephen's pages use a moving cut-out of them that we made by hand. In the builder, your page starts with your photo.</p>
         </Fade>
       </div>
     </section>
@@ -369,7 +388,7 @@ function Avatar({ lite }: { lite: boolean }) {
 function Does({ lite }: { lite: boolean }) {
   const rows: [string, number][] = [["Message me on WhatsApp", 31], ["Free guide", 18], ["Shop", 12]];
   return (
-    <section id="what" className="relative scroll-mt-16 px-5 py-24 md:py-32">
+    <section id="what" className="relative scroll-mt-16 px-5 py-20 md:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-20">
         <Fade lite={lite}>
           <Heading big><Two a="What it does" b="for you" /></Heading>
@@ -432,10 +451,10 @@ function Examples({ lite }: { lite: boolean }) {
   const N = EXAMPLES.length;
   const pick = (n: number) => { setI(n); setHeld(true); };
   return (
-    <section id="examples" className="relative scroll-mt-16 px-5 py-24 md:py-32">
+    <section id="examples" className="relative scroll-mt-16 px-5 py-20 md:py-28">
       <Fade lite={lite} className="relative z-[2] mx-auto max-w-[720px] text-center">
         <Heading big center><Two a="Real" b="examples" /></Heading>
-        <p className="mx-auto mt-6 max-w-[44ch] text-[18px] leading-relaxed text-white/70">These are real pages, shown the way people see them on a phone.</p>
+        <p className="mx-auto mt-6 max-w-[44ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">These are real pages, shown the way people see them on a phone.</p>
       </Fade>
       <div className="relative mx-auto mt-16 max-w-6xl md:mt-24">
         <div className="relative z-[1] mx-auto w-[70%] max-w-[300px]">
@@ -500,7 +519,7 @@ const STEPS: { t: string; b: string; list?: string[]; addr?: boolean }[] = [
 // Four short steps, one button, and one picture: the same page shown in the other look.
 function How({ lite }: { lite: boolean }) {
   return (
-    <section id="how" className="relative px-5 py-24 md:py-32">
+    <section id="how" className="relative px-5 py-20 md:py-28">
       <div className="mx-auto grid max-w-6xl items-start gap-14 md:grid-cols-[1.1fr_.9fr] md:gap-20">
         <Fade lite={lite}>
           <Heading big><Two a="How it" b="works" /></Heading>
@@ -524,7 +543,7 @@ function How({ lite }: { lite: boolean }) {
             <Depth />
             <Phone src="/stephen/guide/" p={stephen} lite={lite} className="relative" />
           </div>
-          <p className="mt-10 text-center text-[14px] text-white/55">Stephen's page again, switched to Guide.</p>
+          <p className="mt-10 text-center text-[15px] text-white/65">Stephen's page again, switched to Guide.</p>
         </Fade>
       </div>
     </section>
@@ -536,7 +555,7 @@ function Start({ lite }: { lite: boolean }) {
     <section id="start" className="relative scroll-mt-16 overflow-hidden px-5 pb-28 pt-24 md:pb-40 md:pt-32">
       <Fade lite={lite} className="relative z-[1] mx-auto max-w-[760px] text-center">
         <Heading big center><Two a="Start" b="yours" /></Heading>
-        <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70">Pick a look and start filling it in.</p>
+        <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Pick a look and start filling it in.</p>
         <Chips items={["It saves on your phone as you go", "Nothing is charged until you publish", "Switch looks any time"]} />
         <div className="mx-auto mt-12 grid max-w-[560px] grid-cols-2 gap-4">
           {LOOKS.map((l) => (
