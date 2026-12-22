@@ -93,3 +93,6 @@ html.lite .l-btn-glass, html.lite .l-card { -webkit-backdrop-filter: none; backd
 @keyframes vt-out { to { opacity: 0; transform: scale(.985); } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
 @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+
+/* Dec 22: the top bar is solid and fixed, so section jumps stop below it. */
+html { scroll-padding-top: 76px; }

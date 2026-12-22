@@ -9,6 +9,19 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 
 
 
+## Dec 22, 6:10 PM: the landing page explains the avatar page first (preview, branch clean-structure, PR 1)
+- Ask (Stephen, Dec 22): get things organized; the bio avatar pages need a landing page that says what the page is, what it does, and the next step into the builder.
+- Change:
+  - New "What's an avatar page?" section right under the opening: a plain line, three checkmarks, one Start building button, and Shayne's real page on a phone.
+  - Honest note under that phone: the moving cut-outs on Stephen's and Shayne's pages were made by hand; in the builder you start with your photo. (The builder takes one photo today and payments aren't switched on yet, so the page promises neither a walk-in avatar nor checkout.)
+  - Small "Avatar pages" label above the headline; the headline is sized so each line fits on a 390px phone, and headings use balanced line breaks.
+  - Top bar follows SITE-STANDARDS: brand on the left, a menu button on the right, fully solid. The Start building button moved into the menu. Section jumps stop below the bar (scroll padding).
+  - Took out the planet arcs and tilted light rings (the standard says no invented decoration); the soft glow behind the phones stays. Nothing else removed.
+  - Includes the solar link fix (links go to helpinghandssystems.com/solar).
+- How: edited src/landing/Landing.tsx and src/index.css; checked on the Netlify deploy preview at phone and desktop width.
+- Credits: none.
+- Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/
+
 ## Dec 21, 10:05 AM: one clean structure for the landing page (preview, branch clean-structure)
 - Ask: Stephen: the bio landing pages have "very mixed design work"; use AI for Savages as the reference for how clean it is, how much depth and space it has, and the transitions.
 - What I took from the reference (looked at aiforsavages.fyi at desktop size): one heavy sans font everywhere; headings in light metal with the key word in a gradient; centered section openings; glass pill buttons with a lit violet primary; glass cards with a glow and a ring of light behind; phones fanned out standing on a glowing planet edge; very large gaps between sections.

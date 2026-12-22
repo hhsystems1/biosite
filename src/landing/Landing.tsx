@@ -11,7 +11,7 @@ import ChatWidget from "../chat/ChatWidget";
 import { LANDING_TOPICS, MONKEY, HHS_WHATSAPP } from "../chat/scripts";
 
 // The page that sells link-in-bio pages. HHS's own look: deep space, light metal headings, glass, lots of room.
-// Walks visitors down: what it is, what it does, real examples, the looks, how it works, start.
+// Walks visitors down: what an avatar page is, what it does, real examples, the looks, how it works, start.
 // Phones are pictures only; nothing on this page sends people away except into the builder.
 // Each section is kept simple: a heading, a line or two, checkmarks, one button, one picture.
 
@@ -22,15 +22,40 @@ const LOOKS: { id: "orbit" | "guide"; name: string; p: BioPage; other: string; l
     line: "When people need to learn before they buy, your guide leads the page and walks them down to the right product." },
 ];
 
+// Top bar: brand on the left and a menu button, nothing else (SITE-STANDARDS, Dec 22). The bar is fully solid.
+const MENU = [
+  { href: "#avatar", label: "What it is" }, { href: "#what", label: "What it does" }, { href: "#examples", label: "Real examples" },
+  { href: "#looks", label: "Looks" }, { href: "#how", label: "How it works" },
+];
 function Header() {
-  const [solid, set] = useState(false);
-  useEffect(() => { const f = () => set(scrollY > 40); f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    addEventListener("keydown", k);
+    return () => removeEventListener("keydown", k);
+  }, [open]);
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${solid ? "border-b border-white/[.08] bg-[#05061a]/60 backdrop-blur-xl" : ""}`}>
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/[.08] bg-[#05061a]">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <a href="#top" className="flex items-center gap-2.5" aria-label="Helping Hands Systems"><img src="/media/stephen/logo.webp" alt="" width={32} height={32} className="h-8 w-8" /><span className="text-[14px] font-semibold tracking-tight sm:text-[15px]">Helping Hands Systems</span></a>
-        <a href="/build/" className="l-btn l-btn-primary !min-h-[42px] shrink-0 !px-5 !text-[14px]">Start building</a>
+        <a href="#top" onClick={() => setOpen(false)} className="flex items-center gap-2.5" aria-label="Helping Hands Systems"><img src="/media/stephen/logo.webp" alt="" width={32} height={32} className="h-8 w-8" /><span className="text-[14px] font-semibold tracking-tight sm:text-[15px]">Helping Hands Systems</span></a>
+        <button type="button" aria-expanded={open} aria-controls="l-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((x) => !x)}
+          className="grid h-11 w-11 place-items-center rounded-full text-white/90 shadow-[inset_0_0_0_1px_rgba(255,255,255,.14)] hover:bg-white/[.06]">
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+          </svg>
+        </button>
       </div>
+      {open && (
+        <nav id="l-menu" aria-label="Page sections" className="border-t border-white/[.08] bg-[#05061a]">
+          <ul className="mx-auto flex max-w-6xl flex-col px-4 py-3 sm:px-6">
+            {MENU.map((m) => (
+              <li key={m.href}><a href={m.href} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3.5 text-[17px] font-medium text-white/85 hover:bg-white/[.05] hover:text-white">{m.label}</a></li>
+            ))}
+            <li className="px-3 pb-2 pt-3"><a href="/build/" className="l-btn l-btn-primary w-full sm:w-auto">Start building <Arrow /></a></li>
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }
@@ -152,7 +177,7 @@ function Heading({ kicker, children, big = false, center = false }: { kicker?: s
   return (
     <div className={center ? "text-center" : ""}>
       {kicker && <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.24em] text-indigo-200/70">{kicker}</p>}
-      <h2 className={`l-h pb-[.06em] ${big ? "text-[clamp(44px,9.5vw,88px)]" : "text-[clamp(38px,8vw,64px)]"}`}>{children}</h2>
+      <h2 className={`l-h pb-[.06em] [text-wrap:balance] ${big ? "text-[clamp(44px,9.5vw,88px)]" : "text-[clamp(38px,8vw,64px)]"}`}>{children}</h2>
     </div>
   );
 }
@@ -195,17 +220,9 @@ function Quiet({ links }: { links: { href: string; label: string }[] }) {
 function Fade({ lite, className = "", children }: { lite: boolean; className?: string; children: React.ReactNode }) {
   return <motion.div initial={lite ? false : { opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-6% 0px" }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className={className}>{children}</motion.div>;
 }
-// A planet's glowing edge, drawn across a band of the section; pictures stand on it.
-function Arc({ top, height = 420 }: { top: string; height?: number }) {
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute left-1/2 w-screen -translate-x-1/2 overflow-hidden [mask-image:linear-gradient(180deg,#000_55%,transparent)]" style={{ top, height }}>
-      <div className="l-horizon top-0" />
-    </div>
-  );
-}
-// A soft glow and a tilted ring of light behind a picture.
-function Depth({ ring = true }: { ring?: boolean }) {
-  return <><span aria-hidden="true" className="l-glow" />{ring && <span aria-hidden="true" className="l-ring" />}</>;
+// A soft glow behind a picture, for depth. (The tilted light rings and planet arcs came out Dec 22: invented decoration.)
+function Depth(_: { ring?: boolean }) {
+  return <span aria-hidden="true" className="l-glow" />;
 }
 
 // The opening: a short line, what you get, one button, and the profile link that opens the page.
@@ -245,7 +262,8 @@ function Hero({ lite }: { lite: boolean }) {
   return (
     <section id="top" className="relative px-5 pb-10 pt-28 md:pb-16 md:pt-40">
       <div className="relative z-[2] mx-auto max-w-5xl text-center">
-        <h1 className="l-h pb-[.06em] text-[clamp(46px,10.5vw,116px)]">
+        <p className="mb-5 text-[13px] font-semibold uppercase tracking-[0.24em] text-indigo-200/70">Avatar pages</p>
+        <h1 className="l-h pb-[.06em] [text-wrap:balance] text-[clamp(30px,8.2vw,116px)]">
           <span className="l-metal block">The link in your bio</span><span className="l-accent block">is their first tap.</span>
         </h1>
         <p className="mx-auto mt-7 max-w-[46ch] text-[18px] leading-relaxed text-white/75 md:text-[20px]">Most of the time it opens a plain list of buttons. It could open you. Build your own page in a few minutes, on one short link:</p>
@@ -257,7 +275,6 @@ function Hero({ lite }: { lite: boolean }) {
         <Quiet links={[{ href: "#looks", label: "See the looks" }]} />
       </div>
       <div className="relative mx-auto mt-16 max-w-6xl md:mt-24">
-        <Arc top="58%" height={520} />
         <div className="relative z-[1]"><HeroPhones lite={lite} /></div>
       </div>
     </section>
@@ -314,6 +331,35 @@ function Looks({ lite }: { lite: boolean }) {
         <div className="mt-20 flex flex-col gap-28 md:mt-28 md:gap-40">
           {LOOKS.map((l, i) => <LookRow key={l.id} l={l} i={i} lite={lite} />)}
         </div>
+      </div>
+    </section>
+  );
+}
+
+// What an avatar page is, in plain words, before anything else. Shown with Shayne's real page.
+// Only says what the builder does today: you start from your photo. The moving cut-outs on Stephen's and
+// Shayne's pages were made for them by hand, so the note under the phone says so.
+function Avatar({ lite }: { lite: boolean }) {
+  return (
+    <section id="avatar" className="relative scroll-mt-16 px-5 py-24 md:py-32">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-20">
+        <Fade lite={lite}>
+          <Heading big><Two a="What's an" b="avatar page?" /></Heading>
+          <p className="mt-6 max-w-[46ch] text-[17.5px] leading-relaxed text-white/70">It's the page that opens when someone taps the link in your bio. Instead of a list of buttons, they meet you: your photo in the middle, what you do around you, and one button to reach you.</p>
+          <Checks items={[
+            "Opens from the link in your Instagram, TikTok or Facebook bio",
+            "Shows you first, not a list of buttons",
+            "Lives on one short link that's yours to keep",
+          ]} />
+          <Button href="/build/">Start building</Button>
+        </Fade>
+        <Fade lite={lite} className="relative">
+          <div className="relative mx-auto w-[74%] max-w-[320px]">
+            <Depth />
+            <Phone src="/shayne/" p={shayne} lite={lite} className="relative" label="Shayne McCarthy's avatar page on a phone" />
+          </div>
+          <p className="mx-auto mt-10 max-w-[38ch] text-center text-[14px] leading-relaxed text-white/55">Shayne's page. His and Stephen's pages use a moving cut-out of them that we made by hand. In the builder, your page starts with your photo.</p>
+        </Fade>
       </div>
     </section>
   );
@@ -392,7 +438,6 @@ function Examples({ lite }: { lite: boolean }) {
         <p className="mx-auto mt-6 max-w-[44ch] text-[18px] leading-relaxed text-white/70">These are real pages, shown the way people see them on a phone.</p>
       </Fade>
       <div className="relative mx-auto mt-16 max-w-6xl md:mt-24">
-        <Arc top="62%" height={460} />
         <div className="relative z-[1] mx-auto w-[70%] max-w-[300px]">
           {EXAMPLES.map((x, n) => {
             const rel = (n - i + N) % N;
@@ -489,7 +534,6 @@ function How({ lite }: { lite: boolean }) {
 function Start({ lite }: { lite: boolean }) {
   return (
     <section id="start" className="relative scroll-mt-16 overflow-hidden px-5 pb-28 pt-24 md:pb-40 md:pt-32">
-      <Arc top="70%" height={420} />
       <Fade lite={lite} className="relative z-[1] mx-auto max-w-[760px] text-center">
         <Heading big center><Two a="Start" b="yours" /></Heading>
         <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70">Pick a look and start filling it in.</p>
@@ -518,6 +562,7 @@ export default function Landing() {
         <Header />
         <main>
           <Hero lite={lite} />
+          <Avatar lite={lite} />
           <Does lite={lite} />
           <Examples lite={lite} />
           <Looks lite={lite} />
