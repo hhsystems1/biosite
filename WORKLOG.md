@@ -14,7 +14,8 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 - Change:
   - On phones the chat button is a small round monkey button with no label (screen readers still hear "Ask me"). On every screen size it stays tucked away while you read and scroll down, and shows when you scroll back up or reach the end of the page, so it never sits on top of text you are reading.
   - How it works step 3 is now "Send it in": pick your username and send your page in; checkout isn't switched on yet, so nothing is charged; your details come to us and your page stays saved on your phone. The pill says "Nothing is charged yet". The chat helper's "How does it work?" answer says the same.
-- How: edited src/chat/ChatWidget.tsx, src/landing/Landing.tsx, src/chat/scripts.ts; rechecked at 390 and 430 with iPhone emulation.
+- How: edited src/chat/ChatWidget.tsx, src/landing/Landing.tsx, src/chat/scripts.ts; rechecked at 390 and 430 with iPhone emulation. First recheck (before the scroll-up change): no sideways scroll, no overlapping or small text at either width; the resting round button still touched the ends of a few lines, which led to the scroll-up-only change.
+- Dec 22, 10:25 PM: Netlify paused every site on the account (plan usage limit). The last commit (scroll-up-only button) reached GitHub just before the pause notice but has not been built or checked on a preview. Nothing more is pushed until the account is back.
 - Credits: none.
 - Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/
 
