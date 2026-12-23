@@ -28,8 +28,22 @@ export default function ChatWidget({ name, avatar, greeting, topics, whatsapp, p
   useEffect(() => { setHidden(new URLSearchParams(location.search).has("shot")); }, []);
   const input = useRef<HTMLInputElement>(null);
   // The button shows once the visitor scrolls a little, so it never covers the first screen's buttons on a phone.
+  // While the visitor is scrolling down to read, it tucks away; it comes back when they scroll up or stop.
   const [scrolled, setScrolled] = useState(false);
-  useEffect(() => { const f = () => setScrolled(scrollY > 240); f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
+  useEffect(() => {
+    let last = scrollY, t = 0;
+    const f = () => {
+      const y = scrollY, down = y > last + 2;
+      last = y;
+      clearTimeout(t);
+      if (y <= 240) { setScrolled(false); return; }
+      if (down) setScrolled(false); else setScrolled(true);
+      t = window.setTimeout(() => setScrolled(scrollY > 240), 900);
+    };
+    f();
+    addEventListener("scroll", f, { passive: true });
+    return () => { removeEventListener("scroll", f); clearTimeout(t); };
+  }, []);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -77,9 +91,9 @@ export default function ChatWidget({ name, avatar, greeting, topics, whatsapp, p
     <>
       {!open && scrolled && (
         <button type="button" onClick={() => { setOpen(true); setTimeout(() => input.current?.focus(), 50); }}
-          className={`fixed right-4 z-50 flex items-center ${lift ? "bottom-[72px]" : "bottom-[92px]"} gap-2 rounded-full bg-[#0d1124]/90 py-1.5 pl-1.5 pr-4 text-[15px] font-semibold text-white shadow-[0_12px_40px_-10px_rgba(56,189,248,.7),inset_0_0_0_1px_rgba(125,211,252,.4)] backdrop-blur`}>
+          aria-label="Ask me" className={`fixed right-4 z-50 flex items-center ${lift ? "bottom-[72px]" : "bottom-[92px]"} gap-2 rounded-full bg-[#0d1124]/90 p-1.5 sm:pr-4 text-[15px] font-semibold text-white shadow-[0_12px_40px_-10px_rgba(56,189,248,.7),inset_0_0_0_1px_rgba(125,211,252,.4)] backdrop-blur`}>
           <img src={avatar} alt="" className="h-11 w-11 rounded-full bg-[#141a33] object-contain" />
-          Ask me
+          <span className="max-sm:hidden" aria-hidden="true">Ask me</span>
         </button>
       )}
       {open && (

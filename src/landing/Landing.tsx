@@ -529,7 +529,7 @@ function Address({ lite }: { lite: boolean }) {
 const STEPS: { t: string; b: string; list?: string[]; addr?: boolean }[] = [
   { t: "Pick a look", b: "Orbit or Guide, the two above. More looks are on the way, and you can switch any time." },
   { t: "Fill it in", b: "Everything on one screen, and your phone preview changes as you type:", list: ["Your photo, name and one line about you", "Your main button: WhatsApp, text, Instagram, booking or email", "What you offer, with prices and pictures", "Your socials and your colors"] },
-  { t: "Pay and publish", b: "Pick your username, check out, and your page goes live." },
+  { t: "Send it in", b: "Pick your username and send your page in. Checkout isn't switched on yet, so nothing is charged. Your details come to us, and your page stays saved on your phone." },
   { t: "Put it in your bio", b: "Paste your link into Instagram, TikTok and Facebook. Change anything later from the same screen.", addr: true },
 ];
 
@@ -573,7 +573,7 @@ function Start({ lite }: { lite: boolean }) {
       <Fade lite={lite} className="relative z-[1] mx-auto max-w-[760px] text-center">
         <Heading big center><Two a="Start" b="yours" /></Heading>
         <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Pick a look and start filling it in.</p>
-        <Chips items={["It saves on your phone as you go", "Nothing is charged until you publish", "Switch looks any time"]} />
+        <Chips items={["It saves on your phone as you go", "Nothing is charged yet", "Switch looks any time"]} />
         <div className="mx-auto mt-12 grid max-w-[560px] grid-cols-2 gap-4">
           {LOOKS.map((l) => (
             <a key={l.id} href={`/build/?look=${l.id}`} className="l-card group overflow-hidden rounded-[22px] text-left transition-[border-color,box-shadow] hover:border-indigo-300/50 hover:shadow-[0_0_0_1px_rgba(165,180,252,.5),0_30px_80px_-30px_rgba(110,80,255,.8)]">
