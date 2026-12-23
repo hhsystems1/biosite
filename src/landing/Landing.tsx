@@ -253,13 +253,23 @@ const HERO = [
   { src: "/hhs/", p: hhs, name: "Helping Hands Systems", line: "Websites, phone agents and RivRyn · Victoria, TX", photo: "/media/hhs/logo.webp", slug: "hhs" },
   { src: "/stephen/", p: stephen, name: "Stephen Curry", line: "Websites for local businesses · Victoria, TX", photo: stephen.portrait, slug: "stephen" },
 ];
+// Real screenshots of the Instagram profile, with the bio link showing, go here by page slug
+// (for example "hhs": "/media/hhs/instagram-profile.webp"). Until one is added, the plain card below shows instead.
+// Never draw a fake Instagram profile or make up follower numbers.
+const PROFILE_SHOTS: Record<string, string> = {};
 function HeroPhones({ lite }: { lite: boolean }) {
   const [i, setI] = useState(0);
   const next = () => setI((x) => (x + 1) % HERO.length); // after each recording plays through once
   const h = HERO[i];
   return (
     <div className="relative mx-auto w-full max-w-[360px]">
-      {/* a social profile, drawn: photo, name, bio, and the one link that matters */}
+      {PROFILE_SHOTS[h.slug]
+        ? <figure className="l-card relative z-10 overflow-hidden rounded-[24px] p-2">
+            <img src={PROFILE_SHOTS[h.slug]} alt={`${h.name}'s Instagram profile with the bio link`} className="w-full rounded-[18px]" />
+            <figcaption className="px-2 pb-1 pt-2 text-[12px] text-white/50">The real profile, with the link in the bio</figcaption>
+          </figure>
+        : <>
+      {/* until a real screenshot is added: a plain card with photo, name, bio and the one link that matters */}
       <div className="l-card relative z-10 rounded-[24px] p-4">
         <div className="flex items-center gap-3">
           <img src={h.photo} alt="" className="h-14 w-14 rounded-full bg-black/40 object-cover ring-2 ring-pink-400/70" />
@@ -269,8 +279,9 @@ function HeroPhones({ lite }: { lite: boolean }) {
           <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></svg>
           {linkLabel(h.slug)}
         </p>
-        <p className="mt-2 text-[11px] text-white/40">How it looks in a profile</p>
+        <p className="mt-2 text-[12px] text-white/50">How it looks in a profile</p>
       </div>
+          </>}
       <div aria-hidden="true" className="relative mx-auto h-12 w-[2px] bg-gradient-to-b from-sky-300 to-violet-500 shadow-[0_0_16px_rgba(56,189,248,.9)]"><span className="drop absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 rounded-full bg-sky-200 shadow-[0_0_14px_4px_rgba(56,189,248,.9)]" /></div>
       <div className="relative mx-auto w-[76%]"><Depth ring={false} />
         <RotatingPhone items={HERO} i={i} tilt onLoop={!lite ? next : undefined} label={`${h.name}'s link-in-bio page on a phone`} />

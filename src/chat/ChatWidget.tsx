@@ -19,6 +19,8 @@ export default function ChatWidget({ name, avatar, greeting, topics, whatsapp, p
   const [sent, setSent] = useState(false);
   const end = useRef<HTMLDivElement>(null);
   // Netlify's preview bar sits at the bottom of preview links, so lift the helper above it there.
+  // On the live site Netlify shows a "Powered by Netlify" badge in the bottom right corner,
+  // so the button sits above that too (Dec 22: the badge was covering it on an iPhone).
   const [lift, setLift] = useState(false);
   useEffect(() => { setLift(/^deploy-preview-.*\.netlify\.app$/.test(location.hostname)); }, []);
   // ?shot=1 hides the helper, for clean screen recordings of a page (used for the landing page phone videos).
@@ -72,7 +74,7 @@ export default function ChatWidget({ name, avatar, greeting, topics, whatsapp, p
     <>
       {!open && (
         <button type="button" onClick={() => { setOpen(true); setTimeout(() => input.current?.focus(), 50); }}
-          className={`fixed right-4 z-50 flex items-center ${lift ? "bottom-[72px]" : "bottom-4"} gap-2 rounded-full bg-[#0d1124]/90 py-1.5 pl-1.5 pr-4 text-[15px] font-semibold text-white shadow-[0_12px_40px_-10px_rgba(56,189,248,.7),inset_0_0_0_1px_rgba(125,211,252,.4)] backdrop-blur`}>
+          className={`fixed right-4 z-50 flex items-center ${lift ? "bottom-[72px]" : "bottom-[92px]"} gap-2 rounded-full bg-[#0d1124]/90 py-1.5 pl-1.5 pr-4 text-[15px] font-semibold text-white shadow-[0_12px_40px_-10px_rgba(56,189,248,.7),inset_0_0_0_1px_rgba(125,211,252,.4)] backdrop-blur`}>
           <img src={avatar} alt="" className="h-11 w-11 rounded-full bg-[#141a33] object-contain" />
           Ask me
         </button>

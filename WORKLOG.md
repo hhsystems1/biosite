@@ -9,6 +9,16 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 
 
 
+## Dec 22, 8:02 PM: room for a real Instagram profile picture, chat button clear of the Netlify badge (preview, PR 1)
+- Ask (Stephen, Dec 22, with a screenshot of openhand on his iPhone): show a real picture of an Instagram profile with the link in it, not a made-up card. His screenshot also showed the "Powered by Netlify" badge covering the chat button, and the old "Start building" button in the top bar.
+- Change:
+  - The opening now has a spot for a real profile screenshot (PROFILE_SHOTS in src/landing/Landing.tsx). It shows the real picture once one is added; until then the plain card stays. No fake Instagram profile or follower numbers.
+  - On the live site the chat button now sits above the Netlify badge in the bottom right corner.
+  - The top bar was already changed on this preview to brand plus menu (entry below); the live site still has the old bar until this preview goes live.
+- How: edited src/landing/Landing.tsx and src/chat/ChatWidget.tsx.
+- Credits: none.
+- Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/
+
 ## Dec 22, 5:48 PM: the landing page explains the avatar page first (preview, branch clean-structure, PR 1)
 - Ask (Stephen, Dec 22): get things organized; the bio avatar pages need a landing page that says what the page is, what it does, and the next step into the builder.
 - Change:
