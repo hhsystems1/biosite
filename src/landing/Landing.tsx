@@ -203,9 +203,9 @@ function Checks({ items }: { items: string[] }) {
   );
 }
 // The same checkmarks as glass pills in a centered row, for the centered sections.
-function Chips({ items }: { items: string[] }) {
+function Chips({ items, left = false }: { items: string[]; left?: boolean }) {
   return (
-    <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2.5">
+    <ul className={`mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2.5 ${left ? "lg:mx-0 lg:justify-start" : ""}`}>
       {items.map((x) => (
         <li key={x} className="l-btn-glass flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 text-[15px] text-white/90"><Tick /><span>{x}</span></li>
       ))}
@@ -215,9 +215,9 @@ function Chips({ items }: { items: string[] }) {
 function Button({ href, children, center = false }: { href: string; children: React.ReactNode; center?: boolean }) {
   return <div className={`mt-9 ${center ? "flex justify-center" : ""}`}><a href={href} className="l-btn l-btn-primary w-full sm:w-auto">{children} <Arrow /></a></div>;
 }
-function Quiet({ links }: { links: { href: string; label: string }[] }) {
+function Quiet({ links, left = false }: { links: { href: string; label: string }[]; left?: boolean }) {
   return (
-    <p className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px]">
+    <p className={`mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px] ${left ? "lg:justify-start" : ""}`}>
       {links.map((l) => <a key={l.href} href={l.href} className="font-medium text-indigo-200 underline decoration-indigo-200/30 underline-offset-4 hover:decoration-indigo-200">{l.label}</a>)}
     </p>
   );
@@ -279,24 +279,28 @@ function HeroPhones({ lite }: { lite: boolean }) {
   );
 }
 
+// On wide screens the hero is two columns, words on the left and the real page on the right,
+// so the demo is in the first screen. On phones it stays centered with the page under the words.
 function Hero({ lite }: { lite: boolean }) {
   return (
-    <section id="top" className="relative px-5 pb-10 pt-28 md:pb-16 md:pt-32">
-      <div className="relative z-[2] mx-auto max-w-5xl text-center">
-        <p className="mb-5 text-[13px] font-semibold uppercase tracking-[0.24em] text-indigo-200/70">Avatar pages</p>
-        <h1 className="l-h pb-[.06em] [text-wrap:balance] text-[clamp(30px,8.2vw,100px)]">
-          <span className="l-metal block">The link in your bio</span><span className="l-accent block">is their first tap.</span>
-        </h1>
-        <p className="mx-auto mt-7 max-w-[46ch] text-[18px] leading-relaxed text-white/75 md:text-[20px]">Most of the time it opens a plain list of buttons. It could open you. Build your own page in a few minutes, on one short link:</p>
-        <Chips items={["Your face and one line about you", "The way people reach you", "Your free offer", "What you sell", "Your socials"]} />
-        <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-          <a href="/build/" className="l-btn l-btn-primary">Start building <Arrow /></a>
-          <a href="#examples" className="l-btn l-btn-glass">See real examples</a>
+    <section id="top" className="relative px-5 pb-10 pt-28 md:pb-16 md:pt-32 lg:pb-20 lg:pt-28">
+      <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-[1.2fr_.8fr] lg:items-center lg:gap-14">
+        <div className="relative z-[2] mx-auto max-w-5xl text-center lg:mx-0 lg:text-left">
+          <p className="mb-5 text-[13px] font-semibold uppercase tracking-[0.24em] text-indigo-200/70">Avatar pages</p>
+          <h1 className="l-h pb-[.06em] [text-wrap:balance] text-[clamp(30px,8.2vw,100px)] lg:text-[clamp(56px,5.6vw,84px)]">
+            <span className="l-metal block">The link in your bio</span><span className="l-accent block">is their first tap.</span>
+          </h1>
+          <p className="mx-auto mt-7 max-w-[46ch] text-[18px] leading-relaxed text-white/75 md:text-[20px] lg:mx-0">Most of the time it opens a plain list of buttons. It could open you. Build your own page in a few minutes, on one short link:</p>
+          <Chips items={["Your face and one line about you", "The way people reach you", "Your free offer", "What you sell", "Your socials"]} left />
+          <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start">
+            <a href="/build/" className="l-btn l-btn-primary">Start building <Arrow /></a>
+            <a href="#examples" className="l-btn l-btn-glass">See real examples</a>
+          </div>
+          <Quiet links={[{ href: "#looks", label: "See the looks" }]} left />
         </div>
-        <Quiet links={[{ href: "#looks", label: "See the looks" }]} />
-      </div>
-      <div className="relative mx-auto mt-14 max-w-6xl md:mt-16">
-        <div className="relative z-[1]"><HeroPhones lite={lite} /></div>
+        <div className="relative mx-auto mt-14 max-w-6xl md:mt-16 lg:mt-0 lg:w-full">
+          <div className="relative z-[1]"><HeroPhones lite={lite} /></div>
+        </div>
       </div>
     </section>
   );
@@ -375,7 +379,7 @@ function Avatar({ lite }: { lite: boolean }) {
           <Button href="/build/">Start building</Button>
         </Fade>
         <Fade lite={lite} className="relative">
-          <div className="relative mx-auto w-[74%] max-w-[320px]">
+          <div className="relative mx-auto w-[74%] max-w-[320px] md:max-w-[290px]">
             <Depth />
             <Phone src="/shayne/" p={shayne} lite={lite} className="relative" label="Shayne McCarthy's avatar page on a phone" />
           </div>
