@@ -362,7 +362,7 @@ function Looks({ lite }: { lite: boolean }) {
       <div className="mx-auto max-w-6xl">
         <Fade lite={lite} className="mx-auto max-w-[640px] text-center">
           <Heading big center><Two a="Pick a" b="look" /></Heading>
-          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance] md:max-w-[64ch]">Each one is a real page. Pick one, fill in your details, and switch looks any time without starting over.</p>
+          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance] md:max-w-[700px]">Each one is a real page. Pick one, fill in your details, and switch looks any time without starting over.</p>
         </Fade>
         <div className="mt-20 flex flex-col gap-28 md:mt-28 md:gap-40">
           {LOOKS.map((l, i) => <LookRow key={l.id} l={l} i={i} lite={lite} />)}
@@ -560,7 +560,7 @@ function How({ lite }: { lite: boolean }) {
             <Depth />
             <Phone src="/stephen/guide/" p={stephen} lite={lite} className="relative" />
           </div>
-          <p className="mt-10 text-center text-[15px] text-white/65">Stephen's page again, switched to Guide.</p>
+          <p className="relative z-10 mt-10 text-center text-[15px] text-white/65">Stephen's page again, switched to Guide.</p>
         </Fade>
       </div>
     </section>

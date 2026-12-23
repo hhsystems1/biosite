@@ -16,6 +16,7 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
   - On the live site the chat button now sits above the Netlify badge in the bottom right corner.
   - The top bar was already changed on this preview to brand plus menu (entry below); the live site still has the old bar until this preview goes live.
 - Grade after this: B+ desktop, A- phone. Then on desktop: section headings sized below the main headline, one tighter section gap, the hero phone fits in the first screen, the Shayne caption sits above the phone's shadow, the Pick a look line stays on one line.
+- Final separate grade: A- desktop, A- phone. Last touch: the Pick a look line widened so it stays on one line; the caption under the How it works phone sits above the phone's shadow.
 - How: edited src/landing/Landing.tsx and src/chat/ChatWidget.tsx.
 - Credits: none.
 - Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/
