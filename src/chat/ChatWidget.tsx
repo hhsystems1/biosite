@@ -28,21 +28,22 @@ export default function ChatWidget({ name, avatar, greeting, topics, whatsapp, p
   useEffect(() => { setHidden(new URLSearchParams(location.search).has("shot")); }, []);
   const input = useRef<HTMLInputElement>(null);
   // The button shows once the visitor scrolls a little, so it never covers the first screen's buttons on a phone.
-  // While the visitor is scrolling down to read, it tucks away; it comes back when they scroll up or stop.
+  // So it never sits on top of what someone is reading: it shows when they scroll back up
+  // (looking for something) or reach the end of the page, and tucks away while they scroll down.
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    let last = scrollY, t = 0;
+    let last = scrollY;
     const f = () => {
-      const y = scrollY, down = y > last + 2;
+      const y = scrollY, end = y + innerHeight > document.documentElement.scrollHeight - 300;
+      if (y <= 240) setScrolled(false);
+      else if (end) setScrolled(true);
+      else if (y > last + 2) setScrolled(false);
+      else if (y < last - 2) setScrolled(true);
       last = y;
-      clearTimeout(t);
-      if (y <= 240) { setScrolled(false); return; }
-      if (down) setScrolled(false); else setScrolled(true);
-      t = window.setTimeout(() => setScrolled(scrollY > 240), 900);
     };
     f();
     addEventListener("scroll", f, { passive: true });
-    return () => { removeEventListener("scroll", f); clearTimeout(t); };
+    return () => removeEventListener("scroll", f);
   }, []);
 
   useEffect(() => {

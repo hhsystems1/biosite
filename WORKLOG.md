@@ -12,7 +12,7 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 ## Dec 22, 10:12 PM: chat button stays out of the way on phones; wording true to today (preview, PR 1)
 - Ask (relayed from the main chat): the "Ask me" pill covered text on phones all the way down; the page promised checkout that isn't switched on.
 - Change:
-  - On phones the chat button is a small round monkey button with no label (screen readers still hear "Ask me"). On every screen size it tucks away while you scroll down and comes back when you scroll up or stop.
+  - On phones the chat button is a small round monkey button with no label (screen readers still hear "Ask me"). On every screen size it stays tucked away while you read and scroll down, and shows when you scroll back up or reach the end of the page, so it never sits on top of text you are reading.
   - How it works step 3 is now "Send it in": pick your username and send your page in; checkout isn't switched on yet, so nothing is charged; your details come to us and your page stays saved on your phone. The pill says "Nothing is charged yet". The chat helper's "How does it work?" answer says the same.
 - How: edited src/chat/ChatWidget.tsx, src/landing/Landing.tsx, src/chat/scripts.ts; rechecked at 390 and 430 with iPhone emulation.
 - Credits: none.
