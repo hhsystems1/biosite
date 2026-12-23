@@ -287,7 +287,7 @@ function Hero({ lite }: { lite: boolean }) {
       <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-[1.2fr_.8fr] lg:items-center lg:gap-14">
         <div className="relative z-[2] mx-auto max-w-5xl text-center lg:mx-0 lg:text-left">
           <p className="mb-5 text-[13px] font-semibold uppercase tracking-[0.24em] text-indigo-200/70">Avatar pages</p>
-          <h1 className="l-h pb-[.06em] [text-wrap:balance] text-[clamp(30px,8.2vw,100px)] lg:text-[clamp(56px,5.6vw,84px)]">
+          <h1 className="l-h pb-[.06em] [text-wrap:balance] text-[clamp(30px,8.2vw,100px)] lg:text-[clamp(50px,5vw,72px)] lg:[&_span]:whitespace-nowrap">
             <span className="l-metal block">The link in your bio</span><span className="l-accent block">is their first tap.</span>
           </h1>
           <p className="mx-auto mt-7 max-w-[46ch] text-[18px] leading-relaxed text-white/75 md:text-[20px] lg:mx-0">Most of the time it opens a plain list of buttons. It could open you. Build your own page in a few minutes, on one short link:</p>
