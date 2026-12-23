@@ -20,6 +20,7 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
   - Includes the solar link fix (links go to helpinghandssystems.com/solar).
 - Separate reviewer grade, first pass: D at phone and desktop. Lower sections were slow to appear (blank starfield), uneven gaps, the phone screen went black between loops, captions under 15px.
 - Fixes after the grade: sections start showing a little before they reach the screen and always show after a few seconds; one section gap on desktop; hero phone moved up; a still sits behind each phone recording so the screen never goes black; captions 15px in one color; centered subtext uses balanced line breaks.
+- Second grade: B+ phone, B- desktop. Then: two-part headings break as two clean lines, hero sits higher, short subtext stays on one line on desktop, How it works button lines up with the rest, body text avoids lone last words, one section gap.
 - How: edited src/landing/Landing.tsx and src/index.css; checked on the Netlify deploy preview at phone and desktop width.
 - Credits: none.
 - Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/

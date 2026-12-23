@@ -173,7 +173,9 @@ function RotatingPhone({ items, i, label, onLoop, tilt = false }: { items: { src
 // Shared pieces, one system for the whole page (Dec 21, modeled on the clean, deep, spacious feel Stephen pointed to):
 // one heavy font, headings in light metal with the key words in a blue-to-violet gradient, glass pill buttons,
 // glass cards with a glow behind them, light arcs for depth, and a lot of room between sections.
-function Two({ a, b }: { a: string; b?: string }) {
+function Two({ a, b, stack = false }: { a: string; b?: string; stack?: boolean }) {
+  // stack: each part on its own line, so a two-part heading never breaks in an odd place.
+  if (stack) return <><span className="l-metal block">{a}</span>{b && <span className="l-accent block">{b}</span>}</>;
   return <><span className="l-metal">{a}</span>{b && <> <span className="l-accent">{b}</span></>}</>;
 }
 function Heading({ kicker, children, big = false, center = false }: { kicker?: string; children: React.ReactNode; big?: boolean; center?: boolean }) {
@@ -279,10 +281,10 @@ function HeroPhones({ lite }: { lite: boolean }) {
 
 function Hero({ lite }: { lite: boolean }) {
   return (
-    <section id="top" className="relative px-5 pb-10 pt-28 md:pb-16 md:pt-40">
+    <section id="top" className="relative px-5 pb-10 pt-28 md:pb-16 md:pt-32">
       <div className="relative z-[2] mx-auto max-w-5xl text-center">
         <p className="mb-5 text-[13px] font-semibold uppercase tracking-[0.24em] text-indigo-200/70">Avatar pages</p>
-        <h1 className="l-h pb-[.06em] [text-wrap:balance] text-[clamp(30px,8.2vw,116px)]">
+        <h1 className="l-h pb-[.06em] [text-wrap:balance] text-[clamp(30px,8.2vw,100px)]">
           <span className="l-metal block">The link in your bio</span><span className="l-accent block">is their first tap.</span>
         </h1>
         <p className="mx-auto mt-7 max-w-[46ch] text-[18px] leading-relaxed text-white/75 md:text-[20px]">Most of the time it opens a plain list of buttons. It could open you. Build your own page in a few minutes, on one short link:</p>
@@ -341,11 +343,11 @@ function LookRow({ l, i, lite }: { l: (typeof LOOKS)[number]; i: number; lite: b
 }
 function Looks({ lite }: { lite: boolean }) {
   return (
-    <section id="looks" className="relative scroll-mt-16 px-5 py-20 md:py-28">
+    <section id="looks" className="relative scroll-mt-16 px-5 py-20 md:py-24">
       <div className="mx-auto max-w-6xl">
         <Fade lite={lite} className="mx-auto max-w-[640px] text-center">
           <Heading big center><Two a="Pick a" b="look" /></Heading>
-          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Each one is a real page. Pick one, fill in your details, and switch looks any time without starting over.</p>
+          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance] md:max-w-[56ch]">Each one is a real page. Pick one, fill in your details, and switch looks any time without starting over.</p>
         </Fade>
         <div className="mt-20 flex flex-col gap-28 md:mt-28 md:gap-40">
           {LOOKS.map((l, i) => <LookRow key={l.id} l={l} i={i} lite={lite} />)}
@@ -360,10 +362,10 @@ function Looks({ lite }: { lite: boolean }) {
 // Shayne's pages were made for them by hand, so the note under the phone says so.
 function Avatar({ lite }: { lite: boolean }) {
   return (
-    <section id="avatar" className="relative scroll-mt-16 px-5 py-20 md:py-28">
-      <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-20">
+    <section id="avatar" className="relative scroll-mt-16 px-5 py-20 md:py-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-16">
         <Fade lite={lite}>
-          <Heading big><Two a="What's an" b="avatar page?" /></Heading>
+          <Heading big><Two a="What's an" b="avatar page?" stack /></Heading>
           <p className="mt-6 max-w-[46ch] text-[17.5px] leading-relaxed text-white/70">It's the page that opens when someone taps the link in your bio. Instead of a list of buttons, they meet you: your photo in the middle, what you do around you, and one button to reach you.</p>
           <Checks items={[
             "Opens from the link in your Instagram, TikTok or Facebook bio",
@@ -388,10 +390,10 @@ function Avatar({ lite }: { lite: boolean }) {
 function Does({ lite }: { lite: boolean }) {
   const rows: [string, number][] = [["Message me on WhatsApp", 31], ["Free guide", 18], ["Shop", 12]];
   return (
-    <section id="what" className="relative scroll-mt-16 px-5 py-20 md:py-28">
-      <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-20">
+    <section id="what" className="relative scroll-mt-16 px-5 py-20 md:py-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-16">
         <Fade lite={lite}>
-          <Heading big><Two a="What it does" b="for you" /></Heading>
+          <Heading big><Two a="What it does" b="for you" stack /></Heading>
           <p className="mt-6 max-w-[44ch] text-[17.5px] leading-relaxed text-white/70">One link that does what a plain list of buttons can't.</p>
           <Checks items={[
             "Shows who you are before anyone messages you",
@@ -451,10 +453,10 @@ function Examples({ lite }: { lite: boolean }) {
   const N = EXAMPLES.length;
   const pick = (n: number) => { setI(n); setHeld(true); };
   return (
-    <section id="examples" className="relative scroll-mt-16 px-5 py-20 md:py-28">
+    <section id="examples" className="relative scroll-mt-16 px-5 py-20 md:py-24">
       <Fade lite={lite} className="relative z-[2] mx-auto max-w-[720px] text-center">
         <Heading big center><Two a="Real" b="examples" /></Heading>
-        <p className="mx-auto mt-6 max-w-[44ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">These are real pages, shown the way people see them on a phone.</p>
+        <p className="mx-auto mt-6 max-w-[44ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance] md:max-w-[60ch]">These are real pages, shown the way people see them on a phone.</p>
       </Fade>
       <div className="relative mx-auto mt-16 max-w-6xl md:mt-24">
         <div className="relative z-[1] mx-auto w-[70%] max-w-[300px]">
@@ -476,7 +478,7 @@ function Examples({ lite }: { lite: boolean }) {
       </div>
       <Fade lite={lite} className="relative z-[2] mx-auto mt-14 max-w-[720px] text-center">
         <p className="text-[17px] font-semibold" aria-live="polite">{e.p.first} {e.p.last} · {e.look}</p>
-        <p className="mx-auto mt-1 max-w-[36ch] text-[15px] text-white/60">{e.line}</p>
+        <p className="mx-auto mt-1 max-w-[44ch] text-[15px] text-white/65 [text-wrap:balance]">{e.line}</p>
         <div className="mt-4 flex justify-center gap-1" role="group" aria-label="Pick an example">
           {EXAMPLES.map((x, n) => (
             <button key={x.src} type="button" aria-label={`${x.p.first} ${x.p.last}, ${x.look}`} aria-pressed={n === i} onClick={() => pick(n)}
@@ -519,7 +521,7 @@ const STEPS: { t: string; b: string; list?: string[]; addr?: boolean }[] = [
 // Four short steps, one button, and one picture: the same page shown in the other look.
 function How({ lite }: { lite: boolean }) {
   return (
-    <section id="how" className="relative px-5 py-20 md:py-28">
+    <section id="how" className="relative px-5 py-20 md:py-24">
       <div className="mx-auto grid max-w-6xl items-start gap-14 md:grid-cols-[1.1fr_.9fr] md:gap-20">
         <Fade lite={lite}>
           <Heading big><Two a="How it" b="works" /></Heading>
@@ -536,7 +538,7 @@ function How({ lite }: { lite: boolean }) {
               </li>
             ))}
           </ol>
-          <div className="pl-0 sm:pl-[60px]"><Button href="/build/">Start building</Button></div>
+          <Button href="/build/">Start building</Button>
         </Fade>
         <Fade lite={lite} className="md:sticky md:top-24">
           <div className="relative mx-auto w-[74%] max-w-[320px]">
@@ -574,7 +576,7 @@ function Start({ lite }: { lite: boolean }) {
 export default function Landing() {
   const lite = useLite();
   return (
-    <div className="t-orbit relative min-h-screen overflow-x-clip text-white">
+    <div className="t-orbit relative min-h-screen overflow-x-clip text-white [&_li]:[text-wrap:pretty] [&_p]:[text-wrap:pretty]">
       <Stars lite={lite} />
       <div aria-hidden="true" className="l-nebula" />
       <div className="relative z-[1]">
