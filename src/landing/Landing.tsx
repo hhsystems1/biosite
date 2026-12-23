@@ -182,7 +182,7 @@ function Heading({ kicker, children, big = false, center = false }: { kicker?: s
   return (
     <div className={center ? "text-center" : ""}>
       {kicker && <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.24em] text-indigo-200/70">{kicker}</p>}
-      <h2 className={`l-h pb-[.06em] [text-wrap:balance] ${big ? "text-[clamp(44px,9.5vw,88px)]" : "text-[clamp(38px,8vw,64px)]"}`}>{children}</h2>
+      <h2 className={`l-h pb-[.06em] [text-wrap:balance] ${big ? "text-[clamp(44px,9.5vw,88px)] lg:text-[clamp(44px,4.2vw,60px)]" : "text-[clamp(38px,8vw,64px)] lg:text-[clamp(38px,3.6vw,52px)]"}`}>{children}</h2>
     </div>
   );
 }
@@ -262,7 +262,7 @@ function HeroPhones({ lite }: { lite: boolean }) {
   const next = () => setI((x) => (x + 1) % HERO.length); // after each recording plays through once
   const h = HERO[i];
   return (
-    <div className="relative mx-auto w-full max-w-[360px]">
+    <div className="relative mx-auto w-full max-w-[360px] lg:max-w-[310px]">
       {PROFILE_SHOTS[h.slug]
         ? <figure className="l-card relative z-10 overflow-hidden rounded-[24px] p-2">
             <img src={PROFILE_SHOTS[h.slug]} alt={`${h.name}'s Instagram profile with the bio link`} className="w-full rounded-[18px]" />
@@ -358,11 +358,11 @@ function LookRow({ l, i, lite }: { l: (typeof LOOKS)[number]; i: number; lite: b
 }
 function Looks({ lite }: { lite: boolean }) {
   return (
-    <section id="looks" className="relative scroll-mt-16 px-5 py-20 md:py-24">
+    <section id="looks" className="relative scroll-mt-16 px-5 py-20 md:py-20">
       <div className="mx-auto max-w-6xl">
         <Fade lite={lite} className="mx-auto max-w-[640px] text-center">
           <Heading big center><Two a="Pick a" b="look" /></Heading>
-          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance] md:max-w-[56ch]">Each one is a real page. Pick one, fill in your details, and switch looks any time without starting over.</p>
+          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance] md:max-w-[64ch]">Each one is a real page. Pick one, fill in your details, and switch looks any time without starting over.</p>
         </Fade>
         <div className="mt-20 flex flex-col gap-28 md:mt-28 md:gap-40">
           {LOOKS.map((l, i) => <LookRow key={l.id} l={l} i={i} lite={lite} />)}
@@ -377,7 +377,7 @@ function Looks({ lite }: { lite: boolean }) {
 // Shayne's pages were made for them by hand, so the note under the phone says so.
 function Avatar({ lite }: { lite: boolean }) {
   return (
-    <section id="avatar" className="relative scroll-mt-16 px-5 py-20 md:py-24">
+    <section id="avatar" className="relative scroll-mt-16 px-5 py-20 md:py-20">
       <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-16">
         <Fade lite={lite}>
           <Heading big><Two a="What's an" b="avatar page?" stack /></Heading>
@@ -394,7 +394,7 @@ function Avatar({ lite }: { lite: boolean }) {
             <Depth />
             <Phone src="/shayne/" p={shayne} lite={lite} className="relative" label="Shayne McCarthy's avatar page on a phone" />
           </div>
-          <p className="mx-auto mt-10 max-w-[38ch] text-center text-[15px] leading-relaxed text-white/65">Shayne's page. His and Stephen's pages use a moving cut-out of them that we made by hand. In the builder, your page starts with your photo.</p>
+          <p className="relative z-10 mx-auto mt-10 max-w-[38ch] text-center text-[15px] leading-relaxed text-white/65">Shayne's page. His and Stephen's pages use a moving cut-out of them that we made by hand. In the builder, your page starts with your photo.</p>
         </Fade>
       </div>
     </section>
@@ -405,7 +405,7 @@ function Avatar({ lite }: { lite: boolean }) {
 function Does({ lite }: { lite: boolean }) {
   const rows: [string, number][] = [["Message me on WhatsApp", 31], ["Free guide", 18], ["Shop", 12]];
   return (
-    <section id="what" className="relative scroll-mt-16 px-5 py-20 md:py-24">
+    <section id="what" className="relative scroll-mt-16 px-5 py-20 md:py-20">
       <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-16">
         <Fade lite={lite}>
           <Heading big><Two a="What it does" b="for you" stack /></Heading>
@@ -468,7 +468,7 @@ function Examples({ lite }: { lite: boolean }) {
   const N = EXAMPLES.length;
   const pick = (n: number) => { setI(n); setHeld(true); };
   return (
-    <section id="examples" className="relative scroll-mt-16 px-5 py-20 md:py-24">
+    <section id="examples" className="relative scroll-mt-16 px-5 py-20 md:py-20">
       <Fade lite={lite} className="relative z-[2] mx-auto max-w-[720px] text-center">
         <Heading big center><Two a="Real" b="examples" /></Heading>
         <p className="mx-auto mt-6 max-w-[44ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance] md:max-w-[60ch]">These are real pages, shown the way people see them on a phone.</p>
@@ -536,7 +536,7 @@ const STEPS: { t: string; b: string; list?: string[]; addr?: boolean }[] = [
 // Four short steps, one button, and one picture: the same page shown in the other look.
 function How({ lite }: { lite: boolean }) {
   return (
-    <section id="how" className="relative px-5 py-20 md:py-24">
+    <section id="how" className="relative px-5 py-20 md:py-20">
       <div className="mx-auto grid max-w-6xl items-start gap-14 md:grid-cols-[1.1fr_.9fr] md:gap-20">
         <Fade lite={lite}>
           <Heading big><Two a="How it" b="works" /></Heading>

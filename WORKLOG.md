@@ -15,6 +15,7 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
   - The opening now has a spot for a real profile screenshot (PROFILE_SHOTS in src/landing/Landing.tsx). It shows the real picture once one is added; until then the plain card stays. No fake Instagram profile or follower numbers.
   - On the live site the chat button now sits above the Netlify badge in the bottom right corner.
   - The top bar was already changed on this preview to brand plus menu (entry below); the live site still has the old bar until this preview goes live.
+- Grade after this: B+ desktop, A- phone. Then on desktop: section headings sized below the main headline, one tighter section gap, the hero phone fits in the first screen, the Shayne caption sits above the phone's shadow, the Pick a look line stays on one line.
 - How: edited src/landing/Landing.tsx and src/chat/ChatWidget.tsx.
 - Credits: none.
 - Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/
