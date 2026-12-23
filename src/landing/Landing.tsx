@@ -180,7 +180,7 @@ function Two({ a, b, stack = false }: { a: string; b?: string; stack?: boolean }
 }
 function Heading({ kicker, children, big = false, center = false }: { kicker?: string; children: React.ReactNode; big?: boolean; center?: boolean }) {
   return (
-    <div className={center ? "text-center" : ""}>
+    <div className={center ? "text-center" : "max-md:text-center"}>
       {kicker && <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.24em] text-indigo-200/70">{kicker}</p>}
       <h2 className={`l-h pb-[.06em] [text-wrap:balance] ${big ? "text-[clamp(44px,9.5vw,88px)] lg:text-[clamp(44px,4.2vw,60px)]" : "text-[clamp(38px,8vw,64px)] lg:text-[clamp(38px,3.6vw,52px)]"}`}>{children}</h2>
     </div>
@@ -195,7 +195,7 @@ function Tick() {
 }
 function Checks({ items }: { items: string[] }) {
   return (
-    <ul className="mt-7 flex flex-col gap-4">
+    <ul className="mt-7 flex flex-col gap-4 max-md:mx-auto max-md:w-fit">
       {items.map((x) => (
         <li key={x} className="flex items-start gap-3 text-[16.5px] leading-snug text-white/90"><Tick /><span className="pt-[3px]">{x}</span></li>
       ))}
@@ -273,7 +273,7 @@ function HeroPhones({ lite }: { lite: boolean }) {
       <div className="l-card relative z-10 rounded-[24px] p-4">
         <div className="flex items-center gap-3">
           <img src={h.photo} alt="" className="h-14 w-14 rounded-full bg-black/40 object-cover ring-2 ring-pink-400/70" />
-          <div><p className="text-[15px] font-semibold">{h.name}</p><p className="text-[13px] leading-snug text-mist">{h.line}</p></div>
+          <div><p className="text-[15px] font-semibold">{h.name}</p><p className="text-[15px] leading-snug text-mist">{h.line}</p></div>
         </div>
         <p className="bio-link mt-3 inline-flex items-center gap-1.5 rounded-[4px] px-1.5 py-0.5 text-[14px] font-semibold text-sky-300">
           <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></svg>
@@ -340,9 +340,9 @@ function LookRow({ l, i, lite }: { l: (typeof LOOKS)[number]; i: number; lite: b
     <Fade lite={lite} className={`grid items-center gap-12 md:grid-cols-2 md:gap-20 ${i % 2 ? "" : "md:[&>*:first-child]:order-2"}`}>
       <div>
         <Heading kicker={`LOOK 0${i + 1}`}><Two a={l.name} /></Heading>
-        <p className="mt-6 max-w-[44ch] text-[17.5px] leading-relaxed text-white/70">{l.line}</p>
+        <p className="mt-6 max-w-[44ch] text-[17.5px] leading-relaxed max-md:mx-auto max-md:text-center text-white/70">{l.line}</p>
         <Checks items={LOOK_CHECKS[l.id]} />
-        <p className="mt-6 text-[15px] text-white/65">Shown with {l.p.first} {l.p.last}'s page.</p>
+        <p className="mt-6 text-[15px] text-white/65 max-md:text-center">Shown with {l.p.first} {l.p.last}'s page.</p>
         <Button href={`/build/?look=${l.id}`}>Build with {l.name}</Button>
       </div>
       <div>
@@ -381,7 +381,7 @@ function Avatar({ lite }: { lite: boolean }) {
       <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-16">
         <Fade lite={lite}>
           <Heading big><Two a="What's an" b="avatar page?" stack /></Heading>
-          <p className="mt-6 max-w-[46ch] text-[17.5px] leading-relaxed text-white/70">It's the page that opens when someone taps the link in your bio. Instead of a list of buttons, they meet you: your photo in the middle, what you do around you, and one button to reach you.</p>
+          <p className="mt-6 max-w-[46ch] text-[17.5px] leading-relaxed max-md:mx-auto max-md:text-center text-white/70">It's the page that opens when someone taps the link in your bio. Instead of a list of buttons, they meet you: your photo in the middle, what you do around you, and one button to reach you.</p>
           <Checks items={[
             "Opens from the link in your Instagram, TikTok or Facebook bio",
             "Shows you first, not a list of buttons",
@@ -409,7 +409,7 @@ function Does({ lite }: { lite: boolean }) {
       <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-16">
         <Fade lite={lite}>
           <Heading big><Two a="What it does" b="for you" stack /></Heading>
-          <p className="mt-6 max-w-[44ch] text-[17.5px] leading-relaxed text-white/70">One link that does what a plain list of buttons can't.</p>
+          <p className="mt-6 max-w-[44ch] text-[17.5px] leading-relaxed max-md:mx-auto max-md:text-center text-white/70">One link that does what a plain list of buttons can't.</p>
           <Checks items={[
             "Shows who you are before anyone messages you",
             "Puts your main button one tap away: WhatsApp, text, call or booking",
@@ -500,7 +500,7 @@ function Examples({ lite }: { lite: boolean }) {
               className="grid h-10 w-10 place-items-center"><span className={`block h-2.5 rounded-full transition-all ${n === i ? "w-7 bg-gradient-to-r from-sky-300 to-violet-400" : "w-2.5 bg-white/30"}`} /></button>
           ))}
         </div>
-        <Chips items={["Two real people, two different businesses", "Each page shown in both looks", "Yours gets your photo, your links and your colors"]} />
+        <Chips items={["Two real people, two different businesses", "Each page shown in both looks", "Yours gets your photo, links and colors"]} />
         <Button href="/build/" center>Start building</Button>
       </Fade>
     </section>
@@ -547,7 +547,7 @@ function How({ lite }: { lite: boolean }) {
                 <div className="min-w-0 pt-1.5">
                   <h3 className="text-[21px] font-semibold leading-tight tracking-tight">{s.t}</h3>
                   <p className="mt-2 max-w-[50ch] text-[16px] leading-relaxed text-white/65">{s.b}</p>
-                  {s.list && <div className="-mt-1"><Checks items={s.list} /></div>}
+                  {s.list && <div className="-mt-1 [&_ul]:!mx-0"><Checks items={s.list} /></div>}
                   {s.addr && <div className="mt-4 min-w-0 max-w-full"><Address lite={lite} /></div>}
                 </div>
               </li>
@@ -569,7 +569,7 @@ function How({ lite }: { lite: boolean }) {
 
 function Start({ lite }: { lite: boolean }) {
   return (
-    <section id="start" className="relative scroll-mt-16 overflow-hidden px-5 pb-28 pt-24 md:pb-40 md:pt-32">
+    <section id="start" className="relative scroll-mt-16 overflow-hidden px-5 pb-28 pt-16 md:pb-40 md:pt-20">
       <Fade lite={lite} className="relative z-[1] mx-auto max-w-[760px] text-center">
         <Heading big center><Two a="Start" b="yours" /></Heading>
         <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Pick a look and start filling it in.</p>
