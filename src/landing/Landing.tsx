@@ -207,7 +207,7 @@ function Chips({ items, left = false }: { items: string[]; left?: boolean }) {
   return (
     <ul className={`mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2.5 ${left ? "lg:mx-0 lg:justify-start" : ""}`}>
       {items.map((x) => (
-        <li key={x} className="l-btn-glass flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 text-[15px] text-white/90"><Tick /><span>{x}</span></li>
+        <li key={x} className="l-btn-glass flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 text-[15px] text-white/90"><Tick /><span className="text-left">{x}</span></li>
       ))}
     </ul>
   );
@@ -358,7 +358,7 @@ function LookRow({ l, i, lite }: { l: (typeof LOOKS)[number]; i: number; lite: b
 }
 function Looks({ lite }: { lite: boolean }) {
   return (
-    <section id="looks" className="relative scroll-mt-16 px-5 py-20 md:py-20">
+    <section id="looks" className="relative scroll-mt-16 px-5 py-16 md:py-20">
       <div className="mx-auto max-w-6xl">
         <Fade lite={lite} className="mx-auto max-w-[640px] text-center">
           <Heading big center><Two a="Pick a" b="look" /></Heading>
@@ -377,7 +377,7 @@ function Looks({ lite }: { lite: boolean }) {
 // Shayne's pages were made for them by hand, so the note under the phone says so.
 function Avatar({ lite }: { lite: boolean }) {
   return (
-    <section id="avatar" className="relative scroll-mt-16 px-5 py-20 md:py-20">
+    <section id="avatar" className="relative scroll-mt-16 px-5 py-16 md:py-20">
       <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-16">
         <Fade lite={lite}>
           <Heading big><Two a="What's an" b="avatar page?" stack /></Heading>
@@ -405,7 +405,7 @@ function Avatar({ lite }: { lite: boolean }) {
 function Does({ lite }: { lite: boolean }) {
   const rows: [string, number][] = [["Message me on WhatsApp", 31], ["Free guide", 18], ["Shop", 12]];
   return (
-    <section id="what" className="relative scroll-mt-16 px-5 py-20 md:py-20">
+    <section id="what" className="relative scroll-mt-16 px-5 py-16 md:py-20">
       <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-16">
         <Fade lite={lite}>
           <Heading big><Two a="What it does" b="for you" stack /></Heading>
@@ -468,7 +468,7 @@ function Examples({ lite }: { lite: boolean }) {
   const N = EXAMPLES.length;
   const pick = (n: number) => { setI(n); setHeld(true); };
   return (
-    <section id="examples" className="relative scroll-mt-16 px-5 py-20 md:py-20">
+    <section id="examples" className="relative scroll-mt-16 px-5 py-16 md:py-20">
       <Fade lite={lite} className="relative z-[2] mx-auto max-w-[720px] text-center">
         <Heading big center><Two a="Real" b="examples" /></Heading>
         <p className="mx-auto mt-6 max-w-[44ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance] md:max-w-[60ch]">These are real pages, shown the way people see them on a phone.</p>
@@ -536,7 +536,7 @@ const STEPS: { t: string; b: string; list?: string[]; addr?: boolean }[] = [
 // Four short steps, one button, and one picture: the same page shown in the other look.
 function How({ lite }: { lite: boolean }) {
   return (
-    <section id="how" className="relative px-5 py-20 md:py-20">
+    <section id="how" className="relative px-5 py-16 md:py-20">
       <div className="mx-auto grid max-w-6xl items-start gap-14 md:grid-cols-[1.1fr_.9fr] md:gap-20">
         <Fade lite={lite}>
           <Heading big><Two a="How it" b="works" /></Heading>

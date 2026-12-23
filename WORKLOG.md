@@ -9,6 +9,14 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 
 
 
+## Dec 22, 10:02 PM: real phone-width check at 390 and 430 (preview, PR 1)
+- Ask (relayed from the main chat): the earlier A- phone grade was made at 500px wide, which isn't a real phone. Recheck at 390 and 430, fix, regrade.
+- How: Playwright with iPhone emulation in the Higgsfield sandbox (no credits), full-page screenshots at 390 and 430, plus an automatic check for sideways scroll, overlapping text and small body text.
+- Found at 390: the floating "Ask me" button covered "See the looks" on the first screen; one checkmark pill wrapped awkwardly; gaps between sections were large on phones. No sideways scroll and no overlapping text.
+- Change: the chat button shows once you scroll a little, so it never covers the first screen; wrapped pill text lines up; tighter section gaps on phones.
+- Credits: none.
+- Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/
+
 ## Dec 22, 8:02 PM: room for a real Instagram profile picture, chat button clear of the Netlify badge (preview, PR 1)
 - Ask (Stephen, Dec 22, with a screenshot of openhand on his iPhone): show a real picture of an Instagram profile with the link in it, not a made-up card. His screenshot also showed the "Powered by Netlify" badge covering the chat button, and the old "Start building" button in the top bar.
 - Change:
