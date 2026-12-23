@@ -15,6 +15,7 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 - Found at 390: the floating "Ask me" button covered "See the looks" on the first screen; one checkmark pill wrapped awkwardly; gaps between sections were large on phones. No sideways scroll and no overlapping text.
 - Change: the chat button shows once you scroll a little, so it never covers the first screen; wrapped pill text lines up; tighter section gaps on phones.
 - Separate grade at 390 and 430 (real phone widths, iPhone emulation): B+ at both. Then: section headings and their short lines centered on phones so every section lines up the same way; one pill reworded shorter so it stays on one line; profile card line at 15px; even gap above Start yours.
+- Second grade at 390 and 430: A- at both. Last touch: the dot in the profile card line stays with the word before it.
 - Credits: none.
 - Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/
 
