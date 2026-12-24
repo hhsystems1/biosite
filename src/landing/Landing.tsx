@@ -25,7 +25,7 @@ const LOOKS: { id: "orbit" | "guide"; name: string; p: BioPage; other: string; l
 // Top bar: brand on the left and a menu button, nothing else (SITE-STANDARDS, Dec 22). The bar is fully solid.
 const MENU = [
   { href: "#avatar", label: "What it is" }, { href: "#what", label: "What it does" }, { href: "#examples", label: "Real examples" },
-  { href: "#looks", label: "Looks" }, { href: "#how", label: "How it works" },
+  { href: "#looks", label: "Looks" }, { href: "#how", label: "How it works" }, { href: "#ways", label: "Two ways to get yours" },
 ];
 function Header() {
   const [open, setOpen] = useState(false);
@@ -567,6 +567,40 @@ function How({ lite }: { lite: boolean }) {
   );
 }
 
+// Two ways to get a page: build it yourself in the builder, or have Helping Hands Systems build it.
+// Prices aren't set yet, so each card says so and nothing here takes payment. The "have us build it"
+// button opens the chat helper, which takes their name and how to reach them.
+const WAYS: { id: string; kicker: string; name: string; line: string; items: string[]; href: string; cta: string }[] = [
+  { id: "diy", kicker: "YOURSELF", name: "Build it yourself", line: "Open the builder, fill in your details, and watch your page come together as you type.",
+    items: ["Pick Orbit or Guide", "Add your photo, your main button and what you offer", "Change anything later from the same screen"], href: "/build/", cta: "Start building" },
+  { id: "dfy", kicker: "DONE FOR YOU", name: "We build it for you", line: "Send us what you have, and we put your page together and send you the link.",
+    items: ["Drop your photos and links in a shared Google Drive folder", "Or fill in a short form with your details", "Or send your social media links and we work from those"], href: "#chat", cta: "Ask us to build it" },
+];
+function Ways({ lite }: { lite: boolean }) {
+  return (
+    <section id="ways" className="relative scroll-mt-16 px-5 py-16 md:py-20">
+      <div className="mx-auto max-w-6xl">
+        <Fade lite={lite} className="mx-auto max-w-[680px] text-center">
+          <Heading big center><Two a="Two ways to" b="get yours" /></Heading>
+          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Build it yourself, or have us build it for you.</p>
+        </Fade>
+        <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2">
+          {WAYS.map((w) => (
+            <Fade key={w.id} lite={lite} className="l-card flex flex-col rounded-[28px] p-6 md:p-8">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-indigo-200/70">{w.kicker}</p>
+              <h3 className="l-h mt-3 text-[30px] leading-tight [text-wrap:balance]"><span className="l-metal">{w.name}</span></h3>
+              <p className="mt-4 text-[16.5px] leading-relaxed text-white/70">{w.line}</p>
+              <div className="[&_ul]:!mx-0 [&_ul]:!w-auto"><Checks items={w.items} /></div>
+              <p className="mt-7 border-t border-white/10 pt-5 text-[15px] text-white/65">Price: <span className="text-white">coming soon</span></p>
+              <div className="mt-auto pt-6"><a href={w.href} className="l-btn l-btn-primary w-full">{w.cta} <Arrow /></a></div>
+            </Fade>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Start({ lite }: { lite: boolean }) {
   return (
     <section id="start" className="relative scroll-mt-16 overflow-hidden px-5 pb-28 pt-16 md:pb-40 md:pt-20">
@@ -603,6 +637,7 @@ export default function Landing() {
           <Examples lite={lite} />
           <Looks lite={lite} />
           <How lite={lite} />
+          <Ways lite={lite} />
           <Start lite={lite} />
         </main>
         <footer className="border-t border-white/[.08] px-5 pb-28 pt-10 text-[14px] text-white/55 md:pb-10">
