@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Arrow, PlatformIcon } from "../shared";
+import { Arrow, PlatformIcon, useSize } from "../shared";
+import Simple from "../templates/Simple";
+import { stephen } from "../people/stephen";
 import { linkFor, linkLabel } from "../config";
 import { PALETTES, PLATFORMS, REACH, emptyDraft, loadDraft, saveDraft, shrinkImage, toPage, type Draft } from "./draft";
 
@@ -9,6 +11,24 @@ import { PALETTES, PLATFORMS, REACH, emptyDraft, loadDraft, saveDraft, shrinkIma
 
 const TAKEN = new Set(["stephen", "shayne", "build", "thanks", "app", "media", "m", "r", "admin", "hhs"]);
 const field = "mt-1.5 w-full rounded-[8px] bg-white/[.06] px-3.5 py-3 text-[16px] text-white placeholder:text-white/35 shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)] outline-none focus:shadow-[inset_0_0_0_1.5px_#38bdf8]";
+
+// The Simple look's picture in the look picker: the real look, drawn small with Stephen's page.
+// Drawn only in the browser and can't be clicked into, so the picker button stays one button.
+function SimpleThumb() {
+  const box = useRef<HTMLDivElement>(null);
+  const { w } = useSize(box, { w: 0, h: 0 });
+  const [on, setOn] = useState(false);
+  useEffect(() => setOn(true), []);
+  return (
+    <div ref={box} aria-hidden="true" className="relative aspect-[4/3] w-[40%] shrink-0 overflow-hidden bg-[#05070d] sm:w-full">
+      {on && w > 0 && (
+        <div {...{ inert: "" }} className="pointer-events-none absolute left-0 top-0 w-[390px] origin-top-left" style={{ transform: `scale(${w / 390})` }}>
+          <Simple p={stephen} />
+        </div>
+      )}
+    </div>
+  );
+}
 
 function Section({ n, title, note, children }: { n: number; title: string; note?: string; children: ReactNode }) {
   return (
@@ -129,10 +149,10 @@ export default function Builder() {
         <main className={`${tab === "edit" ? "block" : "hidden"} lg:block`}>
           <Section n={1} title="Pick a look" note="You can switch any time. Everything you type stays.">
             <div className="grid gap-2.5 sm:grid-cols-3">
-              {([["orbit", "Orbit", "You in the middle, what you do circling you", "/media/posters/stephen-3.webp"], ["guide", "Guide", "Your free guide first, then what you sell", "/media/posters/shayne.webp"], ["simple", "Simple", "Your photo, then clean cards for your links", "/media/posters/simple.webp"]] as const).map(([id, name, line, img]) => (
+              {([["orbit", "Orbit", "You in the middle, what you do circling you", "/media/posters/stephen-3.webp"], ["guide", "Guide", "Your free guide first, then what you sell", "/media/posters/shayne.webp"], ["simple", "Simple", "Your photo, then clean cards for your links", ""]] as const).map(([id, name, line, img]) => (
                 <button key={id} type="button" aria-pressed={d.look === id} onClick={() => up({ look: id, offerOn: id === "guide" ? true : d.offerOn })}
                   className={`flex items-center overflow-hidden rounded-[12px] text-left transition-shadow sm:block ${d.look === id ? "shadow-[0_0_0_2px_#38bdf8,0_14px_40px_-16px_rgba(56,189,248,.8)]" : "shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)]"}`}>
-                  <img src={img} alt="" className="aspect-[4/3] w-[40%] shrink-0 object-cover object-top sm:w-full" />
+                  {img ? <img src={img} alt="" className="aspect-[4/3] w-[40%] shrink-0 object-cover object-top sm:w-full" /> : <SimpleThumb />}
                   <span className="block px-3 py-2 sm:pb-3"><span className="block font-display text-[26px] font-black uppercase leading-none">{name}</span><span className="mt-1 block text-[13px] leading-snug text-mist">{line}</span></span>
                 </button>
               ))}

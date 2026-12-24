@@ -11,7 +11,7 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 
 ## Dec 24, 4:30 PM: "Simple" look in the builder, and a third way on the landing page (preview, PR 1)
 - Ask (Stephen, Dec 24): "one similar do bustas that let's fancy but still Better then linktree".
-- Change: new look src/templates/Simple.tsx, modeled on Busta Golfs' page: big photo with the name set bold across it, one main button, social icons, then a glass card per item and link (picture, name, line). No moving avatar and no scroll effects. Added to the builder's look picker (third card, opens with /build/?look=simple) and to the preview frame. Example pages: /stephen/simple/, /shayne/simple/, /hhs/simple/. Landing section is now "Three ways to get yours" with a third card, "A simple page", price coming soon. Nothing removed.
+- Change: new look src/templates/Simple.tsx, modeled on Busta Golfs' page: big photo with the name set bold across it, one main button, social icons, then a glass card per item and link (picture, name, line). No moving avatar and no scroll effects. Added to the builder's look picker (third card, opens with /build/?look=simple; its picture is the real Simple look drawn small with Stephen's page, so there is no stand-in image) and to the preview frame. Example pages: /stephen/simple/, /shayne/simple/, /hhs/simple/. Landing section is now "Three ways to get yours" with a third card, "A simple page", price coming soon. Nothing removed.
 - How: Simple.tsx plus small edits in App.tsx, types.ts, draft.ts, Builder.tsx, PreviewHost.tsx, entry-server.tsx, index.css, Landing.tsx.
 - Credits: none.
 - Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/stephen/simple/
