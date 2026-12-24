@@ -576,7 +576,7 @@ const WAYS: { id: string; name: string; line: string; lead?: string; items: stri
   { id: "dfy", name: "We build it for you", line: "Send us what you have, and we build your page and send you the link.", lead: "You can send it any of these ways.",
     items: ["A shared Google Drive folder with your photos and links", "A short form with your details", "Your social media links, and we work from those"], href: "#chat", cta: "Ask us to build it" },
   { id: "simple", name: "A simple page", line: "A lighter page you make in the builder: your photo, then a clean card for each link.",
-    items: ["Your name set big over your photo", "Each link with a picture and a short line", "Quick to make, quick to load"], href: "/build/?look=simple", cta: "Start a simple page" },
+    items: ["Your name set big over your photo", "Each link on a clean card with a short line", "Quick to make, quick to load"], href: "/build/?look=simple", cta: "Start a simple page" },
 ];
 function Ways({ lite }: { lite: boolean }) {
   return (

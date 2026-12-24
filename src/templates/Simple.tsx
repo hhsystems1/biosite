@@ -9,15 +9,15 @@ import { Arrow, CONTACT_COLOR, MadeWith, PlatformIcon, ext } from "../shared";
 // Reads only the BioPage file.
 
 const LinkMark = () => (
-  <span aria-hidden="true" className="grid h-16 w-16 shrink-0 place-items-center rounded-[14px] text-[var(--a)]" style={{ background: "color-mix(in srgb, var(--a) 14%, transparent)" }}>
+  <span aria-hidden="true" className="grid h-[72px] w-[72px] shrink-0 place-items-center rounded-[14px] text-[var(--a)]" style={{ background: "color-mix(in srgb, var(--a) 14%, transparent)" }}>
     <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1" /><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" /></svg>
   </span>
 );
 
-function Thumb({ src, name, contain }: { src?: string; name: string; contain?: boolean }) {
+function Thumb({ src, name, contain, eager }: { src?: string; name: string; contain?: boolean; eager?: boolean }) {
   return src
-    ? <img src={src} alt="" loading="lazy" className={`h-16 w-16 shrink-0 rounded-[14px] bg-white/[.06] ${contain ? "object-contain p-1.5" : "object-cover object-top"}`} />
-    : <span aria-hidden="true" className="grid h-16 w-16 shrink-0 place-items-center rounded-[14px] font-display text-[30px] font-black uppercase text-[#05070d]" style={{ background: "linear-gradient(150deg,var(--a),var(--a2))" }}>{name[0] ?? "•"}</span>;
+    ? <img src={src} alt="" loading={eager ? "eager" : "lazy"} className={`h-[72px] w-[72px] shrink-0 rounded-[14px] bg-white/[.06] ${contain ? "object-contain p-1" : "object-cover object-center"}`} />
+    : <span aria-hidden="true" className="grid h-[72px] w-[72px] shrink-0 place-items-center rounded-[14px] font-display text-[32px] font-black uppercase text-[#05070d]" style={{ background: "linear-gradient(150deg,var(--a),var(--a2))" }}>{name[0] ?? "•"}</span>;
 }
 
 function Card({ href, children, download }: { href: string; children: ReactNode; download?: boolean }) {
@@ -42,8 +42,7 @@ export default function Simple({ p }: { p: BioPage }) {
   const o = p.offer;
   const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return undefined; } };
   return (
-    <div className="t-simple relative min-h-screen overflow-x-clip font-sans text-white" style={{ ["--a" as string]: p.colors?.a ?? "#7dd3fc", ["--a2" as string]: p.colors?.b ?? "#7c3aed" }}>
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0" style={{ background: "radial-gradient(70% 55% at 10% 0%, color-mix(in srgb, var(--a) 16%, transparent), transparent 70%), radial-gradient(70% 55% at 95% 100%, color-mix(in srgb, var(--a2) 18%, transparent), transparent 70%)" }} />
+    <div className="t-simple relative min-h-screen overflow-x-clip font-sans text-white" style={{ backgroundImage: "radial-gradient(900px 700px at 0% 0%, color-mix(in srgb, var(--a) 15%, transparent), transparent 70%), radial-gradient(900px 900px at 100% 100%, color-mix(in srgb, var(--a2) 16%, transparent), transparent 70%)", ["--a" as string]: p.colors?.a ?? "#7dd3fc", ["--a2" as string]: p.colors?.b ?? "#7c3aed" }}>
 
       <main className="relative z-[1] mx-auto max-w-[520px] px-5 pb-10 pt-5 md:grid md:max-w-[1040px] md:grid-cols-[minmax(0,420px)_minmax(0,1fr)] md:items-start md:gap-12 md:px-8 md:pt-12">
         <section id="top" className="relative md:sticky md:top-12">
@@ -85,8 +84,8 @@ export default function Simple({ p }: { p: BioPage }) {
           <section className={o ? "mt-10" : "mt-10 md:mt-0"}>
             <h2 className="font-display text-[34px] font-black uppercase leading-none md:text-[40px]">{p.itemsTitle}</h2>
             <ul className="mt-5 flex flex-col gap-3">
-              {p.items.map((it) => (
-                <li key={it.id}><Card href={it.href}><Thumb src={it.image} name={it.name} contain={it.fit === "contain"} /><Text t={it.name} s={it.line} price={it.price} /></Card></li>
+              {p.items.map((it, i) => (
+                <li key={it.id}><Card href={it.href}><Thumb src={it.image} name={it.name} contain={it.fit === "contain"} eager={i < 4} /><Text t={it.name} s={it.line} price={it.price} /></Card></li>
               ))}
             </ul>
           </section>
