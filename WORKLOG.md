@@ -12,6 +12,7 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 ## Dec 24, 12:17 PM: "Two ways to get yours" section with a placeholder price (preview, PR 1)
 - Ask (Stephen, Dec 24): launch the avatar landing page with a way to buy: build your own with the builder, or have HHS build it (shared Google Drive folder, a form, or their social media).
 - Change: new section before "Start yours" with two cards. "Build it yourself" goes to the builder. "We build it for you" lists the three ways to send us what they have and opens the chat helper, which takes their name and how to reach them. Each card says "Price: coming soon". No payment link and no checkout until Stephen sets prices and says yes. Added to the menu as "Two ways to get yours". Nothing removed.
+- Separate grade, first pass: B+ at 390 and 430, A- desktop. Then: card copy rewritten so it doesn't repeat How it works, the small labels above the card titles removed, the three ways to send us your things set under one lead line, and the section line no longer repeats the card titles.
 - How: edited src/landing/Landing.tsx; checked at 390, 430 and desktop.
 - Credits: none.
 - Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/#ways
