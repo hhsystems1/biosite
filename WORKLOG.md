@@ -14,6 +14,8 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 - Change: new section before "Start yours" with two cards. "Build it yourself" goes to the builder. "We build it for you" lists the three ways to send us what they have and opens the chat helper, which takes their name and how to reach them. Each card says "Price: coming soon". No payment link and no checkout until Stephen sets prices and says yes. Added to the menu as "Two ways to get yours". Nothing removed.
 - Separate grade, first pass: B+ at 390 and 430, A- desktop. Then: card copy rewritten so it doesn't repeat How it works, the small labels above the card titles removed, the three ways to send us your things set under one lead line, and the section line no longer repeats the card titles.
 - Second grade: B+ at 390, A- at 430, B+ desktop. Then: price rows lined up at the bottom of both cards, shorter section line, plainer card copy.
+- Final separate grade: A- at 390, A at 430, A- desktop. "Ask us to build it" opens the chat helper at 390 and 430 (checked in Playwright).
+- Waiting on Stephen: a price for each way, and his yes before any payment link or live push.
 - How: edited src/landing/Landing.tsx; checked at 390, 430 and desktop.
 - Credits: none.
 - Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/#ways
