@@ -605,7 +605,7 @@ export default function Landing() {
           <How lite={lite} />
           <Start lite={lite} />
         </main>
-        <footer className="border-t border-white/[.08] px-5 py-10 text-[14px] text-white/55">
+        <footer className="border-t border-white/[.08] px-5 pb-28 pt-10 text-[14px] text-white/55 md:pb-10">
           <div className="mx-auto flex max-w-6xl flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <span className="flex items-center gap-2.5"><img src="/media/stephen/logo.webp" alt="" width={26} height={26} className="h-6 w-6" />Helping Hands Systems · Victoria, Texas</span>
             <span className="text-white/80">Helping Hands Systems, <span className="l-accent">powered by RivRyn</span></span>

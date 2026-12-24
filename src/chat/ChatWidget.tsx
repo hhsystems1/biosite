@@ -34,7 +34,7 @@ export default function ChatWidget({ name, avatar, greeting, topics, whatsapp, p
   useEffect(() => {
     let last = scrollY;
     const f = () => {
-      const y = scrollY, end = y + innerHeight > document.documentElement.scrollHeight - 300;
+      const y = scrollY, end = y + innerHeight > document.documentElement.scrollHeight - 60;
       if (y <= 240) setScrolled(false);
       else if (end) setScrolled(true);
       else if (y > last + 2) setScrolled(false);
