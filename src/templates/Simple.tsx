@@ -103,8 +103,8 @@ export default function Simple({ p }: { p: BioPage }) {
         {p.about && <p className="mt-10 text-[16.5px] leading-relaxed text-white/75 [text-wrap:pretty]">{p.about}</p>}
 
         <footer className="mt-12 text-center text-[13px] text-white/55">
-          {p.disclosure && <p className="mx-auto mb-4 max-w-[60ch]">{p.disclosure}</p>}
-          <p>© {p.kind === "business" ? p.business : `${name} · ${p.business}`}</p>
+          {p.disclosure && <p className="mx-auto mb-4 max-w-[60ch] text-[14px] leading-relaxed">{p.disclosure}</p>}
+          <p className="text-[14px]">© {p.kind === "business" ? p.business : `${name} · ${p.business}`}</p>
           <MadeWith className="mt-3 text-white/80" />
         </footer>
       </main>
