@@ -12,7 +12,8 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 ## Dec 24, 9:45 AM: Netlify back; chat button change checked at 390 and 430 (preview, PR 1)
 - Netlify is back online (Stephen moved the team to a paid plan on Dec 23), so the waiting log commit went up and the preview rebuilt with the scroll-up-only chat button.
 - Check at 390 and 430 (iPhone emulation, Higgsfield sandbox, no credits): the button stays hidden while reading down the page. At the very end of the page it showed over the Guide card in "Start yours".
-- Change: the button now shows at the end only once you reach the footer, and the footer has extra room at the bottom on phones so the button sits over empty space there.
+- Change: the button now shows at the end only once you reach the footer, and the footer has extra room at the bottom on phones so the button sits over empty space there. The dot in the profile card line now stays with "Victoria, TX".
+- Separate grade after this: A- at 390, A- at 430, A on desktop.
 - Credits: none.
 - Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/
 

@@ -273,7 +273,7 @@ function HeroPhones({ lite }: { lite: boolean }) {
       <div className="l-card relative z-10 rounded-[24px] p-4">
         <div className="flex items-center gap-3">
           <img src={h.photo} alt="" className="h-14 w-14 rounded-full bg-black/40 object-cover ring-2 ring-pink-400/70" />
-          <div><p className="text-[15px] font-semibold">{h.name}</p><p className="text-[15px] leading-snug text-mist">{h.line.replace(" · ", "\u00a0· ")}</p></div>
+          <div><p className="text-[15px] font-semibold">{h.name}</p><p className="text-[15px] leading-snug text-mist">{h.line.replace(" · ", " ·\u00a0")}</p></div>
         </div>
         <p className="bio-link mt-3 inline-flex items-center gap-1.5 rounded-[4px] px-1.5 py-0.5 text-[14px] font-semibold text-sky-300">
           <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></svg>
