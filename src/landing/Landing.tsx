@@ -573,7 +573,7 @@ function How({ lite }: { lite: boolean }) {
 const WAYS: { id: string; name: string; line: string; lead?: string; items: string[]; href: string; cta: string }[] = [
   { id: "diy", name: "Build it yourself", line: "You put your page together yourself in the builder, on your own time.",
     items: ["Every word and picture your choice", "Your page changes as you type", "Edit it yourself any time"], href: "/build/", cta: "Start building" },
-  { id: "dfy", name: "We build it for you", line: "Send us what you have, and we put your page together and send you the link.", lead: "Send it whichever way suits you:",
+  { id: "dfy", name: "We build it for you", line: "Send us what you have, and we build your page and send you the link.", lead: "Send it whichever way suits you:",
     items: ["A shared Google Drive folder with your photos and links", "A short form with your details", "Your social media links, and we work from those"], href: "#chat", cta: "Ask us to build it" },
 ];
 function Ways({ lite }: { lite: boolean }) {
