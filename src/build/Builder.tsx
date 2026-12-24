@@ -19,13 +19,13 @@ function SimpleThumb() {
   const { w, h } = useSize(box, { w: 0, h: 0 });
   const [on, setOn] = useState(false);
   useEffect(() => setOn(true), []);
-  // Show the top of the page (photo, name and main button) as a small phone screen.
-  const k = (h * 0.9) / 760;
+  // Show the lower part of the photo with the name across it, like the other looks' pictures.
+  const k = w / 390;
   return (
-    <div ref={box} aria-hidden="true" className="relative aspect-[4/3] w-[40%] shrink-0 overflow-hidden bg-[radial-gradient(80%_90%_at_50%_30%,#2a2350,#05070d)] sm:w-full">
+    <div ref={box} aria-hidden="true" className="relative aspect-[4/3] w-[40%] shrink-0 overflow-hidden bg-[#05070d] sm:w-full">
       {on && h > 0 && (
-        <div className="absolute overflow-hidden rounded-[6px] shadow-[0_0_0_1px_rgba(255,255,255,.18)]" style={{ left: (w - 390 * k) / 2, top: h * 0.05, width: 390 * k, height: 760 * k }}>
-          <div {...{ inert: "" }} className="pointer-events-none w-[390px] origin-top-left" style={{ transform: `scale(${k})` }}>
+        <div className="absolute inset-0 overflow-hidden">
+          <div {...{ inert: "" }} className="pointer-events-none w-[390px] origin-top-left" style={{ transform: `translateY(${-150 * k}px) scale(${k})` }}>
             <Simple p={stephen} />
           </div>
         </div>
@@ -41,7 +41,7 @@ function Section({ n, title, note, children }: { n: number; title: string; note?
         <span className="font-display text-[28px] font-black leading-none text-sky-300">{n}</span>
         <h2 className="text-[20px] font-semibold leading-tight">{title}</h2>
       </div>
-      {note && <p className="mt-1.5 pl-[30px] text-[14px] leading-snug text-mist">{note}</p>}
+      {note && <p className="mt-1.5 pl-[30px] text-[14px] leading-snug text-mist [text-wrap:pretty]">{note}</p>}
       <div className="mt-4 flex flex-col gap-4">{children}</div>
     </section>
   );

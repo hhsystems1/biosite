@@ -527,7 +527,7 @@ function Address({ lite }: { lite: boolean }) {
 }
 
 const STEPS: { t: string; b: string; list?: string[]; addr?: boolean }[] = [
-  { t: "Pick a look", b: "Orbit or Guide, the two above. More looks are on the way, and you can switch any time." },
+  { t: "Pick a look", b: "Orbit or Guide, the two above, or Simple for a lighter page. You can switch any time." },
   { t: "Fill it in", b: "Everything on one screen, and your phone preview changes as you type:", list: ["Your photo, name and one line about you", "Your main button: WhatsApp, text, Instagram, booking or email", "What you offer, with prices and pictures", "Your socials and your colors"] },
   { t: "Send it in", b: "Pick your username and send your page in. Checkout isn't switched on yet, so nothing is charged. Your details come to us, and your page stays saved on your phone." },
   { t: "Put it in your bio", b: "Paste your link into Instagram, TikTok and Facebook. Change anything later from the same screen.", addr: true },
