@@ -3,7 +3,7 @@ import type { BioPage, Contact, Item, Platform } from "../types";
 // What the builder saves. It is plain data on purpose: a later AI step can fill in the same
 // fields from someone's socials, and publishing turns it into a BioPage file like src/people/*.ts.
 export type Draft = {
-  look: "orbit" | "guide";
+  look: "orbit" | "guide" | "simple";
   username: string;
   first: string;
   last: string;

@@ -25,7 +25,7 @@ const LOOKS: { id: "orbit" | "guide"; name: string; p: BioPage; other: string; l
 // Top bar: brand on the left and a menu button, nothing else (SITE-STANDARDS, Dec 22). The bar is fully solid.
 const MENU = [
   { href: "#avatar", label: "What it is" }, { href: "#what", label: "What it does" }, { href: "#examples", label: "Real examples" },
-  { href: "#looks", label: "Looks" }, { href: "#how", label: "How it works" }, { href: "#ways", label: "Two ways to get yours" },
+  { href: "#looks", label: "Looks" }, { href: "#how", label: "How it works" }, { href: "#ways", label: "Three ways to get yours" },
 ];
 function Header() {
   const [open, setOpen] = useState(false);
@@ -567,7 +567,7 @@ function How({ lite }: { lite: boolean }) {
   );
 }
 
-// Two ways to get a page: build it yourself in the builder, or have Helping Hands Systems build it.
+// Three ways to get a page: build an avatar page yourself, have Helping Hands Systems build it, or make a simple page.
 // Prices aren't set yet, so each card says so and nothing here takes payment. The "have us build it"
 // button opens the chat helper, which takes their name and how to reach them.
 const WAYS: { id: string; name: string; line: string; lead?: string; items: string[]; href: string; cta: string }[] = [
@@ -575,16 +575,18 @@ const WAYS: { id: string; name: string; line: string; lead?: string; items: stri
     items: ["You choose every word and picture", "Watch your page change as you type", "Change it whenever you like"], href: "/build/", cta: "Start building" },
   { id: "dfy", name: "We build it for you", line: "Send us what you have, and we build your page and send you the link.", lead: "You can send it any of these ways.",
     items: ["A shared Google Drive folder with your photos and links", "A short form with your details", "Your social media links, and we work from those"], href: "#chat", cta: "Ask us to build it" },
+  { id: "simple", name: "A simple page", line: "A lighter page you make in the builder: your photo, then a clean card for each link.",
+    items: ["Your name set big over your photo", "Each link with a picture and a short line", "Quick to make, quick to load"], href: "/build/?look=simple", cta: "Start a simple page" },
 ];
 function Ways({ lite }: { lite: boolean }) {
   return (
     <section id="ways" className="relative scroll-mt-16 px-5 py-16 md:py-20">
       <div className="mx-auto max-w-6xl">
         <Fade lite={lite} className="mx-auto max-w-[680px] text-center">
-          <Heading big center><Two a="Two ways to" b="get yours" /></Heading>
+          <Heading big center><Two a="Three ways to" b="get yours" /></Heading>
           <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Pick the one that fits your time.</p>
         </Fade>
-        <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2">
+        <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2 lg:grid-cols-3 md:[&>*:last-child]:col-span-2 lg:[&>*:last-child]:col-span-1">
           {WAYS.map((w) => (
             <Fade key={w.id} lite={lite} className="l-card flex flex-col rounded-[28px] p-6 md:p-8">
               <h3 className="l-h text-[30px] leading-tight [text-wrap:balance]"><span className="l-metal">{w.name}</span></h3>

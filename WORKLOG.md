@@ -9,6 +9,13 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 
 
 
+## Dec 24, 4:30 PM: "Simple" look in the builder, and a third way on the landing page (preview, PR 1)
+- Ask (Stephen, Dec 24): "one similar do bustas that let's fancy but still Better then linktree".
+- Change: new look src/templates/Simple.tsx, modeled on Busta Golfs' page: big photo with the name set bold across it, one main button, social icons, then a glass card per item and link (picture, name, line). No moving avatar and no scroll effects. Added to the builder's look picker (third card, opens with /build/?look=simple) and to the preview frame. Example pages: /stephen/simple/, /shayne/simple/, /hhs/simple/. Landing section is now "Three ways to get yours" with a third card, "A simple page", price coming soon. Nothing removed.
+- How: Simple.tsx plus small edits in App.tsx, types.ts, draft.ts, Builder.tsx, PreviewHost.tsx, entry-server.tsx, index.css, Landing.tsx.
+- Credits: none.
+- Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/stephen/simple/
+
 ## Dec 24, 12:17 PM: "Two ways to get yours" section with a placeholder price (preview, PR 1)
 - Ask (Stephen, Dec 24): launch the avatar landing page with a way to buy: build your own with the builder, or have HHS build it (shared Google Drive folder, a form, or their social media).
 - Change: new section before "Start yours" with two cards. "Build it yourself" goes to the builder. "We build it for you" lists the three ways to send us what they have and opens the chat helper, which takes their name and how to reach them. Each card says "Price: coming soon". No payment link and no checkout until Stephen sets prices and says yes. Added to the menu as "Two ways to get yours". Nothing removed.

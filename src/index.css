@@ -96,3 +96,10 @@ html.lite .l-btn-glass, html.lite .l-card { -webkit-backdrop-filter: none; backd
 
 /* Dec 22: the top bar is solid and fixed, so section jumps stop below it. */
 html { scroll-padding-top: 76px; }
+
+/* Simple look: one dark base, soft color glows, clean glass cards. */
+.t-simple { background: #05070d; }
+.s-card { background: linear-gradient(140deg, rgba(255,255,255,.09), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.12); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: border-color .2s ease; }
+a.s-card:hover { border-color: color-mix(in srgb, var(--a) 60%, transparent); }
+.s-name { background: linear-gradient(100deg, var(--a), var(--a2)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .04em; }
+html.lite .s-card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(22,26,40,.92); }

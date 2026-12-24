@@ -83,7 +83,7 @@ export default function Builder() {
   useEffect(() => {
     const q = new URLSearchParams(location.search).get("look");
     const got = loadDraft();
-    const look = q === "guide" || q === "orbit" ? q : undefined;
+    const look = q === "guide" || q === "orbit" || q === "simple" ? q : undefined;
     setD(got ? { ...got, ...(look ? { look } : {}) } : emptyDraft(look ?? "orbit"));
     setLoaded(true);
   }, []);
@@ -128,12 +128,12 @@ export default function Builder() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 pb-24 lg:grid-cols-[1fr_380px] lg:gap-12">
         <main className={`${tab === "edit" ? "block" : "hidden"} lg:block`}>
           <Section n={1} title="Pick a look" note="You can switch any time. Everything you type stays.">
-            <div className="grid grid-cols-2 gap-2.5">
-              {([["orbit", "Orbit", "You in the middle, what you do circling you", "/media/posters/stephen-3.webp"], ["guide", "Guide", "Your free guide first, then what you sell", "/media/posters/shayne.webp"]] as const).map(([id, name, line, img]) => (
+            <div className="grid gap-2.5 sm:grid-cols-3">
+              {([["orbit", "Orbit", "You in the middle, what you do circling you", "/media/posters/stephen-3.webp"], ["guide", "Guide", "Your free guide first, then what you sell", "/media/posters/shayne.webp"], ["simple", "Simple", "Your photo, then clean cards for your links", "/media/posters/simple.webp"]] as const).map(([id, name, line, img]) => (
                 <button key={id} type="button" aria-pressed={d.look === id} onClick={() => up({ look: id, offerOn: id === "guide" ? true : d.offerOn })}
-                  className={`overflow-hidden rounded-[12px] text-left transition-shadow ${d.look === id ? "shadow-[0_0_0_2px_#38bdf8,0_14px_40px_-16px_rgba(56,189,248,.8)]" : "shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)]"}`}>
-                  <img src={img} alt="" className="aspect-[4/3] w-full object-cover object-top" />
-                  <span className="block px-3 pb-3 pt-2"><span className="block font-display text-[26px] font-black uppercase leading-none">{name}</span><span className="mt-1 block text-[12.5px] leading-snug text-mist">{line}</span></span>
+                  className={`flex items-center overflow-hidden rounded-[12px] text-left transition-shadow sm:block ${d.look === id ? "shadow-[0_0_0_2px_#38bdf8,0_14px_40px_-16px_rgba(56,189,248,.8)]" : "shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)]"}`}>
+                  <img src={img} alt="" className="aspect-[4/3] w-[40%] shrink-0 object-cover object-top sm:w-full" />
+                  <span className="block px-3 py-2 sm:pb-3"><span className="block font-display text-[26px] font-black uppercase leading-none">{name}</span><span className="mt-1 block text-[13px] leading-snug text-mist">{line}</span></span>
                 </button>
               ))}
             </div>
@@ -240,7 +240,7 @@ export default function Builder() {
         <aside className={`${tab === "preview" ? "block" : "hidden"} pt-6 lg:block`}>
           <div className="lg:sticky lg:top-24">
             <LivePhone d={d} />
-            <p className="mt-3 text-center text-[13px] text-mist">{page.first} {page.last} · {d.look === "guide" ? "Guide" : "Orbit"} look · {linkFor(uname || "yourname")}</p>
+            <p className="mt-3 text-center text-[13px] text-mist">{page.first} {page.last} · {d.look === "guide" ? "Guide" : d.look === "simple" ? "Simple" : "Orbit"} look · {linkFor(uname || "yourname")}</p>
             <button type="button" onClick={() => { setTab("edit"); scrollTo({ top: 0 }); }} className="mx-auto mt-3 flex min-h-[48px] items-center gap-2 font-semibold text-sky-300 lg:hidden">Keep editing <Arrow /></button>
           </div>
         </aside>

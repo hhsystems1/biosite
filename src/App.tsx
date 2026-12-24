@@ -4,6 +4,7 @@ import { shayne } from "./people/shayne";
 import { hhs } from "./people/hhs";
 import Orbit from "./templates/Orbit";
 import Guide from "./templates/Guide";
+import Simple from "./templates/Simple";
 import Landing from "./landing/Landing";
 import Builder from "./build/Builder";
 import Stats from "./stats/Stats";
@@ -14,7 +15,7 @@ import { useLite } from "./shared";
 // Every customer is one file in src/people. Their page is /<slug>/ in the look they picked;
 // /<slug>/<look>/ shows the same file in another look.
 export const PEOPLE: Record<string, BioPage> = { stephen, shayne, hhs };
-export const TEMPLATES = { orbit: Orbit, guide: Guide } as const;
+export const TEMPLATES = { orbit: Orbit, guide: Guide, simple: Simple } as const;
 export const ROUTES = ["", "thanks", "build", "stats", ...Object.values(PEOPLE).flatMap((p) => [p.slug, ...Object.keys(TEMPLATES).filter((t) => t !== p.template).map((t) => `${p.slug}/${t}`)])];
 
 type R = { kind: "landing" } | { kind: "thanks" } | { kind: "build" } | { kind: "stats" } | { kind: "page"; p: BioPage; look: keyof typeof TEMPLATES };
