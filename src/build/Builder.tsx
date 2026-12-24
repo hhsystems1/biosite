@@ -16,14 +16,18 @@ const field = "mt-1.5 w-full rounded-[8px] bg-white/[.06] px-3.5 py-3 text-[16px
 // Drawn only in the browser and can't be clicked into, so the picker button stays one button.
 function SimpleThumb() {
   const box = useRef<HTMLDivElement>(null);
-  const { w } = useSize(box, { w: 0, h: 0 });
+  const { w, h } = useSize(box, { w: 0, h: 0 });
   const [on, setOn] = useState(false);
   useEffect(() => setOn(true), []);
+  // Show the top of the page (photo, name and main button) as a small phone screen.
+  const k = (h * 0.9) / 760;
   return (
-    <div ref={box} aria-hidden="true" className="relative aspect-[4/3] w-[40%] shrink-0 overflow-hidden bg-[#05070d] sm:w-full">
-      {on && w > 0 && (
-        <div {...{ inert: "" }} className="pointer-events-none absolute left-0 top-0 w-[390px] origin-top-left" style={{ transform: `scale(${w / 390})` }}>
-          <Simple p={stephen} />
+    <div ref={box} aria-hidden="true" className="relative aspect-[4/3] w-[40%] shrink-0 overflow-hidden bg-[radial-gradient(80%_90%_at_50%_30%,#2a2350,#05070d)] sm:w-full">
+      {on && h > 0 && (
+        <div className="absolute overflow-hidden rounded-[6px] shadow-[0_0_0_1px_rgba(255,255,255,.18)]" style={{ left: (w - 390 * k) / 2, top: h * 0.05, width: 390 * k, height: 760 * k }}>
+          <div {...{ inert: "" }} className="pointer-events-none w-[390px] origin-top-left" style={{ transform: `scale(${k})` }}>
+            <Simple p={stephen} />
+          </div>
         </div>
       )}
     </div>
