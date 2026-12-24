@@ -571,9 +571,9 @@ function How({ lite }: { lite: boolean }) {
 // Prices aren't set yet, so each card says so and nothing here takes payment. The "have us build it"
 // button opens the chat helper, which takes their name and how to reach them.
 const WAYS: { id: string; name: string; line: string; lead?: string; items: string[]; href: string; cta: string }[] = [
-  { id: "diy", name: "Build it yourself", line: "You put your page together yourself in the builder, on your own time.",
-    items: ["Every word and picture your choice", "Your page changes as you type", "Edit it yourself any time"], href: "/build/", cta: "Start building" },
-  { id: "dfy", name: "We build it for you", line: "Send us what you have, and we build your page and send you the link.", lead: "Send it whichever way suits you:",
+  { id: "diy", name: "Build it yourself", line: "Use the builder on your own time, at your own pace.",
+    items: ["You choose every word and picture", "Watch your page change as you type", "Change it whenever you like"], href: "/build/", cta: "Start building" },
+  { id: "dfy", name: "We build it for you", line: "Send us what you have, and we build your page and send you the link.", lead: "You can send it any of these ways.",
     items: ["A shared Google Drive folder with your photos and links", "A short form with your details", "Your social media links, and we work from those"], href: "#chat", cta: "Ask us to build it" },
 ];
 function Ways({ lite }: { lite: boolean }) {
@@ -582,17 +582,19 @@ function Ways({ lite }: { lite: boolean }) {
       <div className="mx-auto max-w-6xl">
         <Fade lite={lite} className="mx-auto max-w-[680px] text-center">
           <Heading big center><Two a="Two ways to" b="get yours" /></Heading>
-          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Pick the one that fits how much time you have.</p>
+          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Pick the one that fits your time.</p>
         </Fade>
         <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2">
           {WAYS.map((w) => (
             <Fade key={w.id} lite={lite} className="l-card flex flex-col rounded-[28px] p-6 md:p-8">
               <h3 className="l-h text-[30px] leading-tight [text-wrap:balance]"><span className="l-metal">{w.name}</span></h3>
               <p className="mt-4 text-[16.5px] leading-relaxed text-white/70">{w.line}</p>
-              {w.lead && <p className="mt-6 text-[15px] font-semibold text-white/85">{w.lead}</p>}
+              {w.lead && <p className="mt-5 text-[16.5px] leading-relaxed text-white/70">{w.lead}</p>}
               <div className={`[&_ul]:!mx-0 [&_ul]:!w-auto ${w.lead ? "[&_ul]:!mt-4" : ""}`}><Checks items={w.items} /></div>
-              <p className="mt-7 border-t border-white/10 pt-5 text-[15px] text-white/65">Price: <span className="text-white">coming soon</span></p>
-              <div className="mt-auto pt-6"><a href={w.href} className="l-btn l-btn-primary w-full">{w.cta} <Arrow /></a></div>
+              <div className="mt-auto pt-7">
+                <p className="border-t border-white/10 pt-5 text-[15px] text-white/65">Price: <span className="text-white">coming soon</span></p>
+                <a href={w.href} className="l-btn l-btn-primary mt-6 w-full">{w.cta} <Arrow /></a>
+              </div>
             </Fade>
           ))}
         </div>
