@@ -18,6 +18,7 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
   - Prices stay "coming soon"; "Nothing is charged yet" stays.
   - Follow-up ask (Dec 25): "more problem solution Matt Ryder. Jeromy miner". Hero is now "Is your bio link / losing you customers?" with a subline that names the problem (a plain list, people guess and leave), then the page as the fix, then the action. "Turn taps into messages", "Pick how you get yours" and "Get your page started today" sublines now name the problem first. Features and checklists unchanged below.
   - First separate grade: B at 390 and 430, B+ desktop ("list of buttons" said five times, no cost named, a caption that undersold). Then: the point is made once in the hero and the other lines reworded, the closing line names the cost ("people who would have messaged you leave"), Shayne's caption now says we can make a moving cut-out of you too, shorter line under "Pick how you get yours".
+  - Second grade: B+ at 390 and 430, A- desktop. Then: "What it does" bullets now say outcomes instead of echoing step 2, Shayne's caption made plain ("Want one of you? Ask us."), "Stephen's page again, switched to Guide" → "The same page in the Guide look", "Each page shown in both looks" → "See which look fits you best", "switch looks" now said once plus once in the Pick a look intro (closing chip → "Ready in minutes"), the Pick how you get yours line follows the card order.
 - How: edited src/landing/Landing.tsx.
 - Credits: none.
 - Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/
