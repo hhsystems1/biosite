@@ -16,6 +16,7 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
   - "What it does for you" → "Turn taps into messages"; "Real examples" → "Real pages, real people"; "How it works" → "Yours in four steps"; "Three ways to get yours" → "Pick how you get yours"; "Start yours" → "Get your page started today".
   - Every "Start building" button (menu and sections) → "Build my page"; "Build with Orbit/Guide" → "Build mine with Orbit/Guide"; the three ways' buttons → "Build my page", "Get mine built for me", "Start my simple page".
   - Prices stay "coming soon"; "Nothing is charged yet" stays.
+  - Follow-up ask (Dec 25): "more problem solution Matt Ryder. Jeromy miner". Hero is now "Is your bio link / losing you customers?" with a subline that names the problem (a plain list, people guess and leave), then the page as the fix, then the action. "Turn taps into messages", "Pick how you get yours" and "Get your page started today" sublines now name the problem first. Features and checklists unchanged below.
 - How: edited src/landing/Landing.tsx.
 - Credits: none.
 - Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/

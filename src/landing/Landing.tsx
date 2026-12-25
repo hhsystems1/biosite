@@ -299,9 +299,9 @@ function Hero({ lite }: { lite: boolean }) {
         <div className="relative z-[2] mx-auto max-w-5xl text-center lg:mx-0 lg:text-left">
           <p className="mb-5 text-[13px] font-semibold uppercase tracking-[0.24em] text-indigo-200/70">Avatar pages</p>
           <h1 className="l-h pb-[.06em] [text-wrap:balance] text-[clamp(30px,8.2vw,100px)] lg:text-[clamp(50px,5vw,72px)] lg:[&_span]:whitespace-nowrap">
-            <span className="l-metal block">Turn your bio link</span><span className="l-accent block">into your best pitch.</span>
+            <span className="l-metal block">Is your bio link</span><span className="l-accent block">losing you customers?</span>
           </h1>
-          <p className="mx-auto mt-7 max-w-[46ch] text-[18px] leading-relaxed text-white/75 md:text-[20px] lg:mx-0">People tap your bio link before they ever message you. Send them to a page that shows you, what you offer and one button to reach you, built in minutes on one short link:</p>
+          <p className="mx-auto mt-7 max-w-[46ch] text-[18px] leading-relaxed text-white/75 md:text-[20px] lg:mx-0">Someone taps your link, lands on a plain list of buttons, has to guess where to go, and leaves without messaging you. Your avatar page fixes that. They meet you, see what you offer and reach you in one tap. Build it in minutes, on one short link:</p>
           <Chips items={["Your face and one line about you", "The way people reach you", "Your free offer", "What you sell", "Your socials"]} left />
           <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start">
             <a href="/build/" className="l-btn l-btn-primary">Build my page <Arrow /></a>
@@ -409,7 +409,7 @@ function Does({ lite }: { lite: boolean }) {
       <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-16">
         <Fade lite={lite}>
           <Heading big><Two a="Turn taps into" b="messages" stack /></Heading>
-          <p className="mt-6 max-w-[44ch] text-[17.5px] leading-relaxed max-md:mx-auto max-md:text-center text-white/70">Every tap lands on a page built to get you the message, the booking or the sale.</p>
+          <p className="mt-6 max-w-[44ch] text-[17.5px] leading-relaxed max-md:mx-auto max-md:text-center text-white/70">A list of buttons makes people guess, and guessing is where they drop off. Your page tells them who you are and what to do next, so more of those taps turn into messages, bookings and sales.</p>
           <Checks items={[
             "Shows who you are before anyone messages you",
             "Puts your main button one tap away: WhatsApp, text, call or booking",
@@ -584,7 +584,7 @@ function Ways({ lite }: { lite: boolean }) {
       <div className="mx-auto max-w-6xl">
         <Fade lite={lite} className="mx-auto max-w-[680px] text-center">
           <Heading big center><Two a="Pick how you" b="get yours" /></Heading>
-          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Build it yourself in minutes, or hand it to us.</p>
+          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Short on time? Hand it to us. Want it your way? Build it yourself in minutes.</p>
         </Fade>
         <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2 lg:grid-cols-3 md:[&>*:last-child]:col-span-2 lg:[&>*:last-child]:col-span-1">
           {WAYS.map((w) => (
@@ -610,7 +610,7 @@ function Start({ lite }: { lite: boolean }) {
     <section id="start" className="relative scroll-mt-16 overflow-hidden px-5 pb-28 pt-16 md:pb-40 md:pt-20">
       <Fade lite={lite} className="relative z-[1] mx-auto max-w-[760px] text-center">
         <Heading big center><Two a="Get your page" b="started today" /></Heading>
-        <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Pick a look, add your photo and links, and see your page before you send it in.</p>
+        <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Every day your link opens a plain list, some people who would have messaged you just leave. Pick a look, add your photo and links, and see your page before you send it in.</p>
         <Chips items={["It saves on your phone as you go", "Nothing is charged yet", "Switch looks any time"]} />
         <div className="mx-auto mt-12 grid max-w-[560px] grid-cols-2 gap-4">
           {LOOKS.map((l) => (
