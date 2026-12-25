@@ -52,7 +52,7 @@ export default function Simple({ p }: { p: BioPage }) {
                 // a cut-out stands on a lit backdrop in their colors, the way the avatar looks do it
                 <div className="relative aspect-[4/5] w-full" style={{ background: "radial-gradient(60% 50% at 50% 32%, color-mix(in srgb, var(--a) 38%, transparent), transparent 72%), linear-gradient(170deg, color-mix(in srgb, var(--a2) 55%, #0b0e1a), #070a14 75%)" }}>
                   <div aria-hidden="true" className="absolute inset-0 opacity-[.18] [background-image:linear-gradient(rgba(255,255,255,.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.5)_1px,transparent_1px)] [background-size:32px_32px] [mask-image:radial-gradient(70%_60%_at_50%_40%,#000,transparent)]" />
-                  <img src={p.standing} alt={name} className="absolute bottom-0 left-1/2 h-[112%] max-w-none -translate-x-1/2 object-contain object-bottom" />
+                  <img src={p.standing} alt={name} className="absolute left-1/2 top-[3%] h-[118%] max-w-none -translate-x-1/2 object-contain object-top" />
                 </div>
               )
               : p.portrait
