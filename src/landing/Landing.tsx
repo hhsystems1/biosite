@@ -394,7 +394,7 @@ function Avatar({ lite }: { lite: boolean }) {
             <Depth />
             <Phone src="/shayne/" p={shayne} lite={lite} className="relative" label="Shayne McCarthy's avatar page on a phone" />
           </div>
-          <p className="relative z-10 mx-auto mt-10 max-w-[38ch] text-center text-[15px] leading-relaxed text-white/65">Shayne's page, with a moving cut-out of him that we made. Want one of you? Ask us. Pages you build yourself start with your photo.</p>
+          <p className="relative z-10 mx-auto mt-10 max-w-[38ch] text-center text-[15px] leading-relaxed text-white/65">Shayne's page, with a moving cut-out of him that we made. Want one of you? <a href="#chat" className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">Ask us</a>. Pages you build yourself start with your photo.</p>
         </Fade>
       </div>
     </section>
@@ -560,7 +560,7 @@ function How({ lite }: { lite: boolean }) {
             <Depth />
             <Phone src="/stephen/guide/" p={stephen} lite={lite} className="relative" />
           </div>
-          <p className="relative z-10 mt-10 text-center text-[15px] text-white/65">The same page in the Guide look.</p>
+          <p className="relative z-10 mt-10 text-center text-[15px] text-white/65">Stephen's page in the Guide look.</p>
         </Fade>
       </div>
     </section>
