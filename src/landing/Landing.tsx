@@ -381,10 +381,10 @@ function Avatar({ lite }: { lite: boolean }) {
       <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-16">
         <Fade lite={lite}>
           <Heading big><Two a="What's an" b="avatar page?" stack /></Heading>
-          <p className="mt-6 max-w-[46ch] text-[17.5px] leading-relaxed max-md:mx-auto max-md:text-center text-white/70">It's the page that opens when someone taps the link in your bio. Instead of a list of buttons, they meet you: your photo in the middle, what you do around you, and one button to reach you.</p>
+          <p className="mt-6 max-w-[46ch] text-[17.5px] leading-relaxed max-md:mx-auto max-md:text-center text-white/70">It's the page that opens when someone taps the link in your bio. They meet you first: your photo in the middle, what you do around you, and one button to reach you.</p>
           <Checks items={[
             "Opens from the link in your Instagram, TikTok or Facebook bio",
-            "Shows you first, not a list of buttons",
+            "Puts you front and center the moment they tap",
             "Lives on one short link that's yours to keep",
           ]} />
           <Button href="/build/">Build my page</Button>
@@ -394,7 +394,7 @@ function Avatar({ lite }: { lite: boolean }) {
             <Depth />
             <Phone src="/shayne/" p={shayne} lite={lite} className="relative" label="Shayne McCarthy's avatar page on a phone" />
           </div>
-          <p className="relative z-10 mx-auto mt-10 max-w-[38ch] text-center text-[15px] leading-relaxed text-white/65">Shayne's page. His and Stephen's pages use a moving cut-out of them that we made by hand. In the builder, your page starts with your photo.</p>
+          <p className="relative z-10 mx-auto mt-10 max-w-[38ch] text-center text-[15px] leading-relaxed text-white/65">Shayne's page, with a moving cut-out of him that we made. We can make one of you too. In the builder, your page starts with your photo.</p>
         </Fade>
       </div>
     </section>
@@ -409,7 +409,7 @@ function Does({ lite }: { lite: boolean }) {
       <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-16">
         <Fade lite={lite}>
           <Heading big><Two a="Turn taps into" b="messages" stack /></Heading>
-          <p className="mt-6 max-w-[44ch] text-[17.5px] leading-relaxed max-md:mx-auto max-md:text-center text-white/70">A list of buttons makes people guess, and guessing is where they drop off. Your page tells them who you are and what to do next, so more of those taps turn into messages, bookings and sales.</p>
+          <p className="mt-6 max-w-[44ch] text-[17.5px] leading-relaxed max-md:mx-auto max-md:text-center text-white/70">When people don't know what to tap, they leave. Your page tells them who you are and what to do next, so more of those taps turn into messages, bookings and sales.</p>
           <Checks items={[
             "Shows who you are before anyone messages you",
             "Puts your main button one tap away: WhatsApp, text, call or booking",
@@ -584,7 +584,7 @@ function Ways({ lite }: { lite: boolean }) {
       <div className="mx-auto max-w-6xl">
         <Fade lite={lite} className="mx-auto max-w-[680px] text-center">
           <Heading big center><Two a="Pick how you" b="get yours" /></Heading>
-          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Short on time? Hand it to us. Want it your way? Build it yourself in minutes.</p>
+          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Short on time? We build it. Want it your way? Build it in minutes.</p>
         </Fade>
         <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2 lg:grid-cols-3 md:[&>*:last-child]:col-span-2 lg:[&>*:last-child]:col-span-1">
           {WAYS.map((w) => (
@@ -610,7 +610,7 @@ function Start({ lite }: { lite: boolean }) {
     <section id="start" className="relative scroll-mt-16 overflow-hidden px-5 pb-28 pt-16 md:pb-40 md:pt-20">
       <Fade lite={lite} className="relative z-[1] mx-auto max-w-[760px] text-center">
         <Heading big center><Two a="Get your page" b="started today" /></Heading>
-        <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Every day your link opens a plain list, some people who would have messaged you just leave. Pick a look, add your photo and links, and see your page before you send it in.</p>
+        <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Every day your link stays as it is, people who would have messaged you leave. Pick a look, add your photo and links, and see your page before you send it in.</p>
         <Chips items={["It saves on your phone as you go", "Nothing is charged yet", "Switch looks any time"]} />
         <div className="mx-auto mt-12 grid max-w-[560px] grid-cols-2 gap-4">
           {LOOKS.map((l) => (

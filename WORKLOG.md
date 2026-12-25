@@ -17,6 +17,7 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
   - Every "Start building" button (menu and sections) → "Build my page"; "Build with Orbit/Guide" → "Build mine with Orbit/Guide"; the three ways' buttons → "Build my page", "Get mine built for me", "Start my simple page".
   - Prices stay "coming soon"; "Nothing is charged yet" stays.
   - Follow-up ask (Dec 25): "more problem solution Matt Ryder. Jeromy miner". Hero is now "Is your bio link / losing you customers?" with a subline that names the problem (a plain list, people guess and leave), then the page as the fix, then the action. "Turn taps into messages", "Pick how you get yours" and "Get your page started today" sublines now name the problem first. Features and checklists unchanged below.
+  - First separate grade: B at 390 and 430, B+ desktop ("list of buttons" said five times, no cost named, a caption that undersold). Then: the point is made once in the hero and the other lines reworded, the closing line names the cost ("people who would have messaged you leave"), Shayne's caption now says we can make a moving cut-out of you too, shorter line under "Pick how you get yours".
 - How: edited src/landing/Landing.tsx.
 - Credits: none.
 - Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/
