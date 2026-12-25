@@ -14,6 +14,7 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 - Change: Stephen's Simple page now shows his avatar standing (the last frame of his walk-in, cut out, saved as its own 31 KB file) on a lit backdrop in his colors, in place of the car selfie. New optional field "standing" in the page file, read only by the Simple look, so Orbit and Guide are unchanged. Pages without it (Shayne, builder customers) keep their photo.
 - How: cropped the frame from his walk-in sheet in the Higgsfield sandbox, uploaded it (served at /m/), edited types.ts, people/stephen.ts, templates/Simple.tsx. The raw reference photos in hhs-site/reference/avatar were not usable (car selfies and body reference shots).
 - First separate grade: B at 390 and 430, B- desktop (light-blue edge around the cut-out, flat, hands lost in the dark). Then: cleaned the cut-out's edge, added a soft light behind his head and shoulders, shorter fade so his hands show, centered him (not the monkey), thin edge on the card.
+- Second grade: B+ at 390 and 430, B desktop (dark block behind the name, blue left in the gaps by his arms). Then: name shadow made faint so no block shows, blue background spill removed from the cut-out above the waist.
 - Credits: none (no generation).
 - Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/stephen/simple/
 

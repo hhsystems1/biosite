@@ -61,7 +61,7 @@ export default function Simple({ p }: { p: BioPage }) {
               ? <img src={p.portrait} alt={name} className="aspect-[4/5] w-full object-cover object-top" />
               : <div className="grid aspect-[4/5] w-full place-items-center font-display text-[120px] font-black uppercase text-white/25" style={{ background: "linear-gradient(160deg,var(--a2),#0b0e1a 70%)" }}>{(p.first[0] ?? "") + (p.last[0] ?? "")}</div>}
             <div aria-hidden="true" className={`absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent,rgba(5,7,13,.78)_42%,#05070d_92%)] ${p.standing ? "h-[44%]" : "h-[62%]"}`} />
-            <h1 className="absolute inset-x-0 bottom-0 px-5 pb-4 font-display font-black uppercase leading-[0.82] [text-shadow:0_2px_18px_rgba(0,0,0,.55)] [text-wrap:balance]">
+            <h1 className="absolute inset-x-0 bottom-0 px-5 pb-4 font-display font-black uppercase leading-[0.82] [text-shadow:0_1px_3px_rgba(0,0,0,.35)] [text-wrap:balance]">
               <span className="block text-[clamp(54px,17vw,88px)]">{p.first}</span>
               <span className="s-name block text-[clamp(54px,17vw,88px)]">{p.last}</span>
             </h1>
