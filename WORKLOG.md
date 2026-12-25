@@ -9,6 +9,17 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 
 
 
+## Dec 25, 12:10 PM: Sharper copy and clearer buttons on the landing page (preview, PR 1)
+- Ask (Stephen, Dec 25): "Can we make the copy a bit more salesy. Call to action more clear".
+- Change (copy and button labels only, nothing removed):
+  - Hero: "The link in your bio / is their first tap." → "Turn your bio link / into your best pitch."; subline now says what visitors get. Buttons "Start building" / "See real examples" → "Build my page" / "See real pages".
+  - "What it does for you" → "Turn taps into messages"; "Real examples" → "Real pages, real people"; "How it works" → "Yours in four steps"; "Three ways to get yours" → "Pick how you get yours"; "Start yours" → "Get your page started today".
+  - Every "Start building" button (menu and sections) → "Build my page"; "Build with Orbit/Guide" → "Build mine with Orbit/Guide"; the three ways' buttons → "Build my page", "Get mine built for me", "Start my simple page".
+  - Prices stay "coming soon"; "Nothing is charged yet" stays.
+- How: edited src/landing/Landing.tsx.
+- Credits: none.
+- Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/
+
 ## Dec 24, 11:00 PM: Better photo on Stephen's Simple page (preview, PR 1)
 - Ask (Stephen, Dec 24 evening): "That photo sucks for the simple one".
 - Change: Stephen's Simple page now shows his avatar standing (the last frame of his walk-in, cut out, saved as its own 31 KB file) on a lit backdrop in his colors, in place of the car selfie. New optional field "standing" in the page file, read only by the Simple look, so Orbit and Guide are unchanged. Pages without it (Shayne, builder customers) keep their photo.
