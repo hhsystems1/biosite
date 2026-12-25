@@ -37,6 +37,7 @@ export type BioPage = {
   town: string;
   portrait: string; // square photo
   cutout?: string; // standing, background removed
+  standing?: string; // a still of them standing, cut out, for looks that show a still (Simple)
   walk?: Walk; // optional walk-in frames, cut out
   contact: Contact;
   extra?: { label: string; href: string; download?: boolean }[];

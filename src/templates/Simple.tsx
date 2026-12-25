@@ -47,7 +47,15 @@ export default function Simple({ p }: { p: BioPage }) {
       <main className="relative z-[1] mx-auto max-w-[520px] px-5 pb-10 pt-5 md:grid md:max-w-[1040px] md:grid-cols-[minmax(0,420px)_minmax(0,1fr)] md:items-start md:gap-12 md:px-8 md:pt-12">
         <section id="top" className="relative md:sticky md:top-12">
           <div className="relative overflow-hidden rounded-[28px] shadow-[0_30px_80px_-30px_rgba(0,0,0,.9)]">
-            {p.portrait
+            {p.standing
+              ? (
+                // a cut-out stands on a lit backdrop in their colors, the way the avatar looks do it
+                <div className="relative aspect-[4/5] w-full" style={{ background: "radial-gradient(60% 50% at 50% 32%, color-mix(in srgb, var(--a) 38%, transparent), transparent 72%), linear-gradient(170deg, color-mix(in srgb, var(--a2) 55%, #0b0e1a), #070a14 75%)" }}>
+                  <div aria-hidden="true" className="absolute inset-0 opacity-[.18] [background-image:linear-gradient(rgba(255,255,255,.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.5)_1px,transparent_1px)] [background-size:32px_32px] [mask-image:radial-gradient(70%_60%_at_50%_40%,#000,transparent)]" />
+                  <img src={p.standing} alt={name} className="absolute bottom-0 left-1/2 h-[112%] max-w-none -translate-x-1/2 object-contain object-bottom" />
+                </div>
+              )
+              : p.portrait
               ? <img src={p.portrait} alt={name} className="aspect-[4/5] w-full object-cover object-top" />
               : <div className="grid aspect-[4/5] w-full place-items-center font-display text-[120px] font-black uppercase text-white/25" style={{ background: "linear-gradient(160deg,var(--a2),#0b0e1a 70%)" }}>{(p.first[0] ?? "") + (p.last[0] ?? "")}</div>}
             <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[62%] bg-[linear-gradient(180deg,transparent,rgba(5,7,13,.78)_42%,#05070d_92%)]" />

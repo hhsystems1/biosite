@@ -11,6 +11,8 @@ export const stephen: BioPage = {
   business: "Helping Hands Systems",
   town: "Victoria, Texas",
   portrait: M + "portrait.webp",
+  // his avatar standing, cut out: the last frame of the walk-in as its own small file (Simple look)
+  standing: "/m/2c8234ac-ad03-4a5c-bec0-4146ac90c5fb.webp",
   // the last frame of his walk-in, cut out (same frames as his own page)
   walk: { src: "/m/2fd84ec6-ce2c-4233-be7b-d3400e0103df.webp", n: 61, cols: 8, fw: 540, fh: 900, ms: 3200 },
   contact: { kind: "whatsapp", label: "Message me on WhatsApp", detail: "+1 361 283 3333", href: "https://wa.me/13612833333" },

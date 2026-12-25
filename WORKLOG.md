@@ -9,6 +9,13 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 
 
 
+## Dec 24, 11:00 PM: Better photo on Stephen's Simple page (preview, PR 1)
+- Ask (Stephen, Dec 24 evening): "That photo sucks for the simple one".
+- Change: Stephen's Simple page now shows his avatar standing (the last frame of his walk-in, cut out, saved as its own 31 KB file) on a lit backdrop in his colors, in place of the car selfie. New optional field "standing" in the page file, read only by the Simple look, so Orbit and Guide are unchanged. Pages without it (Shayne, builder customers) keep their photo.
+- How: cropped the frame from his walk-in sheet in the Higgsfield sandbox, uploaded it (served at /m/), edited types.ts, people/stephen.ts, templates/Simple.tsx. The raw reference photos in hhs-site/reference/avatar were not usable (car selfies and body reference shots).
+- Credits: none (no generation).
+- Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/stephen/simple/
+
 ## Dec 24, 4:30 PM: "Simple" look in the builder, and a third way on the landing page (preview, PR 1)
 - Ask (Stephen, Dec 24): "one similar do bustas that let's fancy but still Better then linktree".
 - Change: new look src/templates/Simple.tsx, modeled on Busta Golfs' page: big photo with the name set bold across it, one main button, social icons, then a glass card per item and link (picture, name, line). No moving avatar and no scroll effects. Added to the builder's look picker (third card, opens with /build/?look=simple; its picture is the real Simple look drawn small with Stephen's page, so there is no stand-in image) and to the preview frame. Example pages: /stephen/simple/, /shayne/simple/, /hhs/simple/. Landing section is now "Three ways to get yours" with a third card, "A simple page", price coming soon. Nothing removed.
