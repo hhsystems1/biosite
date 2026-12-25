@@ -301,7 +301,7 @@ function Hero({ lite }: { lite: boolean }) {
           <h1 className="l-h pb-[.06em] [text-wrap:balance] text-[clamp(30px,8.2vw,100px)] lg:text-[clamp(50px,5vw,72px)] lg:[&_span]:whitespace-nowrap">
             <span className="l-metal block">Is your bio link</span><span className="l-accent block">losing you customers?</span>
           </h1>
-          <p className="mx-auto mt-7 max-w-[46ch] text-[18px] leading-relaxed text-white/75 md:text-[20px] lg:mx-0">Someone taps your link, lands on a plain list of buttons, has to guess where to go, and leaves without messaging you. Your avatar page fixes that. They meet you, see what you offer and reach you in one tap. Build it in minutes, on one short link:</p>
+          <p className="mx-auto mt-7 max-w-[46ch] text-[18px] leading-relaxed text-white/75 md:text-[20px] lg:mx-0">Someone taps your link, sees a plain list of buttons, and leaves without messaging you. Your avatar page fixes that: they meet you and reach you in one tap. Build yours in minutes:</p>
           <Chips items={["Your face and one line about you", "The way people reach you", "Your free offer", "What you sell", "Your socials"]} left />
           <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start">
             <a href="/build/" className="l-btn l-btn-primary">Build my page <Arrow /></a>
