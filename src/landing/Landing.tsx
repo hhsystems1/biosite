@@ -473,12 +473,12 @@ function Demo({ lite }: { lite: boolean }) {
               {step === 1 && (
                 <div className="mt-3 flex flex-col gap-2.5 md:mt-5 md:gap-4">
                   <div className="flex items-center gap-3 md:gap-4">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[.06] text-[15px] font-semibold text-white/70 ring-1 ring-white/15 md:h-16 md:w-16 md:text-[20px]">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[.06] text-[15px] font-semibold text-white/70 ring-1 ring-white/15 md:h-16 md:w-16 md:text-[20px]">
                       {d.photo ? <img src={d.photo} alt="" className="h-full w-full object-cover" /> : (d.first[0] ?? "") + (d.last[0] ?? "")}
                     </span>
                     <div>
-                      <button type="button" onClick={() => file.current?.click()} className="min-h-[44px] text-[16px] font-semibold text-indigo-200 hover:text-white">{d.photo ? "Change the photo" : "Try it with your photo"}</button>
-                      <p className="-mt-1.5 text-[13px] text-white/55 md:text-[14px]">It stays on your phone.</p>
+                      <button type="button" onClick={() => file.current?.click()} className="min-h-[44px] text-[16px] font-semibold text-indigo-200 hover:text-white">{d.photo ? "Change the photo" : "Try it with your photo"}<span className="font-normal text-white/55 md:hidden">, it stays on your phone</span></button>
+                      <p className="-mt-1.5 text-[14px] text-white/55 max-md:hidden">It stays on your phone.</p>
                     </div>
                     <input ref={file} type="file" accept="image/*" className="hidden" onChange={async (e) => { const f = e.target.files?.[0]; if (f) up({ photo: await shrinkImage(f, 640) }); e.target.value = ""; }} />
                   </div>
@@ -487,7 +487,7 @@ function Demo({ lite }: { lite: boolean }) {
                     <label className={label}>Last name<input className={demoField} value={d.last} onChange={(e) => up({ last: e.target.value })} /></label>
                   </div>
                   <label className={label}>One line about you<input className={demoField} value={d.tagline} onChange={(e) => up({ tagline: e.target.value })} /></label>
-                  <label className={label}>Business name<input className={demoField} value={d.business} onChange={(e) => up({ business: e.target.value })} /></label>
+                  <label className={`${label} max-md:hidden`}>Business name<input className={demoField} value={d.business} onChange={(e) => up({ business: e.target.value })} /></label>
                 </div>
               )}
               {step === 2 && (
