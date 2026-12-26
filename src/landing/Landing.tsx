@@ -403,6 +403,7 @@ function Demo({ lite }: { lite: boolean }) {
   const [step, setStep] = useState(0);
   const [d, setD] = useState<Draft>(() => demoDraft("orbit"));
   const [on, setOn] = useState(false);
+  const [peek, setPeek] = useState("");
   const box = useRef<HTMLElement>(null);
   const file = useRef<HTMLInputElement>(null);
   // The phone runs the real page, so it only starts once the demo is near the screen.
@@ -412,10 +413,12 @@ function Demo({ lite }: { lite: boolean }) {
     io.observe(el); return () => io.disconnect();
   }, []);
   const up = (p: Partial<Draft>) => setD((x) => ({ ...x, ...p }));
+  const go = (i: number) => { setStep(i); setPeek(i === 2 ? (d.items[0]?.name ?? "") : ""); };
   const pickLook = (look: Draft["look"]) => setD((x) => ({ ...x, look, offerOn: look === "guide", colors: { ...PALETTES[look === "guide" ? 1 : look === "simple" ? 2 : 0] } }));
   const toggleItem = (id: string) => {
     const has = d.items.some((i) => i.id === id);
-    up({ items: has ? d.items.filter((i) => i.id !== id) : DEMO_ITEMS.filter((i) => i.id === id || d.items.some((x) => x.id === i.id)) });
+    const items = has ? d.items.filter((i) => i.id !== id) : DEMO_ITEMS.filter((i) => i.id === id || d.items.some((x) => x.id === i.id));
+    up({ items }); setPeek(has ? (items[0]?.name ?? "") : DEMO_ITEMS.find((i) => i.id === id)!.name);
   };
   // Carries the demo into the builder, unless they already started a page of their own there.
   const keepGoing = () => { if (!loadDraft()?.first?.trim()) saveDraft({ ...d, username: "" }); location.href = `/build/?look=${d.look}`; };
@@ -426,12 +429,12 @@ function Demo({ lite }: { lite: boolean }) {
           <Heading big center><Two a="Try it before" b="you buy it" /></Heading>
           <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Tap through the four steps with a sample page and watch it come together on the phone. Nothing is sent or charged.</p>
         </Fade>
-        <div className="mt-12 grid items-start gap-12 md:mt-16 md:grid-cols-[1.05fr_.95fr] md:gap-16">
+        <div className="mt-10 grid items-start gap-8 md:mt-16 md:grid-cols-[1.05fr_.95fr] md:gap-16">
           <div className="l-card rounded-[28px] p-5 md:p-8">
             <ol className="grid grid-cols-4 gap-2" aria-label="Demo steps">
               {DEMO_STEPS.map((t, i) => (
                 <li key={t}>
-                  <button type="button" onClick={() => setStep(i)} aria-current={step === i ? "step" : undefined}
+                  <button type="button" onClick={() => go(i)} aria-current={step === i ? "step" : undefined}
                     className={`flex w-full flex-col items-center gap-1.5 rounded-[12px] px-1 py-2 text-center text-[13px] font-semibold leading-tight transition-colors ${step === i ? "bg-white/[.08] text-white" : "text-white/55 hover:text-white/80"}`}>
                     <span className={`grid h-8 w-8 place-items-center rounded-full text-[15px] ${step >= i ? "l-btn-primary text-white" : "bg-white/[.06] text-white/60"}`}>{i + 1}</span>
                     <span className="max-sm:sr-only">{t}</span>
@@ -498,13 +501,13 @@ function Demo({ lite }: { lite: boolean }) {
             </div>
             {step < 3 && (
               <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-5">
-                <button type="button" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0} className="min-h-[44px] px-2 text-[16px] font-semibold text-white/70 hover:text-white disabled:opacity-0">Back</button>
-                <button type="button" onClick={() => setStep((s) => s + 1)} className="l-btn l-btn-primary">Next: {DEMO_STEPS[step + 1]} <Arrow /></button>
+                <button type="button" onClick={() => go(Math.max(0, step - 1))} disabled={step === 0} className="min-h-[44px] px-2 text-[16px] font-semibold text-white/70 hover:text-white disabled:opacity-0">Back</button>
+                <button type="button" onClick={() => go(step + 1)} className="l-btn l-btn-primary">Next<span className="max-sm:hidden">: {DEMO_STEPS[step + 1]}</span> <Arrow /></button>
               </div>
             )}
           </div>
-          <div className="md:sticky md:top-24">
-            {on ? <LivePhone d={d} /> : <div className="mx-auto aspect-[390/780] w-full max-w-[340px] rounded-[44px] bg-white/[.04]" />}
+          <div className="max-md:order-first max-md:mx-auto max-md:w-[244px] md:sticky md:top-24">
+            {on ? <LivePhone d={d} peek={peek} /> : <div className="mx-auto aspect-[390/780] w-full max-w-[340px] rounded-[44px] bg-white/[.04]" />}
             <p className="mx-auto mt-5 max-w-[34ch] text-center text-[15px] text-white/60">The real page, drawn live. Tap around inside it.</p>
           </div>
         </div>

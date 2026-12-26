@@ -68,7 +68,8 @@ function Photo({ value, onChange, round, label }: { value: string; onChange: (v:
 }
 
 // The phone: the real look drawn at real phone width inside a frame, updated as they type.
-export function LivePhone({ d }: { d: Draft }) {
+// "peek" names a line of text on the page (an offer's name, say) to glide to; an empty one goes back to the top.
+export function LivePhone({ d, peek }: { d: Draft; peek?: string }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const [k, setK] = useState(0.8);
@@ -88,6 +89,20 @@ export function LivePhone({ d }: { d: Draft }) {
     addEventListener("message", on); return () => removeEventListener("message", on);
   });
   useEffect(() => { if (ready.current) send(); }, [d]);
+  useEffect(() => {
+    if (peek === undefined) return;
+    const t = setTimeout(() => {
+      const w = frame.current?.contentWindow; if (!w) return;
+      let top = 0;
+      if (peek) {
+        const el = [...w.document.querySelectorAll("h2,h3,h4,p,span,strong")].find((n) => n.textContent?.trim() === peek);
+        if (!el) return;
+        top = w.scrollY + el.getBoundingClientRect().top - 260;
+      }
+      w.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }, 450);
+    return () => clearTimeout(t);
+  }, [peek, d]);
   return (
     <div className="relative mx-auto w-full max-w-[340px] rounded-[44px] bg-[linear-gradient(160deg,#2a2f45,#0c0f1c)] p-[10px] shadow-[0_40px_90px_-30px_rgba(124,58,237,.8),inset_0_0_0_1px_rgba(255,255,255,.14)]">
       <div ref={box} className="relative aspect-[390/780] overflow-hidden rounded-[34px] bg-black">
