@@ -406,6 +406,8 @@ function Demo({ lite }: { lite: boolean }) {
   const [peek, setPeek] = useState("");
   const box = useRef<HTMLElement>(null);
   const file = useRef<HTMLInputElement>(null);
+  const card = useRef<HTMLDivElement>(null);
+  const band = useRef<HTMLDivElement>(null);
   // The phone runs the real page, so it only starts once the demo is near the screen.
   useEffect(() => {
     const el = box.current; if (!el) return;
@@ -413,7 +415,15 @@ function Demo({ lite }: { lite: boolean }) {
     io.observe(el); return () => io.disconnect();
   }, []);
   const up = (p: Partial<Draft>) => setD((x) => ({ ...x, ...p }));
-  const go = (i: number) => { setStep(i); setPeek(i === 2 ? (d.items[0]?.name ?? "") : ""); };
+  const go = (i: number) => {
+    setStep(i); setPeek(i === 2 ? (d.items[0]?.name ?? "") : "");
+    // On a phone, bring the new step's top out from under the pinned preview.
+    requestAnimationFrame(() => {
+      if (!matchMedia("(max-width: 767px)").matches || !card.current || !band.current) return;
+      const gap = card.current.getBoundingClientRect().top - band.current.getBoundingClientRect().bottom;
+      if (gap < 0) scrollBy({ top: gap - 8, behavior: "smooth" });
+    });
+  };
   const pickLook = (look: Draft["look"]) => setD((x) => ({ ...x, look, offerOn: look === "guide", colors: { ...PALETTES[look === "guide" ? 1 : look === "simple" ? 2 : 0] } }));
   const toggleItem = (id: string) => {
     const has = d.items.some((i) => i.id === id);
@@ -430,7 +440,7 @@ function Demo({ lite }: { lite: boolean }) {
           <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Tap through the four steps with a sample page and watch it come together on the phone. Nothing is sent or charged.</p>
         </Fade>
         <div className="mt-10 grid items-start gap-8 md:mt-16 md:grid-cols-[1.05fr_.95fr] md:gap-16">
-          <div className="l-card rounded-[28px] p-4 md:p-8">
+          <div ref={card} className="l-card rounded-[28px] p-4 md:p-8">
             <ol className="grid grid-cols-4 gap-2" aria-label="Demo steps">
               {DEMO_STEPS.map((t, i) => (
                 <li key={t}>
@@ -507,12 +517,14 @@ function Demo({ lite }: { lite: boolean }) {
             )}
           </div>
           {/* On a phone the preview stays pinned under the top bar while the steps scroll beneath it, so every tap shows. */}
-          <div className="max-md:sticky max-md:top-[64px] max-md:z-20 max-md:order-first max-md:-mx-5 max-md:bg-[linear-gradient(#05061a_88%,rgba(5,6,26,0))] max-md:px-5 max-md:pb-6 max-md:pt-3 md:sticky md:top-24">
-            <div className="mx-auto max-md:w-[178px]">
+          <div ref={band} className="max-md:sticky max-md:top-[64px] max-md:z-20 max-md:order-first max-md:-mx-5 max-md:bg-[#05061a] max-md:px-5 max-md:pb-5 max-md:pt-3 max-md:shadow-[0_16px_20px_-4px_#05061a] md:sticky md:top-24">
+            <div className="mx-auto max-md:w-[164px]">
               {on ? <LivePhone d={d} peek={peek} /> : <div className="mx-auto aspect-[390/800] w-full max-w-[340px] rounded-[44px] bg-white/[.04]" />}
             </div>
             <p className="mx-auto mt-5 max-w-[34ch] text-center text-[15px] text-white/60 max-md:hidden">The real page, drawn live. Tap around inside it.</p>
           </div>
+          {/* Room for the pinned preview to slide away, so the last step's buttons are never hidden under it. */}
+          <div aria-hidden="true" className="h-[300px] md:hidden" />
         </div>
       </div>
     </section>
