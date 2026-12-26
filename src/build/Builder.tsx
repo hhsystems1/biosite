@@ -101,7 +101,7 @@ export function LivePhone({ d, peek, screen = "aspect-[390/780]" }: { d: Draft; 
         const el = [...w.document.querySelectorAll("h1,h2,h3,h4,p,span,strong,a")].filter((n) => n.textContent?.includes(peek))
           .sort((a, b) => (a.textContent?.length ?? 0) - (b.textContent?.length ?? 0))[0];
         if (!el) return;
-        top = w.scrollY + el.getBoundingClientRect().top - 275;
+        top = w.scrollY + el.getBoundingClientRect().top - 290;
       }
       w.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
     }, 450);
@@ -113,6 +113,8 @@ export function LivePhone({ d, peek, screen = "aspect-[390/780]" }: { d: Draft; 
         {/* A status bar strip like a real phone's: the page starts under it, so nothing slides half under the camera. */}
         {doc && <iframe ref={frame} name="bio-preview" title="Your page, live preview" srcDoc={doc} className="absolute left-0 top-[30px] origin-top-left border-0" style={{ width: 390, height: h ? (h - 30) / k : 740, transform: `scale(${k})` }} />}
         <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[30px] bg-black" />
+        {/* The page softens out before the screen's rounded bottom corners, so no line is clipped by them. */}
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[38px] bg-[linear-gradient(rgba(0,0,0,0),#000)]" />
         <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[6px] h-[18px] w-[76px] -translate-x-1/2 rounded-full bg-[#111] shadow-[inset_0_0_0_1px_rgba(255,255,255,.06)]" />
       </div>
     </div>
