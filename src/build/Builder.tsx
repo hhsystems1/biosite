@@ -74,6 +74,7 @@ export function LivePhone({ d, peek, screen = "aspect-[390/780]" }: { d: Draft; 
   const frame = useRef<HTMLIFrameElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const [k, setK] = useState(0.8);
+  const [h, setH] = useState(0);
   const [doc, setDoc] = useState("");
   const ready = useRef(false);
   useEffect(() => {
@@ -81,7 +82,7 @@ export function LivePhone({ d, peek, screen = "aspect-[390/780]" }: { d: Draft; 
     const js = (document.querySelector('script[type="module"][src]') as HTMLScriptElement | null)?.src ?? "";
     setDoc(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${css}<style>html{scrollbar-width:none}html::-webkit-scrollbar{display:none}</style></head><body><div id="root"></div><script type="module" src="${js}"></script></body></html>`);
     const el = box.current; if (!el) return;
-    const ro = new ResizeObserver(() => setK(el.clientWidth / 390)); ro.observe(el);
+    const ro = new ResizeObserver(() => { setK(el.clientWidth / 390); setH(el.clientHeight); }); ro.observe(el);
     return () => ro.disconnect();
   }, []);
   const send = () => frame.current?.contentWindow?.postMessage({ type: "bio", page: toPage(d), look: d.look }, location.origin);
@@ -100,7 +101,7 @@ export function LivePhone({ d, peek, screen = "aspect-[390/780]" }: { d: Draft; 
         const el = [...w.document.querySelectorAll("h1,h2,h3,h4,p,span,strong,a")].filter((n) => n.textContent?.includes(peek))
           .sort((a, b) => (a.textContent?.length ?? 0) - (b.textContent?.length ?? 0))[0];
         if (!el) return;
-        top = w.scrollY + el.getBoundingClientRect().top - 300;
+        top = w.scrollY + el.getBoundingClientRect().top - 140;
       }
       w.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
     }, 450);
@@ -109,8 +110,10 @@ export function LivePhone({ d, peek, screen = "aspect-[390/780]" }: { d: Draft; 
   return (
     <div className="relative mx-auto w-full max-w-[340px] rounded-[44px] bg-[linear-gradient(160deg,#2a2f45,#0c0f1c)] p-[10px] shadow-[0_40px_90px_-30px_rgba(124,58,237,.8),inset_0_0_0_1px_rgba(255,255,255,.14)]">
       <div ref={box} className={`relative ${screen} overflow-hidden rounded-[34px] bg-black`}>
-        {doc && <iframe ref={frame} name="bio-preview" title="Your page, live preview" srcDoc={doc} className="absolute left-0 top-0 origin-top-left border-0" style={{ width: 390, height: 780, transform: `scale(${k})` }} />}
-        <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-2 h-[20px] w-[84px] -translate-x-1/2 rounded-full bg-black" />
+        {/* A status bar strip like a real phone's: the page starts under it, so nothing slides half under the camera. */}
+        {doc && <iframe ref={frame} name="bio-preview" title="Your page, live preview" srcDoc={doc} className="absolute left-0 top-[30px] origin-top-left border-0" style={{ width: 390, height: h ? (h - 30) / k : 740, transform: `scale(${k})` }} />}
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[30px] bg-black" />
+        <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[6px] h-[18px] w-[76px] -translate-x-1/2 rounded-full bg-[#111] shadow-[inset_0_0_0_1px_rgba(255,255,255,.06)]" />
       </div>
     </div>
   );

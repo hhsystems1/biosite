@@ -440,8 +440,8 @@ function Demo({ lite }: { lite: boolean }) {
     <div className={cls} role="radiogroup" aria-label="Looks">
       {DEMO_LOOKS.map((l) => (
         <button key={l.id} type="button" role="radio" aria-checked={d.look === l.id} onClick={() => pickLook(l.id)}
-          className={`rounded-[12px] text-left transition-shadow max-md:min-h-[50px] max-md:px-3.5 max-md:py-1.5 md:flex md:items-center md:justify-between md:gap-3 md:rounded-[14px] md:px-4 md:py-3.5 ${d.look === l.id ? "bg-white/[.08] shadow-[0_0_0_2px_#a5b4fc]" : "bg-white/[.03] text-white/85 shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)] hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,.3)]"}`}>
-          <span className="md:hidden"><span className="block text-[16px] font-semibold text-white">{l.name}</span><span className="block text-[14px] font-normal text-white/65">{l.line}</span></span>
+          className={`rounded-[12px] text-left transition-shadow max-md:min-h-[52px] max-md:px-3.5 max-md:py-1.5 md:flex md:items-center md:justify-between md:gap-3 md:rounded-[14px] md:px-4 md:py-3.5 ${d.look === l.id ? "bg-white/[.08] shadow-[0_0_0_2px_#a5b4fc]" : "bg-white/[.03] text-white/85 shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)] hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,.3)]"}`}>
+          <span className="md:hidden"><span className="block text-[16px] font-semibold leading-5 text-white">{l.name}</span><span className="block text-[14px] font-normal leading-5 text-white/65">{l.line}</span></span>
           <span className="max-md:hidden"><span className="block text-[18px] font-semibold text-white">{l.name}</span><span className="mt-0.5 block text-[15px] text-white/65">{l.line}</span></span>
           <span aria-hidden="true" className={`h-5 w-5 shrink-0 rounded-full max-md:hidden ${d.look === l.id ? "bg-indigo-300 shadow-[inset_0_0_0_4px_#1b1840]" : "shadow-[inset_0_0_0_1.5px_rgba(255,255,255,.4)]"}`} />
         </button>
@@ -488,8 +488,8 @@ function Demo({ lite }: { lite: boolean }) {
             <div className="mt-2.5 grid grid-cols-4 gap-1.5" aria-hidden="true">
               {DEMO_STEPS.map((t, i) => <span key={t} className={`h-1 rounded-full ${i <= step ? "bg-indigo-300" : "bg-white/12"}`} />)}
             </div>
-            <div className="mt-3.5 h-[168px]">
-              {step === 0 && looks("flex flex-col gap-2")}
+            <div className="mt-3.5 h-[174px]">
+              {step === 0 && looks("flex flex-col gap-1.5")}
               {step === 1 && (
                 <div className="flex flex-col gap-2.5">
                   <div className="flex items-end gap-2.5">
@@ -509,7 +509,7 @@ function Demo({ lite }: { lite: boolean }) {
             {photoInput}
           </div>
           {/* Desktop: tabs, a roomier card, and the phone beside it. */}
-          <div className="l-card flex min-h-[600px] flex-col rounded-[28px] p-8 max-md:hidden">
+          <div className="l-card flex min-h-[664px] flex-col rounded-[28px] p-8 max-md:hidden">
             <ol className="grid grid-cols-4 gap-2" aria-label="Demo steps">
               {DEMO_STEPS.map((t, i) => (
                 <li key={t}>
