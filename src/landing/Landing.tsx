@@ -440,8 +440,8 @@ function Demo({ lite }: { lite: boolean }) {
     <div className={cls} role="radiogroup" aria-label="Looks">
       {DEMO_LOOKS.map((l) => (
         <button key={l.id} type="button" role="radio" aria-checked={d.look === l.id} onClick={() => pickLook(l.id)}
-          className={`rounded-[12px] text-left transition-shadow max-md:min-h-[48px] max-md:text-center max-md:text-[16px] max-md:font-semibold md:flex md:items-center md:justify-between md:gap-3 md:rounded-[14px] md:px-4 md:py-3.5 ${d.look === l.id ? "bg-white/[.08] shadow-[0_0_0_2px_#a5b4fc]" : "bg-white/[.03] text-white/85 shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)] hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,.3)]"}`}>
-          <span className="md:hidden">{l.name}</span>
+          className={`rounded-[12px] text-left transition-shadow max-md:min-h-[50px] max-md:px-3.5 max-md:py-1.5 md:flex md:items-center md:justify-between md:gap-3 md:rounded-[14px] md:px-4 md:py-3.5 ${d.look === l.id ? "bg-white/[.08] shadow-[0_0_0_2px_#a5b4fc]" : "bg-white/[.03] text-white/85 shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)] hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,.3)]"}`}>
+          <span className="md:hidden"><span className="block text-[16px] font-semibold text-white">{l.name}</span><span className="block text-[14px] font-normal text-white/65">{l.line}</span></span>
           <span className="max-md:hidden"><span className="block text-[18px] font-semibold text-white">{l.name}</span><span className="mt-0.5 block text-[15px] text-white/65">{l.line}</span></span>
           <span aria-hidden="true" className={`h-5 w-5 shrink-0 rounded-full max-md:hidden ${d.look === l.id ? "bg-indigo-300 shadow-[inset_0_0_0_4px_#1b1840]" : "shadow-[inset_0_0_0_1.5px_rgba(255,255,255,.4)]"}`} />
         </button>
@@ -480,8 +480,8 @@ function Demo({ lite }: { lite: boolean }) {
           {/* Phones: one compact card under the preview, sized so the two fit on one screen together. */}
           <div className="l-card rounded-[22px] p-3.5 md:hidden">
             <div className="flex items-center justify-between gap-2">
-              <button type="button" onClick={() => go(Math.max(0, step - 1))} disabled={step === 0} aria-label="Back"
-                className="grid h-11 w-11 place-items-center rounded-full text-white/75 disabled:opacity-0"><Arrow className="h-5 w-5 rotate-180" /></button>
+              {step > 0 ? <button type="button" onClick={() => go(step - 1)} aria-label="Back"
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-white/75"><Arrow className="h-5 w-5 rotate-180" /></button> : <span className="w-11 shrink-0" />}
               <p className="text-center text-[16px] font-semibold leading-tight" aria-live="polite"><span className="text-white/55">{step + 1} of 4 · </span>{DEMO_STEPS[step]}</p>
               {step < 3 ? <button type="button" onClick={() => go(step + 1)} className="l-btn-primary inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-[15px] font-semibold text-white">Next <Arrow /></button> : <span className="w-11" />}
             </div>
@@ -489,7 +489,7 @@ function Demo({ lite }: { lite: boolean }) {
               {DEMO_STEPS.map((t, i) => <span key={t} className={`h-1 rounded-full ${i <= step ? "bg-indigo-300" : "bg-white/12"}`} />)}
             </div>
             <div className="mt-3.5 h-[168px]">
-              {step === 0 && (<>{looks("grid grid-cols-3 gap-2")}<p className="mt-3 text-center text-[15px] text-white/65">{look.line}.</p></>)}
+              {step === 0 && looks("flex flex-col gap-2")}
               {step === 1 && (
                 <div className="flex flex-col gap-2.5">
                   <div className="flex items-end gap-2.5">
@@ -523,7 +523,7 @@ function Demo({ lite }: { lite: boolean }) {
             </ol>
             <div className="mt-6 flex flex-1 flex-col border-t border-white/10 pt-6">
               <h3 className="text-[22px] font-semibold leading-tight">{DEMO_STEPS[step]}</h3>
-              <div className={step === 3 ? "flex flex-1 flex-col justify-center pb-4" : "mt-5"}>
+              <div className="mt-5">
                 {step === 0 && looks("flex flex-col gap-3")}
                 {step === 1 && (
                   <div className="flex flex-col gap-4">
@@ -540,7 +540,17 @@ function Demo({ lite }: { lite: boolean }) {
                   </div>
                 )}
                 {step === 2 && (<><p className="mb-3 text-[15px] text-white/65">Turn each one on or off and watch the page change.</p>{offers}</>)}
-                {step === 3 && (<><p className="mb-5 text-[16px] leading-relaxed text-white/70">That's your page. Keep going with this one in the builder, or send us what you have and we build it for you.</p>{finish}</>)}
+                {step === 3 && (
+                  <>
+                    <p className="mb-5 text-[16px] leading-relaxed text-white/70">That's your page. Keep going with this one in the builder, or send us what you have and we build it for you.</p>
+                    {finish}
+                    <dl className="mt-7 grid grid-cols-3 gap-3 border-t border-white/10 pt-6 text-[15px]">
+                      <div><dt className="text-white/55">Look</dt><dd className="mt-1 font-semibold">{look.name}</dd></div>
+                      <div><dt className="text-white/55">Name</dt><dd className="mt-1 truncate font-semibold">{`${d.first} ${d.last}`.trim() || "Not set"}</dd></div>
+                      <div><dt className="text-white/55">Offers</dt><dd className="mt-1 font-semibold">{d.items.length} of {DEMO_ITEMS.length} on</dd></div>
+                    </dl>
+                  </>
+                )}
               </div>
             </div>
             {step < 3 && (
@@ -552,7 +562,7 @@ function Demo({ lite }: { lite: boolean }) {
           </div>
           <div className="max-md:order-first max-md:[mask-image:linear-gradient(#000_82%,transparent)] md:sticky md:top-24">
             <div className="mx-auto w-[216px] md:w-[300px]">
-              {on ? <LivePhone d={d} peek={peek} screen="aspect-[390/560] md:aspect-[390/780]" /> : <div className="aspect-[390/580] w-full rounded-[44px] bg-white/[.04] md:aspect-[390/800]" />}
+              {on ? <LivePhone d={d} peek={peek} screen="aspect-[390/560] max-md:[@media(max-height:719px)]:aspect-[390/470] md:aspect-[390/780]" /> : <div className="aspect-[390/580] w-full rounded-[44px] bg-white/[.04] md:aspect-[390/800]" />}
             </div>
             <p className="mx-auto mt-5 max-w-[34ch] text-center text-[15px] text-white/60 max-md:hidden">The real page, drawn live. Tap around inside it.</p>
           </div>
