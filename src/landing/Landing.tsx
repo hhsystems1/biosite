@@ -551,8 +551,8 @@ function Demo({ lite }: { lite: boolean }) {
             )}
           </div>
           <div className="max-md:order-first max-md:[mask-image:linear-gradient(#000_82%,transparent)] md:sticky md:top-24">
-            <div className="mx-auto w-[236px] md:w-[300px]">
-              {on ? <LivePhone d={d} peek={peek} screen="aspect-[390/600] md:aspect-[390/780]" /> : <div className="aspect-[390/620] w-full rounded-[44px] bg-white/[.04] md:aspect-[390/800]" />}
+            <div className="mx-auto w-[216px] md:w-[300px]">
+              {on ? <LivePhone d={d} peek={peek} screen="aspect-[390/560] md:aspect-[390/780]" /> : <div className="aspect-[390/580] w-full rounded-[44px] bg-white/[.04] md:aspect-[390/800]" />}
             </div>
             <p className="mx-auto mt-5 max-w-[34ch] text-center text-[15px] text-white/60 max-md:hidden">The real page, drawn live. Tap around inside it.</p>
           </div>
