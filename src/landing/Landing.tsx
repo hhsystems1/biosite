@@ -561,8 +561,8 @@ function Demo({ lite }: { lite: boolean }) {
             )}
           </div>
           <div className="max-md:order-first md:sticky md:top-24">
-            <div className="mx-auto w-[min(56vw,244px)] md:w-[300px]">
-              {on ? <LivePhone d={d} peek={peek} screen="aspect-[390/620] max-md:[@media(max-height:719px)]:aspect-[390/470] md:aspect-[390/780]" /> : <div className="aspect-[390/580] w-full rounded-[44px] bg-white/[.04] md:aspect-[390/800]" />}
+            <div className="mx-auto w-[min(56vw,244px)] max-md:[@media(max-height:719px)]:w-[192px] md:w-[300px]">
+              {on ? <LivePhone d={d} peek={peek} screen="aspect-[390/620] md:aspect-[390/780]" /> : <div className="aspect-[390/580] w-full rounded-[44px] bg-white/[.04] md:aspect-[390/800]" />}
             </div>
             <p className="mx-auto mt-5 max-w-[34ch] text-center text-[15px] text-white/60 max-md:hidden">The real page, drawn live. Tap around inside it.</p>
           </div>

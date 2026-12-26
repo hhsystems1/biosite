@@ -9,6 +9,14 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 
 
 
+## Dec 26, 11:26 AM: Click-through demo, polish to A- (preview, PR 1)
+- Ask: same as below ("full click through demo for the avatar page").
+- Change: phones now show a whole phone preview above one compact step card (Back arrow, "2 of 4", Next, progress bar) so both fit one screen; looks are rows with a line each; Simple is the first look shown; the floating chat button hides on phones while the demo is on screen; the preview glides to what changed (offers) and the live phone got a black status strip and a soft bottom edge so nothing sits half under the camera or the rounded corners (also improves the builder's phone). Desktop: steps renamed "Your details" / "Your offers", steady card height, recap (look, name, offers) on the last step. Sample: Ceramic coating $650, "in your driveway".
+- How: src/landing/Landing.tsx (Demo), src/build/Builder.tsx (LivePhone: peek, screen, status strip), src/index.css (chat button rule).
+- Checks: separate reviewer grades went C/C+/B+ -> B/B+/A- -> A- at 390, A- at 430, A- desktop. Short phones (664 tall) get a smaller phone so it all fits.
+- Credits: none.
+- Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/#demo
+
 ## Dec 26, 9:59 AM: Click-through demo on the landing page (preview, PR 1)
 - Ask (Stephen, Dec 26): "I think we need a full click through demo for the avatar page".
 - Change: new section "Try it before you buy it" (#demo) after "What's an avatar page?". Four tappable steps with a made-up sample person (Jordan Reyes, mobile detailing): 1 pick a look (Orbit, Guide, Simple), 2 add your details (name, line, business, optional photo that stays on the phone), 3 turn offers on and off, 4 get it live ("Keep going in the builder" carries the demo page into the builder if they have no page started there; "Get mine built for me" opens the chat; price coming soon). The phone beside it is the builder's live preview, so it shows the real look and updates as they tap. Added "Try the demo" to the menu and under the hero buttons. Nothing removed; nothing sent or charged.
