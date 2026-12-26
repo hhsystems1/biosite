@@ -517,7 +517,7 @@ function Demo({ lite }: { lite: boolean }) {
             )}
           </div>
           {/* On a phone the preview stays pinned under the top bar while the steps scroll beneath it, so every tap shows. */}
-          <div ref={band} className="max-md:sticky max-md:top-[64px] max-md:z-20 max-md:order-first max-md:-mx-5 max-md:bg-[#05061a] max-md:px-5 max-md:pb-5 max-md:pt-3 max-md:shadow-[0_16px_20px_-4px_#05061a] md:sticky md:top-24">
+          <div ref={band} className="max-md:sticky max-md:top-[64px] max-md:z-20 max-md:order-first max-md:-mx-5 max-md:bg-[linear-gradient(rgba(5,6,26,0),#05061a_32px)] max-md:px-5 max-md:pb-5 max-md:pt-3 max-md:shadow-[0_16px_20px_-4px_#05061a] md:sticky md:top-24">
             <div className="mx-auto max-md:w-[164px]">
               {on ? <LivePhone d={d} peek={peek} /> : <div className="mx-auto aspect-[390/800] w-full max-w-[340px] rounded-[44px] bg-white/[.04]" />}
             </div>
