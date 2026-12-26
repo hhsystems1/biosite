@@ -69,7 +69,8 @@ function Photo({ value, onChange, round, label }: { value: string; onChange: (v:
 
 // The phone: the real look drawn at real phone width inside a frame, updated as they type.
 // "peek" names a line of text on the page (an offer's name, say) to glide to; an empty one goes back to the top.
-export function LivePhone({ d, peek }: { d: Draft; peek?: string }) {
+// "screen" can show only the top part of the phone (the demo does this on small screens).
+export function LivePhone({ d, peek, screen = "aspect-[390/780]" }: { d: Draft; peek?: string; screen?: string }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const [k, setK] = useState(0.8);
@@ -95,9 +96,11 @@ export function LivePhone({ d, peek }: { d: Draft; peek?: string }) {
       const w = frame.current?.contentWindow; if (!w) return;
       let top = 0;
       if (peek) {
-        const el = [...w.document.querySelectorAll("h2,h3,h4,p,span,strong")].find((n) => n.textContent?.trim() === peek);
+        // The smallest bit of text that holds it, so a long line glides to itself and not to the block around it.
+        const el = [...w.document.querySelectorAll("h1,h2,h3,h4,p,span,strong,a")].filter((n) => n.textContent?.includes(peek))
+          .sort((a, b) => (a.textContent?.length ?? 0) - (b.textContent?.length ?? 0))[0];
         if (!el) return;
-        top = w.scrollY + el.getBoundingClientRect().top - 260;
+        top = w.scrollY + el.getBoundingClientRect().top - 200;
       }
       w.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
     }, 450);
@@ -105,7 +108,7 @@ export function LivePhone({ d, peek }: { d: Draft; peek?: string }) {
   }, [peek, d]);
   return (
     <div className="relative mx-auto w-full max-w-[340px] rounded-[44px] bg-[linear-gradient(160deg,#2a2f45,#0c0f1c)] p-[10px] shadow-[0_40px_90px_-30px_rgba(124,58,237,.8),inset_0_0_0_1px_rgba(255,255,255,.14)]">
-      <div ref={box} className="relative aspect-[390/780] overflow-hidden rounded-[34px] bg-black">
+      <div ref={box} className={`relative ${screen} overflow-hidden rounded-[34px] bg-black`}>
         {doc && <iframe ref={frame} name="bio-preview" title="Your page, live preview" srcDoc={doc} className="absolute left-0 top-0 origin-top-left border-0" style={{ width: 390, height: 780, transform: `scale(${k})` }} />}
         <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-2 h-[20px] w-[84px] -translate-x-1/2 rounded-full bg-black" />
       </div>
