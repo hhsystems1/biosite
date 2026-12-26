@@ -477,7 +477,7 @@ function Demo({ lite }: { lite: boolean }) {
                       {d.photo ? <img src={d.photo} alt="" className="h-full w-full object-cover" /> : (d.first[0] ?? "") + (d.last[0] ?? "")}
                     </span>
                     <div>
-                      <button type="button" onClick={() => file.current?.click()} className="min-h-[44px] text-[16px] font-semibold text-indigo-200 hover:text-white">{d.photo ? "Change the photo" : "Try it with your photo"}<span className="font-normal text-white/55 md:hidden">, it stays on your phone</span></button>
+                      <button type="button" onClick={() => file.current?.click()} className="min-h-[44px] text-left text-[16px] font-semibold text-indigo-200 hover:text-white">{d.photo ? "Change the photo" : "Try it with your photo"}<span className="font-normal text-white/55 md:hidden">, it stays on your phone</span></button>
                       <p className="-mt-1.5 text-[14px] text-white/55 max-md:hidden">It stays on your phone.</p>
                     </div>
                     <input ref={file} type="file" accept="image/*" className="hidden" onChange={async (e) => { const f = e.target.files?.[0]; if (f) up({ photo: await shrinkImage(f, 640) }); e.target.value = ""; }} />
