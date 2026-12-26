@@ -397,7 +397,7 @@ const demoDraft = (look: Draft["look"]): Draft => ({
   socials: { Instagram: "reyesdetailing", TikTok: "reyesdetailing" }, colors: { ...PALETTES[look === "guide" ? 1 : look === "simple" ? 2 : 0] },
 });
 const DEMO_STEPS = ["Pick a look", "Add your details", "Add what you sell", "Get it live"];
-const demoField = "mt-1.5 w-full rounded-[10px] bg-white/[.06] px-3.5 py-3 text-[16px] text-white placeholder:text-white/35 shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)] outline-none focus:shadow-[inset_0_0_0_1.5px_#a5b4fc]";
+const demoField = "mt-1 w-full rounded-[10px] bg-white/[.06] px-3.5 py-2.5 text-[16px] md:mt-1.5 md:py-3 text-white placeholder:text-white/35 shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)] outline-none focus:shadow-[inset_0_0_0_1.5px_#a5b4fc]";
 
 function Demo({ lite }: { lite: boolean }) {
   const [step, setStep] = useState(0);
@@ -406,24 +406,17 @@ function Demo({ lite }: { lite: boolean }) {
   const [peek, setPeek] = useState("");
   const box = useRef<HTMLElement>(null);
   const file = useRef<HTMLInputElement>(null);
-  const card = useRef<HTMLDivElement>(null);
-  const band = useRef<HTMLDivElement>(null);
-  // The phone runs the real page, so it only starts once the demo is near the screen.
+  // The phone runs the real page, so it only starts once the demo is near the screen. While the demo is on
+  // screen, the page marks itself so the floating chat button steps aside on phones and covers no control.
   useEffect(() => {
     const el = box.current; if (!el) return;
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect(); } }, { rootMargin: "400px 0px" });
-    io.observe(el); return () => io.disconnect();
+    const seen = new IntersectionObserver(([e]) => document.documentElement.toggleAttribute("data-demo", e.isIntersecting), { rootMargin: "-20% 0px" });
+    io.observe(el); seen.observe(el);
+    return () => { io.disconnect(); seen.disconnect(); document.documentElement.removeAttribute("data-demo"); };
   }, []);
   const up = (p: Partial<Draft>) => setD((x) => ({ ...x, ...p }));
-  const go = (i: number) => {
-    setStep(i); setPeek(i === 2 ? (d.items[0]?.name ?? "") : "");
-    // On a phone, bring the new step's top out from under the pinned preview.
-    requestAnimationFrame(() => {
-      if (!matchMedia("(max-width: 767px)").matches || !card.current || !band.current) return;
-      const gap = card.current.getBoundingClientRect().top - band.current.getBoundingClientRect().bottom;
-      if (gap < 0) scrollBy({ top: gap - 8, behavior: "smooth" });
-    });
-  };
+  const go = (i: number) => { setStep(i); setPeek(i === 2 ? (d.items[0]?.name ?? "") : ""); };
   const pickLook = (look: Draft["look"]) => setD((x) => ({ ...x, look, offerOn: look === "guide", colors: { ...PALETTES[look === "guide" ? 1 : look === "simple" ? 2 : 0] } }));
   const toggleItem = (id: string) => {
     const has = d.items.some((i) => i.id === id);
@@ -432,6 +425,8 @@ function Demo({ lite }: { lite: boolean }) {
   };
   // Carries the demo into the builder, unless they already started a page of their own there.
   const keepGoing = () => { if (!loadDraft()?.first?.trim()) saveDraft({ ...d, username: "" }); location.href = `/build/?look=${d.look}`; };
+  const look = DEMO_LOOKS.find((l) => l.id === d.look)!;
+  const label = "block text-[13px] text-white/70 md:text-[15px]";
   return (
     <section ref={box} id="demo" className="relative scroll-mt-16 px-5 py-16 md:py-20">
       <div className="mx-auto max-w-6xl">
@@ -439,61 +434,71 @@ function Demo({ lite }: { lite: boolean }) {
           <Heading big center><Two a="Try it before" b="you buy it" /></Heading>
           <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Tap through the four steps with a sample page and watch it come together on the phone. Nothing is sent or charged.</p>
         </Fade>
-        <div className="mt-10 grid items-start gap-8 md:mt-16 md:grid-cols-[1.05fr_.95fr] md:gap-16">
-          <div ref={card} className="l-card rounded-[28px] p-4 md:p-8">
+        <div className="mt-10 grid items-start gap-4 md:mt-16 md:grid-cols-[1.05fr_.95fr] md:gap-16">
+          {/* On a phone the steps sit under the preview and stay docked at the bottom of the screen while it's in view, so every tap shows. */}
+          <div className="l-card z-20 rounded-[24px] p-4 max-md:sticky max-md:bottom-3 max-md:bg-[#0c0e26]/95 max-md:backdrop-blur-md md:flex md:min-h-[620px] md:flex-col md:rounded-[28px] md:p-8">
             <ol className="grid grid-cols-4 gap-2" aria-label="Demo steps">
               {DEMO_STEPS.map((t, i) => (
                 <li key={t}>
-                  <button type="button" onClick={() => go(i)} aria-current={step === i ? "step" : undefined}
-                    className={`flex w-full flex-col items-center gap-1.5 rounded-[12px] px-1 py-2 text-center text-[13px] font-semibold leading-tight transition-colors ${step === i ? "bg-white/[.08] text-white" : "text-white/55 hover:text-white/80"}`}>
-                    <span className={`grid h-8 w-8 place-items-center rounded-full text-[15px] ${step >= i ? "l-btn-primary text-white" : "bg-white/[.06] text-white/60"}`}>{i + 1}</span>
-                    <span className="max-sm:sr-only">{t}</span>
+                  <button type="button" onClick={() => go(i)} aria-current={step === i ? "step" : undefined} aria-label={`Step ${i + 1}: ${t}`}
+                    className={`flex min-h-[44px] w-full flex-col items-center justify-center gap-1.5 rounded-[12px] px-1 py-1.5 text-center text-[14px] font-semibold leading-tight transition-colors md:py-2.5 ${step === i ? "bg-white/[.08] text-white" : "text-white/65 hover:text-white/85"}`}>
+                    <span className={`grid h-7 w-7 place-items-center rounded-full text-[14px] md:h-8 md:w-8 md:text-[15px] ${step >= i ? "l-btn-primary text-white" : "bg-white/[.06] text-white/60"}`}>{i + 1}</span>
+                    <span className="max-md:hidden">{t}</span>
                   </button>
                 </li>
               ))}
             </ol>
-            <div className="mt-4 border-t border-white/10 pt-5 md:mt-6 md:min-h-[340px] md:pt-6">
-              <h3 className="text-[22px] font-semibold leading-tight">{DEMO_STEPS[step]}</h3>
+            <div className="mt-3 border-t border-white/10 pt-4 md:mt-6 md:flex-1 md:pt-6">
+              <h3 className="text-[18px] font-semibold leading-tight md:text-[22px]">{DEMO_STEPS[step]}</h3>
               {step === 0 && (
-                <div className="mt-5 flex flex-col gap-3" role="radiogroup" aria-label="Looks">
-                  {DEMO_LOOKS.map((l) => (
-                    <button key={l.id} type="button" role="radio" aria-checked={d.look === l.id} onClick={() => pickLook(l.id)}
-                      className={`flex items-center justify-between gap-3 rounded-[14px] px-4 py-3.5 text-left transition-shadow ${d.look === l.id ? "bg-white/[.07] shadow-[0_0_0_2px_#a5b4fc]" : "bg-white/[.03] shadow-[inset_0_0_0_1px_rgba(255,255,255,.14)] hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,.3)]"}`}>
-                      <span><span className="block text-[18px] font-semibold">{l.name}</span><span className="mt-0.5 block text-[15px] text-white/65">{l.line}</span></span>
-                      <span aria-hidden="true" className={`h-5 w-5 shrink-0 rounded-full ${d.look === l.id ? "bg-indigo-300 shadow-[inset_0_0_0_4px_#1b1840]" : "shadow-[inset_0_0_0_1.5px_rgba(255,255,255,.4)]"}`} />
-                    </button>
-                  ))}
-                </div>
+                <>
+                  <div className="mt-3 grid grid-cols-3 gap-2 md:hidden" role="radiogroup" aria-label="Looks">
+                    {DEMO_LOOKS.map((l) => (
+                      <button key={l.id} type="button" role="radio" aria-checked={d.look === l.id} onClick={() => pickLook(l.id)}
+                        className={`min-h-[48px] rounded-[12px] text-[16px] font-semibold transition-shadow ${d.look === l.id ? "bg-white/[.08] shadow-[0_0_0_2px_#a5b4fc]" : "bg-white/[.03] text-white/80 shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)]"}`}>{l.name}</button>
+                    ))}
+                  </div>
+                  <p className="mt-2.5 text-[15px] text-white/65 md:hidden">{look.line}.</p>
+                  <div className="mt-5 flex flex-col gap-3 max-md:hidden" role="radiogroup" aria-label="Looks">
+                    {DEMO_LOOKS.map((l) => (
+                      <button key={l.id} type="button" role="radio" aria-checked={d.look === l.id} onClick={() => pickLook(l.id)}
+                        className={`flex items-center justify-between gap-3 rounded-[14px] px-4 py-3.5 text-left transition-shadow ${d.look === l.id ? "bg-white/[.07] shadow-[0_0_0_2px_#a5b4fc]" : "bg-white/[.03] shadow-[inset_0_0_0_1px_rgba(255,255,255,.14)] hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,.3)]"}`}>
+                        <span><span className="block text-[18px] font-semibold">{l.name}</span><span className="mt-0.5 block text-[15px] text-white/65">{l.line}</span></span>
+                        <span aria-hidden="true" className={`h-5 w-5 shrink-0 rounded-full ${d.look === l.id ? "bg-indigo-300 shadow-[inset_0_0_0_4px_#1b1840]" : "shadow-[inset_0_0_0_1.5px_rgba(255,255,255,.4)]"}`} />
+                      </button>
+                    ))}
+                  </div>
+                </>
               )}
               {step === 1 && (
-                <div className="mt-5 flex flex-col gap-4">
-                  <div className="flex items-center gap-4">
-                    <span className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[.06] text-[20px] font-semibold text-white/70 ring-1 ring-white/15">
+                <div className="mt-3 flex flex-col gap-2.5 md:mt-5 md:gap-4">
+                  <div className="flex items-center gap-3 md:gap-4">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[.06] text-[15px] font-semibold text-white/70 ring-1 ring-white/15 md:h-16 md:w-16 md:text-[20px]">
                       {d.photo ? <img src={d.photo} alt="" className="h-full w-full object-cover" /> : (d.first[0] ?? "") + (d.last[0] ?? "")}
                     </span>
                     <div>
                       <button type="button" onClick={() => file.current?.click()} className="min-h-[44px] text-[16px] font-semibold text-indigo-200 hover:text-white">{d.photo ? "Change the photo" : "Try it with your photo"}</button>
-                      <p className="text-[14px] text-white/55">It stays on your phone.</p>
+                      <p className="-mt-1.5 text-[13px] text-white/55 md:text-[14px]">It stays on your phone.</p>
                     </div>
                     <input ref={file} type="file" accept="image/*" className="hidden" onChange={async (e) => { const f = e.target.files?.[0]; if (f) up({ photo: await shrinkImage(f, 640) }); e.target.value = ""; }} />
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <label className="block text-[15px] text-white/75">First name<input className={demoField} value={d.first} onChange={(e) => up({ first: e.target.value })} /></label>
-                    <label className="block text-[15px] text-white/75">Last name<input className={demoField} value={d.last} onChange={(e) => up({ last: e.target.value })} /></label>
+                  <div className="grid grid-cols-2 gap-2.5 md:gap-3">
+                    <label className={label}>First name<input className={demoField} value={d.first} onChange={(e) => up({ first: e.target.value })} /></label>
+                    <label className={label}>Last name<input className={demoField} value={d.last} onChange={(e) => up({ last: e.target.value })} /></label>
                   </div>
-                  <label className="block text-[15px] text-white/75">One line about you<input className={demoField} value={d.tagline} onChange={(e) => up({ tagline: e.target.value })} /></label>
-                  <label className="block text-[15px] text-white/75">Business name<input className={demoField} value={d.business} onChange={(e) => up({ business: e.target.value })} /></label>
+                  <label className={label}>One line about you<input className={demoField} value={d.tagline} onChange={(e) => up({ tagline: e.target.value })} /></label>
+                  <label className={label}>Business name<input className={demoField} value={d.business} onChange={(e) => up({ business: e.target.value })} /></label>
                 </div>
               )}
               {step === 2 && (
-                <div className="mt-5 flex flex-col gap-3">
-                  <p className="text-[15px] text-white/65">Turn each one on or off and watch the page change.</p>
+                <div className="mt-3 flex flex-col gap-2 md:mt-5 md:gap-3">
+                  <p className="text-[15px] text-white/65 max-md:hidden">Turn each one on or off and watch the page change.</p>
                   {DEMO_ITEMS.map((it) => {
                     const onIt = d.items.some((x) => x.id === it.id);
                     return (
                       <button key={it.id} type="button" role="switch" aria-checked={onIt} onClick={() => toggleItem(it.id)}
-                        className={`flex items-center justify-between gap-3 rounded-[14px] px-4 py-3.5 text-left transition-shadow ${onIt ? "bg-white/[.07] shadow-[inset_0_0_0_1px_rgba(165,180,252,.5)]" : "bg-white/[.02] shadow-[inset_0_0_0_1px_rgba(255,255,255,.12)]"}`}>
-                        <span><span className="block text-[17px] font-semibold">{it.name}{it.price && <span className="ml-2 font-normal text-white/60">{it.price}</span>}</span><span className="mt-0.5 block text-[15px] text-white/60">{it.line}</span></span>
+                        className={`flex min-h-[48px] items-center justify-between gap-3 rounded-[14px] px-4 py-2 text-left transition-shadow md:py-3.5 ${onIt ? "bg-white/[.07] shadow-[inset_0_0_0_1px_rgba(165,180,252,.5)]" : "bg-white/[.02] shadow-[inset_0_0_0_1px_rgba(255,255,255,.12)]"}`}>
+                        <span><span className="block text-[16px] font-semibold md:text-[17px]">{it.name}{it.price && <span className="ml-2 font-normal text-white/60">{it.price}</span>}</span><span className="mt-0.5 block text-[15px] text-white/60 max-md:hidden">{it.line}</span></span>
                         <span aria-hidden="true" className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${onIt ? "bg-indigo-400" : "bg-white/15"}`}><span className={`absolute top-1 h-5 w-5 rounded-full bg-white transition-[left] ${onIt ? "left-6" : "left-1"}`} /></span>
                       </button>
                     );
@@ -501,30 +506,27 @@ function Demo({ lite }: { lite: boolean }) {
                 </div>
               )}
               {step === 3 && (
-                <div className="mt-5 flex flex-col gap-3">
-                  <p className="text-[16px] leading-relaxed text-white/70">That's your page. Keep going with this one in the builder, or send us what you have and we build it for you.</p>
-                  <button type="button" onClick={keepGoing} className="l-btn l-btn-primary mt-2 w-full">Keep going in the builder <Arrow /></button>
+                <div className="mt-3 flex flex-col gap-2.5 md:mt-5 md:gap-3">
+                  <p className="text-[15px] leading-relaxed text-white/70 md:text-[16px]">That's your page. Keep going with this one in the builder, or send us what you have and we build it for you.</p>
+                  <button type="button" onClick={keepGoing} className="l-btn l-btn-primary mt-1 w-full md:mt-2">Keep going in the builder <Arrow /></button>
                   <a href="#chat" className="l-btn l-btn-glass w-full">Get mine built for me</a>
-                  <p className="mt-1 text-center text-[14px] text-white/55">Price: coming soon. Nothing is charged yet.</p>
+                  <p className="text-center text-[14px] text-white/55">Nothing is charged yet. Prices are coming soon.</p>
                 </div>
               )}
             </div>
             {step < 3 && (
-              <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-5">
+              <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-3 md:mt-6 md:pt-5">
                 <button type="button" onClick={() => go(Math.max(0, step - 1))} disabled={step === 0} className="min-h-[44px] px-2 text-[16px] font-semibold text-white/70 hover:text-white disabled:opacity-0">Back</button>
                 <button type="button" onClick={() => go(step + 1)} className="l-btn l-btn-primary"><span>Next<span className="max-sm:hidden">: {DEMO_STEPS[step + 1]}</span></span> <Arrow /></button>
               </div>
             )}
           </div>
-          {/* On a phone the preview stays pinned under the top bar while the steps scroll beneath it, so every tap shows. */}
-          <div ref={band} className="max-md:sticky max-md:top-[64px] max-md:z-20 max-md:order-first max-md:-mx-5 max-md:bg-[linear-gradient(rgba(5,6,26,0),#05061a_32px)] max-md:px-5 max-md:pb-5 max-md:pt-3 max-md:shadow-[0_16px_20px_-4px_#05061a] md:sticky md:top-24">
-            <div className="mx-auto max-md:w-[164px] md:w-[300px]">
-              {on ? <LivePhone d={d} peek={peek} /> : <div className="mx-auto aspect-[390/800] w-full max-w-[340px] rounded-[44px] bg-white/[.04]" />}
+          <div className="max-md:order-first md:sticky md:top-24">
+            <div className="mx-auto w-[210px] md:w-[300px]">
+              {on ? <LivePhone d={d} peek={peek} /> : <div className="aspect-[390/800] w-full rounded-[44px] bg-white/[.04]" />}
             </div>
             <p className="mx-auto mt-5 max-w-[34ch] text-center text-[15px] text-white/60 max-md:hidden">The real page, drawn live. Tap around inside it.</p>
           </div>
-          {/* Room for the pinned preview to slide away, so the last step's buttons are never hidden under it. */}
-          <div aria-hidden="true" className="h-[300px] md:hidden" />
         </div>
       </div>
     </section>

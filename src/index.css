@@ -103,3 +103,6 @@ html { scroll-padding-top: 76px; }
 a.s-card:hover { border-color: color-mix(in srgb, var(--a) 60%, transparent); }
 .s-name { background: linear-gradient(100deg, var(--a), var(--a2)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .04em; }
 html.lite .s-card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(22,26,40,.92); }
+
+/* The click-through demo docks its steps at the bottom of a phone screen, so the floating chat button steps aside while it is in view. */
+@media (max-width: 767px) { html[data-demo] [aria-label="Ask me"] { opacity: 0; pointer-events: none; } }
