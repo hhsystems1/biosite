@@ -523,7 +523,7 @@ function Demo({ lite }: { lite: boolean }) {
             </ol>
             <div className="mt-6 flex flex-1 flex-col border-t border-white/10 pt-6">
               <h3 className="text-[22px] font-semibold leading-tight">{DEMO_STEPS[step]}</h3>
-              <div className={`mt-5 ${step === 3 ? "my-auto" : ""}`}>
+              <div className={step === 3 ? "flex flex-1 flex-col justify-center pb-4" : "mt-5"}>
                 {step === 0 && looks("flex flex-col gap-3")}
                 {step === 1 && (
                   <div className="flex flex-col gap-4">
