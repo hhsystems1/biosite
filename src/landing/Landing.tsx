@@ -512,13 +512,13 @@ function Demo({ lite }: { lite: boolean }) {
             {step < 3 && (
               <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-5">
                 <button type="button" onClick={() => go(Math.max(0, step - 1))} disabled={step === 0} className="min-h-[44px] px-2 text-[16px] font-semibold text-white/70 hover:text-white disabled:opacity-0">Back</button>
-                <button type="button" onClick={() => go(step + 1)} className="l-btn l-btn-primary">Next<span className="max-sm:hidden">: {DEMO_STEPS[step + 1]}</span> <Arrow /></button>
+                <button type="button" onClick={() => go(step + 1)} className="l-btn l-btn-primary"><span>Next<span className="max-sm:hidden">: {DEMO_STEPS[step + 1]}</span></span> <Arrow /></button>
               </div>
             )}
           </div>
           {/* On a phone the preview stays pinned under the top bar while the steps scroll beneath it, so every tap shows. */}
           <div ref={band} className="max-md:sticky max-md:top-[64px] max-md:z-20 max-md:order-first max-md:-mx-5 max-md:bg-[linear-gradient(rgba(5,6,26,0),#05061a_32px)] max-md:px-5 max-md:pb-5 max-md:pt-3 max-md:shadow-[0_16px_20px_-4px_#05061a] md:sticky md:top-24">
-            <div className="mx-auto max-md:w-[164px]">
+            <div className="mx-auto max-md:w-[164px] md:w-[300px]">
               {on ? <LivePhone d={d} peek={peek} /> : <div className="mx-auto aspect-[390/800] w-full max-w-[340px] rounded-[44px] bg-white/[.04]" />}
             </div>
             <p className="mx-auto mt-5 max-w-[34ch] text-center text-[15px] text-white/60 max-md:hidden">The real page, drawn live. Tap around inside it.</p>
