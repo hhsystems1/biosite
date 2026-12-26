@@ -470,7 +470,7 @@ function Demo({ lite }: { lite: boolean }) {
     </div>
   );
   return (
-    <section ref={box} id="demo" className="relative scroll-mt-16 px-5 py-16 md:py-20">
+    <section ref={box} id="demo" className="relative scroll-mt-16 px-5 pb-6 pt-16 md:py-20">
       <div className="mx-auto max-w-6xl">
         <Fade lite={lite} className="mx-auto max-w-[720px] text-center">
           <Heading big center><Two a="Try it before" b="you buy it" /></Heading>
@@ -561,8 +561,8 @@ function Demo({ lite }: { lite: boolean }) {
             )}
           </div>
           <div className="max-md:order-first md:sticky md:top-24">
-            <div className="mx-auto w-[216px] md:w-[300px]">
-              {on ? <LivePhone d={d} peek={peek} screen="aspect-[390/560] max-md:[@media(max-height:719px)]:aspect-[390/470] md:aspect-[390/780]" /> : <div className="aspect-[390/580] w-full rounded-[44px] bg-white/[.04] md:aspect-[390/800]" />}
+            <div className="mx-auto w-[min(56vw,244px)] md:w-[300px]">
+              {on ? <LivePhone d={d} peek={peek} screen="aspect-[390/580] max-md:[@media(max-height:719px)]:aspect-[390/470] md:aspect-[390/780]" /> : <div className="aspect-[390/580] w-full rounded-[44px] bg-white/[.04] md:aspect-[390/800]" />}
             </div>
             <p className="mx-auto mt-5 max-w-[34ch] text-center text-[15px] text-white/60 max-md:hidden">The real page, drawn live. Tap around inside it.</p>
           </div>
