@@ -8,6 +8,8 @@ import { hhs } from "../people/hhs";
 import type { BioPage } from "../types";
 import { linkLabel } from "../config";
 import ChatWidget from "../chat/ChatWidget";
+import { LivePhone } from "../build/Builder";
+import { emptyDraft, loadDraft, saveDraft, shrinkImage, PALETTES, type Draft } from "../build/draft";
 import { LANDING_TOPICS, MONKEY, HHS_WHATSAPP } from "../chat/scripts";
 
 // The page that sells link-in-bio pages. HHS's own look: deep space, light metal headings, glass, lots of room.
@@ -24,7 +26,7 @@ const LOOKS: { id: "orbit" | "guide"; name: string; p: BioPage; other: string; l
 
 // Top bar: brand on the left and a menu button, nothing else (SITE-STANDARDS, Dec 22). The bar is fully solid.
 const MENU = [
-  { href: "#avatar", label: "What it is" }, { href: "#what", label: "What it does" }, { href: "#examples", label: "Real examples" },
+  { href: "#avatar", label: "What it is" }, { href: "#demo", label: "Try the demo" }, { href: "#what", label: "What it does" }, { href: "#examples", label: "Real examples" },
   { href: "#looks", label: "Looks" }, { href: "#how", label: "How it works" }, { href: "#ways", label: "Pick how you get yours" },
 ];
 function Header() {
@@ -307,7 +309,7 @@ function Hero({ lite }: { lite: boolean }) {
             <a href="/build/" className="l-btn l-btn-primary">Build my page <Arrow /></a>
             <a href="#examples" className="l-btn l-btn-glass">See real pages</a>
           </div>
-          <Quiet links={[{ href: "#looks", label: "See the looks" }]} left />
+          <Quiet links={[{ href: "#demo", label: "Try the demo" }, { href: "#looks", label: "See the looks" }]} left />
         </div>
         <div className="relative mx-auto mt-14 max-w-6xl md:mt-16 lg:mt-0 lg:w-full">
           <div className="relative z-[1]"><HeroPhones lite={lite} /></div>
@@ -375,6 +377,142 @@ function Looks({ lite }: { lite: boolean }) {
 // What an avatar page is, in plain words, before anything else. Shown with Shayne's real page.
 // Only says what the builder does today: you start from your photo. The moving cut-outs on Stephen's and
 // Shayne's pages were made for them by hand, so the note under the phone says so.
+// A click-through demo: the visitor taps through the same steps as the builder with a made-up
+// sample person, and the phone draws the real look as they go. Nothing is sent or charged, and
+// a photo they add stays on their phone. The last step hands the demo to the builder or the chat.
+const DEMO_LOOKS: { id: Draft["look"]; name: string; line: string }[] = [
+  { id: "orbit", name: "Orbit", line: "You in the middle, what you do around you" },
+  { id: "guide", name: "Guide", line: "Your free guide first, then what you sell" },
+  { id: "simple", name: "Simple", line: "Your photo, then a clean card for each link" },
+];
+const DEMO_ITEMS = [
+  { id: "d1", name: "Full detail", line: "Inside and out, at your driveway.", price: "$180", link: "", image: "" },
+  { id: "d2", name: "Interior refresh", line: "Seats, carpets and glass, done in two hours.", price: "$95", link: "", image: "" },
+  { id: "d3", name: "Ceramic coating", line: "A year of shine and easy washes.", price: "", link: "", image: "" },
+];
+const demoDraft = (look: Draft["look"]): Draft => ({
+  ...emptyDraft(look), first: "Jordan", last: "Reyes", business: "Reyes Mobile Detailing", town: "San Antonio, Texas",
+  tagline: "Mobile car detailing that comes to your driveway.", reach: { kind: "phone", value: "1 210 555 0147" },
+  items: DEMO_ITEMS, offerOn: look === "guide", offer: { title: "Free car care checklist", line: "Five things that keep your paint looking new.", link: "" },
+  socials: { Instagram: "reyesdetailing", TikTok: "reyesdetailing" }, colors: { ...PALETTES[look === "guide" ? 1 : look === "simple" ? 2 : 0] },
+});
+const DEMO_STEPS = ["Pick a look", "Add your details", "Add what you sell", "Get it live"];
+const demoField = "mt-1.5 w-full rounded-[10px] bg-white/[.06] px-3.5 py-3 text-[16px] text-white placeholder:text-white/35 shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)] outline-none focus:shadow-[inset_0_0_0_1.5px_#a5b4fc]";
+
+function Demo({ lite }: { lite: boolean }) {
+  const [step, setStep] = useState(0);
+  const [d, setD] = useState<Draft>(() => demoDraft("orbit"));
+  const [on, setOn] = useState(false);
+  const box = useRef<HTMLElement>(null);
+  const file = useRef<HTMLInputElement>(null);
+  // The phone runs the real page, so it only starts once the demo is near the screen.
+  useEffect(() => {
+    const el = box.current; if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect(); } }, { rootMargin: "400px 0px" });
+    io.observe(el); return () => io.disconnect();
+  }, []);
+  const up = (p: Partial<Draft>) => setD((x) => ({ ...x, ...p }));
+  const pickLook = (look: Draft["look"]) => setD((x) => ({ ...x, look, offerOn: look === "guide", colors: { ...PALETTES[look === "guide" ? 1 : look === "simple" ? 2 : 0] } }));
+  const toggleItem = (id: string) => {
+    const has = d.items.some((i) => i.id === id);
+    up({ items: has ? d.items.filter((i) => i.id !== id) : DEMO_ITEMS.filter((i) => i.id === id || d.items.some((x) => x.id === i.id)) });
+  };
+  // Carries the demo into the builder, unless they already started a page of their own there.
+  const keepGoing = () => { if (!loadDraft()?.first?.trim()) saveDraft({ ...d, username: "" }); location.href = `/build/?look=${d.look}`; };
+  return (
+    <section ref={box} id="demo" className="relative scroll-mt-16 px-5 py-16 md:py-20">
+      <div className="mx-auto max-w-6xl">
+        <Fade lite={lite} className="mx-auto max-w-[720px] text-center">
+          <Heading big center><Two a="Try it before" b="you buy it" /></Heading>
+          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Tap through the four steps with a sample page and watch it come together on the phone. Nothing is sent or charged.</p>
+        </Fade>
+        <div className="mt-12 grid items-start gap-12 md:mt-16 md:grid-cols-[1.05fr_.95fr] md:gap-16">
+          <div className="l-card rounded-[28px] p-5 md:p-8">
+            <ol className="grid grid-cols-4 gap-2" aria-label="Demo steps">
+              {DEMO_STEPS.map((t, i) => (
+                <li key={t}>
+                  <button type="button" onClick={() => setStep(i)} aria-current={step === i ? "step" : undefined}
+                    className={`flex w-full flex-col items-center gap-1.5 rounded-[12px] px-1 py-2 text-center text-[13px] font-semibold leading-tight transition-colors ${step === i ? "bg-white/[.08] text-white" : "text-white/55 hover:text-white/80"}`}>
+                    <span className={`grid h-8 w-8 place-items-center rounded-full text-[15px] ${step >= i ? "l-btn-primary text-white" : "bg-white/[.06] text-white/60"}`}>{i + 1}</span>
+                    <span className="max-sm:sr-only">{t}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-6 min-h-[340px] border-t border-white/10 pt-6">
+              <h3 className="text-[22px] font-semibold leading-tight">{DEMO_STEPS[step]}</h3>
+              {step === 0 && (
+                <div className="mt-5 flex flex-col gap-3" role="radiogroup" aria-label="Looks">
+                  {DEMO_LOOKS.map((l) => (
+                    <button key={l.id} type="button" role="radio" aria-checked={d.look === l.id} onClick={() => pickLook(l.id)}
+                      className={`flex items-center justify-between gap-3 rounded-[14px] px-4 py-3.5 text-left transition-shadow ${d.look === l.id ? "bg-white/[.07] shadow-[0_0_0_2px_#a5b4fc]" : "bg-white/[.03] shadow-[inset_0_0_0_1px_rgba(255,255,255,.14)] hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,.3)]"}`}>
+                      <span><span className="block text-[18px] font-semibold">{l.name}</span><span className="mt-0.5 block text-[15px] text-white/65">{l.line}</span></span>
+                      <span aria-hidden="true" className={`h-5 w-5 shrink-0 rounded-full ${d.look === l.id ? "bg-indigo-300 shadow-[inset_0_0_0_4px_#1b1840]" : "shadow-[inset_0_0_0_1.5px_rgba(255,255,255,.4)]"}`} />
+                    </button>
+                  ))}
+                </div>
+              )}
+              {step === 1 && (
+                <div className="mt-5 flex flex-col gap-4">
+                  <div className="flex items-center gap-4">
+                    <span className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[.06] text-[20px] font-semibold text-white/70 ring-1 ring-white/15">
+                      {d.photo ? <img src={d.photo} alt="" className="h-full w-full object-cover" /> : (d.first[0] ?? "") + (d.last[0] ?? "")}
+                    </span>
+                    <div>
+                      <button type="button" onClick={() => file.current?.click()} className="min-h-[44px] text-[16px] font-semibold text-indigo-200 hover:text-white">{d.photo ? "Change the photo" : "Try it with your photo"}</button>
+                      <p className="text-[14px] text-white/55">It stays on your phone.</p>
+                    </div>
+                    <input ref={file} type="file" accept="image/*" className="hidden" onChange={async (e) => { const f = e.target.files?.[0]; if (f) up({ photo: await shrinkImage(f, 640) }); e.target.value = ""; }} />
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <label className="block text-[15px] text-white/75">First name<input className={demoField} value={d.first} onChange={(e) => up({ first: e.target.value })} /></label>
+                    <label className="block text-[15px] text-white/75">Last name<input className={demoField} value={d.last} onChange={(e) => up({ last: e.target.value })} /></label>
+                  </div>
+                  <label className="block text-[15px] text-white/75">One line about you<input className={demoField} value={d.tagline} onChange={(e) => up({ tagline: e.target.value })} /></label>
+                  <label className="block text-[15px] text-white/75">Business name<input className={demoField} value={d.business} onChange={(e) => up({ business: e.target.value })} /></label>
+                </div>
+              )}
+              {step === 2 && (
+                <div className="mt-5 flex flex-col gap-3">
+                  <p className="text-[15px] text-white/65">Turn each one on or off and watch the page change.</p>
+                  {DEMO_ITEMS.map((it) => {
+                    const onIt = d.items.some((x) => x.id === it.id);
+                    return (
+                      <button key={it.id} type="button" role="switch" aria-checked={onIt} onClick={() => toggleItem(it.id)}
+                        className={`flex items-center justify-between gap-3 rounded-[14px] px-4 py-3.5 text-left transition-shadow ${onIt ? "bg-white/[.07] shadow-[inset_0_0_0_1px_rgba(165,180,252,.5)]" : "bg-white/[.02] shadow-[inset_0_0_0_1px_rgba(255,255,255,.12)]"}`}>
+                        <span><span className="block text-[17px] font-semibold">{it.name}{it.price && <span className="ml-2 font-normal text-white/60">{it.price}</span>}</span><span className="mt-0.5 block text-[15px] text-white/60">{it.line}</span></span>
+                        <span aria-hidden="true" className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${onIt ? "bg-indigo-400" : "bg-white/15"}`}><span className={`absolute top-1 h-5 w-5 rounded-full bg-white transition-[left] ${onIt ? "left-6" : "left-1"}`} /></span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+              {step === 3 && (
+                <div className="mt-5 flex flex-col gap-3">
+                  <p className="text-[16px] leading-relaxed text-white/70">That's your page. Keep going with this one in the builder, or send us what you have and we build it for you.</p>
+                  <button type="button" onClick={keepGoing} className="l-btn l-btn-primary mt-2 w-full">Keep going in the builder <Arrow /></button>
+                  <a href="#chat" className="l-btn l-btn-glass w-full">Get mine built for me</a>
+                  <p className="mt-1 text-center text-[14px] text-white/55">Price: coming soon. Nothing is charged yet.</p>
+                </div>
+              )}
+            </div>
+            {step < 3 && (
+              <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-5">
+                <button type="button" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0} className="min-h-[44px] px-2 text-[16px] font-semibold text-white/70 hover:text-white disabled:opacity-0">Back</button>
+                <button type="button" onClick={() => setStep((s) => s + 1)} className="l-btn l-btn-primary">Next: {DEMO_STEPS[step + 1]} <Arrow /></button>
+              </div>
+            )}
+          </div>
+          <div className="md:sticky md:top-24">
+            {on ? <LivePhone d={d} /> : <div className="mx-auto aspect-[390/780] w-full max-w-[340px] rounded-[44px] bg-white/[.04]" />}
+            <p className="mx-auto mt-5 max-w-[34ch] text-center text-[15px] text-white/60">The real page, drawn live. Tap around inside it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Avatar({ lite }: { lite: boolean }) {
   return (
     <section id="avatar" className="relative scroll-mt-16 px-5 py-16 md:py-20">
@@ -637,6 +775,7 @@ export default function Landing() {
         <main>
           <Hero lite={lite} />
           <Avatar lite={lite} />
+          <Demo lite={lite} />
           <Does lite={lite} />
           <Examples lite={lite} />
           <Looks lite={lite} />

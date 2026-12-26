@@ -9,6 +9,13 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 
 
 
+## Dec 26, 9:59 AM: Click-through demo on the landing page (preview, PR 1)
+- Ask (Stephen, Dec 26): "I think we need a full click through demo for the avatar page".
+- Change: new section "Try it before you buy it" (#demo) after "What's an avatar page?". Four tappable steps with a made-up sample person (Jordan Reyes, mobile detailing): 1 pick a look (Orbit, Guide, Simple), 2 add your details (name, line, business, optional photo that stays on the phone), 3 turn offers on and off, 4 get it live ("Keep going in the builder" carries the demo page into the builder if they have no page started there; "Get mine built for me" opens the chat; price coming soon). The phone beside it is the builder's live preview, so it shows the real look and updates as they tap. Added "Try the demo" to the menu and under the hero buttons. Nothing removed; nothing sent or charged.
+- How: Demo component in src/landing/Landing.tsx; builder's LivePhone exported from src/build/Builder.tsx and reused.
+- Credits: none.
+- Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/#demo
+
 ## Dec 25, 12:10 PM: Sharper copy and clearer buttons on the landing page (preview, PR 1)
 - Ask (Stephen, Dec 25): "Can we make the copy a bit more salesy. Call to action more clear".
 - Change (copy and button labels only, nothing removed):

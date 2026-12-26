@@ -68,7 +68,7 @@ function Photo({ value, onChange, round, label }: { value: string; onChange: (v:
 }
 
 // The phone: the real look drawn at real phone width inside a frame, updated as they type.
-function LivePhone({ d }: { d: Draft }) {
+export function LivePhone({ d }: { d: Draft }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const [k, setK] = useState(0.8);
