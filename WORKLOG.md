@@ -9,6 +9,142 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 
 
 
+## Dec 26, 9:59 AM: Click-through demo on the landing page (preview, PR 1)
+- Ask (Stephen, Dec 26): "I think we need a full click through demo for the avatar page".
+- Change: new section "Try it before you buy it" (#demo) after "What's an avatar page?". Four tappable steps with a made-up sample person (Jordan Reyes, mobile detailing): 1 pick a look (Orbit, Guide, Simple), 2 add your details (name, line, business, optional photo that stays on the phone), 3 turn offers on and off, 4 get it live ("Keep going in the builder" carries the demo page into the builder if they have no page started there; "Get mine built for me" opens the chat; price coming soon). The phone beside it is the builder's live preview, so it shows the real look and updates as they tap. Added "Try the demo" to the menu and under the hero buttons. Nothing removed; nothing sent or charged.
+- How: Demo component in src/landing/Landing.tsx; builder's LivePhone exported from src/build/Builder.tsx and reused.
+- Credits: none.
+- Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/#demo
+
+## Dec 25, 12:10 PM: Sharper copy and clearer buttons on the landing page (preview, PR 1)
+- Ask (Stephen, Dec 25): "Can we make the copy a bit more salesy. Call to action more clear".
+- Change (copy and button labels only, nothing removed):
+  - Hero: "The link in your bio / is their first tap." → "Turn your bio link / into your best pitch."; subline now says what visitors get. Buttons "Start building" / "See real examples" → "Build my page" / "See real pages".
+  - "What it does for you" → "Turn taps into messages"; "Real examples" → "Real pages, real people"; "How it works" → "Yours in four steps"; "Three ways to get yours" → "Pick how you get yours"; "Start yours" → "Get your page started today".
+  - Every "Start building" button (menu and sections) → "Build my page"; "Build with Orbit/Guide" → "Build mine with Orbit/Guide"; the three ways' buttons → "Build my page", "Get mine built for me", "Start my simple page".
+  - Prices stay "coming soon"; "Nothing is charged yet" stays.
+  - Follow-up ask (Dec 25): "more problem solution Matt Ryder. Jeromy miner". Hero is now "Is your bio link / losing you customers?" with a subline that names the problem (a plain list, people guess and leave), then the page as the fix, then the action. "Turn taps into messages", "Pick how you get yours" and "Get your page started today" sublines now name the problem first. Features and checklists unchanged below.
+  - First separate grade: B at 390 and 430, B+ desktop ("list of buttons" said five times, no cost named, a caption that undersold). Then: the point is made once in the hero and the other lines reworded, the closing line names the cost ("people who would have messaged you leave"), Shayne's caption now says we can make a moving cut-out of you too, shorter line under "Pick how you get yours".
+  - Second grade: B+ at 390 and 430, A- desktop. Then: "What it does" bullets now say outcomes instead of echoing step 2, Shayne's caption made plain ("Want one of you? Ask us."), "Stephen's page again, switched to Guide" → "The same page in the Guide look", "Each page shown in both looks" → "See which look fits you best", "switch looks" now said once plus once in the Pick a look intro (closing chip → "Ready in minutes"), the Pick how you get yours line follows the card order.
+  - Final separate grade: A- at 390 and 430, A desktop. Then two small fixes: the step phone caption names Stephen's page, and "Ask us" under Shayne's phone opens the chat helper.
+- How: edited src/landing/Landing.tsx.
+- Credits: none.
+- Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/
+
+## Dec 24, 11:00 PM: Better photo on Stephen's Simple page (preview, PR 1)
+- Ask (Stephen, Dec 24 evening): "That photo sucks for the simple one".
+- Change: Stephen's Simple page now shows his avatar standing (the last frame of his walk-in, cut out, saved as its own 31 KB file) on a lit backdrop in his colors, in place of the car selfie. New optional field "standing" in the page file, read only by the Simple look, so Orbit and Guide are unchanged. Pages without it (Shayne, builder customers) keep their photo.
+- How: cropped the frame from his walk-in sheet in the Higgsfield sandbox, uploaded it (served at /m/), edited types.ts, people/stephen.ts, templates/Simple.tsx. The raw reference photos in hhs-site/reference/avatar were not usable (car selfies and body reference shots).
+- First separate grade: B at 390 and 430, B- desktop (light-blue edge around the cut-out, flat, hands lost in the dark). Then: cleaned the cut-out's edge, added a soft light behind his head and shoulders, shorter fade so his hands show, centered him (not the monkey), thin edge on the card.
+- Second grade: B+ at 390 and 430, B desktop (dark block behind the name, blue left in the gaps by his arms). Then: name shadow made faint so no block shows, blue background spill removed from the cut-out above the waist.
+- Final separate grade: A- at 390 and 430, B+ desktop. Left as is: the still is only 540x900 (the walk-in frame size), so it looks a bit soft on big screens, and faint blue spill stays near the hips. A sharper still needs a bigger photo from Stephen or a paid generation, which waits on his word.
+- Credits: none.
+- Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/stephen/simple/
+- Credits: none (no generation).
+- Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/stephen/simple/
+
+## Dec 24, 4:30 PM: "Simple" look in the builder, and a third way on the landing page (preview, PR 1)
+- Ask (Stephen, Dec 24): "one similar do bustas that let's fancy but still Better then linktree".
+- Change: new look src/templates/Simple.tsx, modeled on Busta Golfs' page: big photo with the name set bold across it, one main button, social icons, then a glass card per item and link (picture, name, line). No moving avatar and no scroll effects. Added to the builder's look picker (third card, opens with /build/?look=simple; its picture is the real Simple look drawn small with Stephen's page, so there is no stand-in image) and to the preview frame. Example pages: /stephen/simple/, /shayne/simple/, /hhs/simple/. Landing section is now "Three ways to get yours" with a third card, "A simple page", price coming soon. Nothing removed.
+- First separate grade: Simple page B at 390 and 430, C+ desktop; picker B-. Then: wide screens get photo left and cards right, softer background glows, a darker fade so the name reads over busy photos, bigger card pictures, every card gets a picture or a link mark and a second line, "Save my contact" downloads again, the picker picture shows the name, How it works mentions Simple.
+- Second grade: B+ at 390 and 430, A- desktop, #ways A-, picker A-. Then: background glow moved onto the page itself (no edge), card pictures 72px and centered, first pictures load right away, landing line now says "a clean card with a short line" (link cards have no picture of their own).
+- Final separate grade: Simple page A- at 390, 430 and desktop on Stephen's page, A on Shayne's; #ways A-, picker A-.
+- Not changed (content, needs his word): Stephen's page has no social links in its file, and its "Helping Hands Systems" link points at web.helpinghandssystems.com.
+- How: Simple.tsx plus small edits in App.tsx, types.ts, draft.ts, Builder.tsx, PreviewHost.tsx, entry-server.tsx, index.css, Landing.tsx.
+- Credits: none.
+- Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/stephen/simple/
+
+## Dec 24, 12:17 PM: "Two ways to get yours" section with a placeholder price (preview, PR 1)
+- Ask (Stephen, Dec 24): launch the avatar landing page with a way to buy: build your own with the builder, or have HHS build it (shared Google Drive folder, a form, or their social media).
+- Change: new section before "Start yours" with two cards. "Build it yourself" goes to the builder. "We build it for you" lists the three ways to send us what they have and opens the chat helper, which takes their name and how to reach them. Each card says "Price: coming soon". No payment link and no checkout until Stephen sets prices and says yes. Added to the menu as "Two ways to get yours". Nothing removed.
+- Separate grade, first pass: B+ at 390 and 430, A- desktop. Then: card copy rewritten so it doesn't repeat How it works, the small labels above the card titles removed, the three ways to send us your things set under one lead line, and the section line no longer repeats the card titles.
+- Second grade: B+ at 390, A- at 430, B+ desktop. Then: price rows lined up at the bottom of both cards, shorter section line, plainer card copy.
+- Final separate grade: A- at 390, A at 430, A- desktop. "Ask us to build it" opens the chat helper at 390 and 430 (checked in Playwright).
+- Waiting on Stephen: a price for each way, and his yes before any payment link or live push.
+- How: edited src/landing/Landing.tsx; checked at 390, 430 and desktop.
+- Credits: none.
+- Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/#ways
+
+## Dec 24, 9:45 AM: Netlify back; chat button change checked at 390 and 430 (preview, PR 1)
+- Netlify is back online (Stephen moved the team to a paid plan on Dec 23), so the waiting log commit went up and the preview rebuilt with the scroll-up-only chat button.
+- Check at 390 and 430 (iPhone emulation, Higgsfield sandbox, no credits): the button stays hidden while reading down the page. At the very end of the page it showed over the Guide card in "Start yours".
+- Change: the button now shows at the end only once you reach the footer, and the footer has extra room at the bottom on phones so the button sits over empty space there. The dot in the profile card line now stays with "Victoria, TX".
+- Separate grade after this: A- at 390, A- at 430, A on desktop.
+- Credits: none.
+- Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/
+
+## Dec 22, 10:12 PM: chat button stays out of the way on phones; wording true to today (preview, PR 1)
+- Ask (relayed from the main chat): the "Ask me" pill covered text on phones all the way down; the page promised checkout that isn't switched on.
+- Change:
+  - On phones the chat button is a small round monkey button with no label (screen readers still hear "Ask me"). On every screen size it stays tucked away while you read and scroll down, and shows when you scroll back up or reach the end of the page, so it never sits on top of text you are reading.
+  - How it works step 3 is now "Send it in": pick your username and send your page in; checkout isn't switched on yet, so nothing is charged; your details come to us and your page stays saved on your phone. The pill says "Nothing is charged yet". The chat helper's "How does it work?" answer says the same.
+- How: edited src/chat/ChatWidget.tsx, src/landing/Landing.tsx, src/chat/scripts.ts; rechecked at 390 and 430 with iPhone emulation. First recheck (before the scroll-up change): no sideways scroll, no overlapping or small text at either width; the resting round button still touched the ends of a few lines, which led to the scroll-up-only change.
+- Dec 22, 10:25 PM: Netlify paused every site on the account (plan usage limit). The last commit (scroll-up-only button) reached GitHub just before the pause notice but has not been built or checked on a preview. Nothing more is pushed until the account is back.
+- Credits: none.
+- Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/
+
+## Dec 22, 10:02 PM: real phone-width check at 390 and 430 (preview, PR 1)
+- Ask (relayed from the main chat): the earlier A- phone grade was made at 500px wide, which isn't a real phone. Recheck at 390 and 430, fix, regrade.
+- How: Playwright with iPhone emulation in the Higgsfield sandbox (no credits), full-page screenshots at 390 and 430, plus an automatic check for sideways scroll, overlapping text and small body text.
+- Found at 390: the floating "Ask me" button covered "See the looks" on the first screen; one checkmark pill wrapped awkwardly; gaps between sections were large on phones. No sideways scroll and no overlapping text.
+- Change: the chat button shows once you scroll a little, so it never covers the first screen; wrapped pill text lines up; tighter section gaps on phones.
+- Separate grade at 390 and 430 (real phone widths, iPhone emulation): B+ at both. Then: section headings and their short lines centered on phones so every section lines up the same way; one pill reworded shorter so it stays on one line; profile card line at 15px; even gap above Start yours.
+- Second grade at 390 and 430: A- at both. Last touch: the dot in the profile card line stays with the word before it.
+- Credits: none.
+- Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/
+
+## Dec 22, 8:02 PM: room for a real Instagram profile picture, chat button clear of the Netlify badge (preview, PR 1)
+- Ask (Stephen, Dec 22, with a screenshot of openhand on his iPhone): show a real picture of an Instagram profile with the link in it, not a made-up card. His screenshot also showed the "Powered by Netlify" badge covering the chat button, and the old "Start building" button in the top bar.
+- Change:
+  - The opening now has a spot for a real profile screenshot (PROFILE_SHOTS in src/landing/Landing.tsx). It shows the real picture once one is added; until then the plain card stays. No fake Instagram profile or follower numbers.
+  - On the live site the chat button now sits above the Netlify badge in the bottom right corner.
+  - The top bar was already changed on this preview to brand plus menu (entry below); the live site still has the old bar until this preview goes live.
+- Grade after this: B+ desktop, A- phone. Then on desktop: section headings sized below the main headline, one tighter section gap, the hero phone fits in the first screen, the Shayne caption sits above the phone's shadow, the Pick a look line stays on one line.
+- Final separate grade: A- desktop, A- phone. Last touch: the Pick a look line widened so it stays on one line; the caption under the How it works phone sits above the phone's shadow.
+- How: edited src/landing/Landing.tsx and src/chat/ChatWidget.tsx.
+- Credits: none.
+- Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/
+
+## Dec 22, 5:48 PM: the landing page explains the avatar page first (preview, branch clean-structure, PR 1)
+- Ask (Stephen, Dec 22): get things organized; the bio avatar pages need a landing page that says what the page is, what it does, and the next step into the builder.
+- Change:
+  - New "What's an avatar page?" section right under the opening: a plain line, three checkmarks, one Start building button, and Shayne's real page on a phone.
+  - Honest note under that phone: the moving cut-outs on Stephen's and Shayne's pages were made by hand; in the builder you start with your photo. (The builder takes one photo today and payments aren't switched on yet, so the page promises neither a walk-in avatar nor checkout.)
+  - Small "Avatar pages" label above the headline; the headline is sized so each line fits on a 390px phone, and headings use balanced line breaks.
+  - Top bar follows SITE-STANDARDS: brand on the left, a menu button on the right, fully solid. The Start building button moved into the menu. Section jumps stop below the bar (scroll padding).
+  - Took out the planet arcs and tilted light rings (the standard says no invented decoration); the soft glow behind the phones stays. Nothing else removed.
+  - Includes the solar link fix (links go to helpinghandssystems.com/solar).
+- Separate reviewer grade, first pass: D at phone and desktop. Lower sections were slow to appear (blank starfield), uneven gaps, the phone screen went black between loops, captions under 15px.
+- Fixes after the grade: sections start showing a little before they reach the screen and always show after a few seconds; one section gap on desktop; hero phone moved up; a still sits behind each phone recording so the screen never goes black; captions 15px in one color; centered subtext uses balanced line breaks.
+- Second grade: B+ phone, B- desktop. Then: two-part headings break as two clean lines, hero sits higher, short subtext stays on one line on desktop, How it works button lines up with the rest, body text avoids lone last words, one section gap.
+- Third grade: A- phone, B desktop. Then: on wide screens the opening is two columns (words left, the real page right) so the demo is in the first screen; slightly smaller phone in the avatar section on desktop.
+- How: edited src/landing/Landing.tsx and src/index.css; checked on the Netlify deploy preview at phone and desktop width.
+- Credits: none.
+- Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/
+
+## Dec 21, 10:05 AM: one clean structure for the landing page (preview, branch clean-structure)
+- Ask: Stephen: the bio landing pages have "very mixed design work"; use AI for Savages as the reference for how clean it is, how much depth and space it has, and the transitions.
+- What I took from the reference (looked at aiforsavages.fyi at desktop size): one heavy sans font everywhere; headings in light metal with the key word in a gradient; centered section openings; glass pill buttons with a lit violet primary; glass cards with a glow and a ring of light behind; phones fanned out standing on a glowing planet edge; very large gaps between sections.
+- Change (landing page only, all text kept):
+  - One font (Geist, heavy, tight) for every heading. The condensed all-caps hero font, the small bar under headings and the code-style labels are gone from this page; the label text stays.
+  - Headings: light metal first words, gradient last word. Hero, Real examples, Pick a look and Start yours are centered.
+  - Buttons: one lit violet pill for Start building everywhere (header, sections, builder's Pay and publish), glass pills for the rest.
+  - Checkmarks in centered sections show as glass pills in a row; side-by-side sections keep the list.
+  - Depth: a glowing planet edge under the hero phone, under the examples and behind Start yours; a soft glow and a ring of light behind each phone and the stats card; the stats card leans slightly in 3D on desktop.
+  - Real examples: the four pages now stand side by side on the planet edge, the middle one playing; tap a side one (or a dot) to bring it forward. On phones only the middle one shows, so nothing overlaps.
+  - Space: sections roughly twice as tall in padding.
+  - Moving between pages on the site (landing to a page, to the builder) now fades and slides softly in browsers that support it.
+- Checked on the preview at 1440 and 500 wide, then fixed: the planet edge now runs the full screen width (it was cut off at the sides), phones that aren't in front show their still instead of a black screen, and section gaps are a bit tighter so no screen sits empty while scrolling.
+- Preview: https://deploy-preview-1--hhs-linkinbio.netlify.app/ (pull request https://github.com/hhsystems1/biosite/pull/1, draft, not live).
+- Kept as they are: the Orbit and Guide looks (Stephen's and Shayne's pages), since those are the product people buy.
+- How: src/landing/Landing.tsx, src/index.css (l- classes), src/build/Builder.tsx (one button). Not built locally; Netlify's deploy preview is the check.
+## Dec 21, 1:50 AM: checked the live site, fixed the solar link (not pushed yet)
+- Check: openhand.helpinghandssystems.com built from main (Dec 20, 4:42 PM). Checked the landing page, the builder and Stephen's page at 1440 and 500 wide: the phones show as real phones with one frame each, recordings play, the builder loads.
+- Broken: "See the solar site" on Stephen's page, the HHS page and the chat pointed to /solar-v3/, a demos-site address that doesn't exist here. Changed to https://helpinghandssystems.com/solar in src/people/stephen.ts, src/people/hhs.ts and src/chat/scripts.ts.
+- Not pushed: pushing to main changes the live site, so it waits for Stephen's yes.
+- Also noticed: Netlify's own "Powered by Netlify" badge sits over the "Ask me" chat button in the bottom corner.
+- Credits: 0.
+
 ## Dec 20, 4:40 PM: pushed to hhsystems1/biosite (public)
 - Ask: Stephen made the repo as biosite and chose "Push it public".
 - Change: pushed the builder with the realistic phones on top of biosite's first commit, keeping its README line, MIT license and .gitignore (merged with ours). The repo stays public, so anyone can read and copy this code.

@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Arrow, PlatformIcon } from "../shared";
+import { Arrow, PlatformIcon, useSize } from "../shared";
+import Simple from "../templates/Simple";
+import { stephen } from "../people/stephen";
 import { linkFor, linkLabel } from "../config";
 import { PALETTES, PLATFORMS, REACH, emptyDraft, loadDraft, saveDraft, shrinkImage, toPage, type Draft } from "./draft";
 
@@ -10,6 +12,28 @@ import { PALETTES, PLATFORMS, REACH, emptyDraft, loadDraft, saveDraft, shrinkIma
 const TAKEN = new Set(["stephen", "shayne", "build", "thanks", "app", "media", "m", "r", "admin", "hhs"]);
 const field = "mt-1.5 w-full rounded-[8px] bg-white/[.06] px-3.5 py-3 text-[16px] text-white placeholder:text-white/35 shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)] outline-none focus:shadow-[inset_0_0_0_1.5px_#38bdf8]";
 
+// The Simple look's picture in the look picker: the real look, drawn small with Stephen's page.
+// Drawn only in the browser and can't be clicked into, so the picker button stays one button.
+function SimpleThumb() {
+  const box = useRef<HTMLDivElement>(null);
+  const { w, h } = useSize(box, { w: 0, h: 0 });
+  const [on, setOn] = useState(false);
+  useEffect(() => setOn(true), []);
+  // Show the lower part of the photo with the name across it, like the other looks' pictures.
+  const k = w / 390;
+  return (
+    <div ref={box} aria-hidden="true" className="relative aspect-[4/3] w-[40%] shrink-0 overflow-hidden bg-[#05070d] sm:w-full">
+      {on && h > 0 && (
+        <div className="absolute inset-0 overflow-hidden">
+          <div {...{ inert: "" }} className="pointer-events-none w-[390px] origin-top-left" style={{ transform: `translateY(${-150 * k}px) scale(${k})` }}>
+            <Simple p={stephen} />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function Section({ n, title, note, children }: { n: number; title: string; note?: string; children: ReactNode }) {
   return (
     <section className="border-t border-white/10 py-7 first:border-t-0">
@@ -17,7 +41,7 @@ function Section({ n, title, note, children }: { n: number; title: string; note?
         <span className="font-display text-[28px] font-black leading-none text-sky-300">{n}</span>
         <h2 className="text-[20px] font-semibold leading-tight">{title}</h2>
       </div>
-      {note && <p className="mt-1.5 pl-[30px] text-[14px] leading-snug text-mist">{note}</p>}
+      {note && <p className="mt-1.5 pl-[30px] text-[14px] leading-snug text-mist [text-wrap:pretty]">{note}</p>}
       <div className="mt-4 flex flex-col gap-4">{children}</div>
     </section>
   );
@@ -44,10 +68,13 @@ function Photo({ value, onChange, round, label }: { value: string; onChange: (v:
 }
 
 // The phone: the real look drawn at real phone width inside a frame, updated as they type.
-function LivePhone({ d }: { d: Draft }) {
+// "peek" names a line of text on the page (an offer's name, say) to glide to; an empty one goes back to the top.
+// "screen" can show only the top part of the phone (the demo does this on small screens).
+export function LivePhone({ d, peek, screen = "aspect-[390/780]" }: { d: Draft; peek?: string; screen?: string }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const [k, setK] = useState(0.8);
+  const [h, setH] = useState(0);
   const [doc, setDoc] = useState("");
   const ready = useRef(false);
   useEffect(() => {
@@ -55,7 +82,7 @@ function LivePhone({ d }: { d: Draft }) {
     const js = (document.querySelector('script[type="module"][src]') as HTMLScriptElement | null)?.src ?? "";
     setDoc(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${css}<style>html{scrollbar-width:none}html::-webkit-scrollbar{display:none}</style></head><body><div id="root"></div><script type="module" src="${js}"></script></body></html>`);
     const el = box.current; if (!el) return;
-    const ro = new ResizeObserver(() => setK(el.clientWidth / 390)); ro.observe(el);
+    const ro = new ResizeObserver(() => { setK(el.clientWidth / 390); setH(el.clientHeight); }); ro.observe(el);
     return () => ro.disconnect();
   }, []);
   const send = () => frame.current?.contentWindow?.postMessage({ type: "bio", page: toPage(d), look: d.look }, location.origin);
@@ -64,11 +91,29 @@ function LivePhone({ d }: { d: Draft }) {
     addEventListener("message", on); return () => removeEventListener("message", on);
   });
   useEffect(() => { if (ready.current) send(); }, [d]);
+  useEffect(() => {
+    if (peek === undefined) return;
+    const t = setTimeout(() => {
+      const w = frame.current?.contentWindow; if (!w) return;
+      let top = 0;
+      if (peek) {
+        // The smallest bit of text that holds it, so a long line glides to itself and not to the block around it.
+        const el = [...w.document.querySelectorAll("h1,h2,h3,h4,p,span,strong,a")].filter((n) => n.textContent?.includes(peek))
+          .sort((a, b) => (a.textContent?.length ?? 0) - (b.textContent?.length ?? 0))[0];
+        if (!el) return;
+        top = w.scrollY + el.getBoundingClientRect().top - 140;
+      }
+      w.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }, 450);
+    return () => clearTimeout(t);
+  }, [peek, d]);
   return (
     <div className="relative mx-auto w-full max-w-[340px] rounded-[44px] bg-[linear-gradient(160deg,#2a2f45,#0c0f1c)] p-[10px] shadow-[0_40px_90px_-30px_rgba(124,58,237,.8),inset_0_0_0_1px_rgba(255,255,255,.14)]">
-      <div ref={box} className="relative aspect-[390/780] overflow-hidden rounded-[34px] bg-black">
-        {doc && <iframe ref={frame} name="bio-preview" title="Your page, live preview" srcDoc={doc} className="absolute left-0 top-0 origin-top-left border-0" style={{ width: 390, height: 780, transform: `scale(${k})` }} />}
-        <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-2 h-[20px] w-[84px] -translate-x-1/2 rounded-full bg-black" />
+      <div ref={box} className={`relative ${screen} overflow-hidden rounded-[34px] bg-black`}>
+        {/* A status bar strip like a real phone's: the page starts under it, so nothing slides half under the camera. */}
+        {doc && <iframe ref={frame} name="bio-preview" title="Your page, live preview" srcDoc={doc} className="absolute left-0 top-[30px] origin-top-left border-0" style={{ width: 390, height: h ? (h - 30) / k : 740, transform: `scale(${k})` }} />}
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[30px] bg-black" />
+        <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[6px] h-[18px] w-[76px] -translate-x-1/2 rounded-full bg-[#111] shadow-[inset_0_0_0_1px_rgba(255,255,255,.06)]" />
       </div>
     </div>
   );
@@ -83,7 +128,7 @@ export default function Builder() {
   useEffect(() => {
     const q = new URLSearchParams(location.search).get("look");
     const got = loadDraft();
-    const look = q === "guide" || q === "orbit" ? q : undefined;
+    const look = q === "guide" || q === "orbit" || q === "simple" ? q : undefined;
     setD(got ? { ...got, ...(look ? { look } : {}) } : emptyDraft(look ?? "orbit"));
     setLoaded(true);
   }, []);
@@ -128,12 +173,12 @@ export default function Builder() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 pb-24 lg:grid-cols-[1fr_380px] lg:gap-12">
         <main className={`${tab === "edit" ? "block" : "hidden"} lg:block`}>
           <Section n={1} title="Pick a look" note="You can switch any time. Everything you type stays.">
-            <div className="grid grid-cols-2 gap-2.5">
-              {([["orbit", "Orbit", "You in the middle, what you do circling you", "/media/posters/stephen-3.webp"], ["guide", "Guide", "Your free guide first, then what you sell", "/media/posters/shayne.webp"]] as const).map(([id, name, line, img]) => (
+            <div className="grid gap-2.5 sm:grid-cols-3">
+              {([["orbit", "Orbit", "You in the middle, what you do circling you", "/media/posters/stephen-3.webp"], ["guide", "Guide", "Your free guide first, then what you sell", "/media/posters/shayne.webp"], ["simple", "Simple", "Your photo, then clean cards for your links", ""]] as const).map(([id, name, line, img]) => (
                 <button key={id} type="button" aria-pressed={d.look === id} onClick={() => up({ look: id, offerOn: id === "guide" ? true : d.offerOn })}
-                  className={`overflow-hidden rounded-[12px] text-left transition-shadow ${d.look === id ? "shadow-[0_0_0_2px_#38bdf8,0_14px_40px_-16px_rgba(56,189,248,.8)]" : "shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)]"}`}>
-                  <img src={img} alt="" className="aspect-[4/3] w-full object-cover object-top" />
-                  <span className="block px-3 pb-3 pt-2"><span className="block font-display text-[26px] font-black uppercase leading-none">{name}</span><span className="mt-1 block text-[12.5px] leading-snug text-mist">{line}</span></span>
+                  className={`flex items-center overflow-hidden rounded-[12px] text-left transition-shadow sm:block ${d.look === id ? "shadow-[0_0_0_2px_#38bdf8,0_14px_40px_-16px_rgba(56,189,248,.8)]" : "shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)]"}`}>
+                  {img ? <img src={img} alt="" className="aspect-[4/3] w-[40%] shrink-0 object-cover object-top sm:w-full" /> : <SimpleThumb />}
+                  <span className="block px-3 py-2 sm:pb-3"><span className="block font-display text-[26px] font-black uppercase leading-none">{name}</span><span className="mt-1 block text-[13px] leading-snug text-mist">{line}</span></span>
                 </button>
               ))}
             </div>
@@ -227,7 +272,7 @@ export default function Builder() {
               <input className={field} type="email" inputMode="email" autoComplete="email" value={d.email} onChange={(e) => up({ email: e.target.value })} placeholder="you@example.com" />
             </Field>
             {!canPublish && <p className="text-[14px] text-mist">Add your first name, your main button, a username and your email to publish.</p>}
-            <button type="button" disabled={!canPublish || sending} onClick={startPublish} className="btn-neon min-h-[56px] rounded-[4px] text-[17px] font-semibold disabled:opacity-40">{sending ? "One moment…" : "Pay and publish"}</button>
+            <button type="button" disabled={!canPublish || sending} onClick={startPublish} className="l-btn l-btn-primary !min-h-[56px] w-full !text-[17px] disabled:opacity-40">{sending ? "One moment…" : "Pay and publish"}</button>
             {publish && (
               <div className="glass rounded-[16px] p-5">
                 <p className="text-[17px] font-semibold">Checkout comes next.</p>
@@ -240,7 +285,7 @@ export default function Builder() {
         <aside className={`${tab === "preview" ? "block" : "hidden"} pt-6 lg:block`}>
           <div className="lg:sticky lg:top-24">
             <LivePhone d={d} />
-            <p className="mt-3 text-center text-[13px] text-mist">{page.first} {page.last} · {d.look === "guide" ? "Guide" : "Orbit"} look · {linkFor(uname || "yourname")}</p>
+            <p className="mt-3 text-center text-[13px] text-mist">{page.first} {page.last} · {d.look === "guide" ? "Guide" : d.look === "simple" ? "Simple" : "Orbit"} look · {linkFor(uname || "yourname")}</p>
             <button type="button" onClick={() => { setTab("edit"); scrollTo({ top: 0 }); }} className="mx-auto mt-3 flex min-h-[48px] items-center gap-2 font-semibold text-sky-300 lg:hidden">Keep editing <Arrow /></button>
           </div>
         </aside>

@@ -11,6 +11,8 @@ export const stephen: BioPage = {
   business: "Helping Hands Systems",
   town: "Victoria, Texas",
   portrait: M + "portrait.webp",
+  // his avatar standing, cut out: the last frame of the walk-in as its own small file (Simple look)
+  standing: "/m/7b73ab8e-e3cd-4a3e-850b-6e77b9f60dcf.webp",
   // the last frame of his walk-in, cut out (same frames as his own page)
   walk: { src: "/m/2fd84ec6-ce2c-4233-be7b-d3400e0103df.webp", n: 61, cols: 8, fw: 540, fh: 900, ms: 3200 },
   contact: { kind: "whatsapp", label: "Message me on WhatsApp", detail: "+1 361 283 3333", href: "https://wa.me/13612833333" },
@@ -20,7 +22,7 @@ export const stephen: BioPage = {
     { id: "web", name: "Websites", line: "Sites that bring in customers, built around how your business really runs.", href: "https://deploy-preview-39--hhsdemos.netlify.app/work/", cta: "See sites we've built", image: M + "victory-work.webp", mark: M + "logo.webp", glow: "rgba(56,189,248,.75)" },
     { id: "phone", name: "Phone agent", line: "Picks up when you can't, books the job and texts you the details.", href: "#chat", cta: "Ask me about it", image: M + "front-office.webp", mark: "/m/12576c8d-1a1a-461b-b966-f9d645ca25f5.webp", glow: "rgba(251,191,36,.6)" },
     { id: "rivryn", name: "RivRyn", line: "Every customer, lead and follow-up in one place, so nothing slips.", href: "https://core.helpinghandssystems.com", cta: "Open RivRyn", image: M + "rivryn.webp", fit: "contain", mark: M + "rivryn.webp", glow: "rgba(124,58,237,.8)" },
-    { id: "solar", name: "Solar", line: "Solar and battery for homes and buildings, with nothing to pay upfront.", href: "/solar-v3/", cta: "See the solar site", image: M + "solar.webp", glyph: "sun", glow: "rgba(251,191,36,.7)" },
+    { id: "solar", name: "Solar", line: "Solar and battery for homes and buildings, with nothing to pay upfront.", href: "https://helpinghandssystems.com/solar", cta: "See the solar site", image: M + "solar.webp", glyph: "sun", glow: "rgba(251,191,36,.7)" },
   ],
   quiz: {
     q: "What would help your business most right now?",

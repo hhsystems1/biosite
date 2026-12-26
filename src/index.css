@@ -54,3 +54,55 @@ html.lite .glass, html.lite .gglass { -webkit-backdrop-filter: none; backdrop-fi
 html.lite .gglass { background: rgba(6,34,58,.92); }
 html.lite { scroll-behavior: auto; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- Landing page system (Dec 21): one font, metal headings, glass pills, light arcs, lots of space ---------- */
+.l-metal { background: linear-gradient(180deg, #ffffff 0%, #eef0ff 45%, #b9bdf5 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #eef0ff; filter: drop-shadow(0 10px 40px rgba(124,92,255,.25)); }
+.l-accent { background: linear-gradient(100deg, #7dd3fc 0%, #a5b4fc 45%, #c084fc 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #a5b4fc; }
+.l-h { font-weight: 800; letter-spacing: -0.045em; line-height: .98; }
+.l-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 54px; padding: 0 1.75rem; border-radius: 999px; font-weight: 600; font-size: 16px; transition: transform .15s ease, box-shadow .25s ease, background-color .25s ease; }
+.l-btn:active { transform: scale(.97); }
+.l-btn-primary { color: #fff; background: linear-gradient(180deg, #8b7bff 0%, #6a4df5 55%, #5a3ae6 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -8px 18px rgba(40,10,120,.35), 0 0 0 1px rgba(190,175,255,.45), 0 14px 44px -10px rgba(110,80,255,.9); }
+.l-btn-primary:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -8px 18px rgba(40,10,120,.3), 0 0 0 1px rgba(220,212,255,.8), 0 16px 56px -8px rgba(130,100,255,1); }
+.l-btn-glass { color: #fff; background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); border: 1px solid rgba(255,255,255,.18);
+  -webkit-backdrop-filter: blur(14px) saturate(150%); backdrop-filter: blur(14px) saturate(150%); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 14px 40px -20px rgba(0,0,0,.9); }
+.l-btn-glass:hover { border-color: rgba(190,200,255,.45); }
+.l-card { background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.025) 45%, rgba(124,92,255,.06)); border: 1px solid rgba(255,255,255,.12);
+  -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 40px 80px -40px rgba(0,0,0,.95); }
+/* a planet's edge seen from space: the bright rim the hero sits on, and the arc phones stand on */
+.l-horizon { position: absolute; left: 50%; width: 260%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, #050716 96.6%, rgba(120,150,255,.85) 99.2%, rgba(160,190,255,.0) 100%);
+  box-shadow: 0 -2px 30px rgba(120,160,255,.55), 0 -30px 120px rgba(110,80,255,.35); }
+.l-horizon::after { content: ""; position: absolute; left: 50%; top: -6%; width: 34%; height: 14%; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,230,255,.55), rgba(170,140,255,.25) 45%, transparent 75%); filter: blur(8px); }
+@media (min-width: 768px) { .l-horizon { width: 170%; } }
+/* a ring of light behind a picture, for depth */
+.l-ring { position: absolute; left: 50%; top: 50%; width: 150%; height: 46%; transform: translate(-50%, -50%) rotate(-8deg); border-radius: 50%; pointer-events: none;
+  border: 1px solid rgba(150,170,255,.35); box-shadow: 0 0 40px rgba(110,140,255,.45), inset 0 0 40px rgba(124,92,255,.35); }
+.l-glow { position: absolute; inset: -12%; pointer-events: none; border-radius: 50%; background: radial-gradient(closest-side, rgba(110,80,255,.35), rgba(56,140,255,.12) 55%, transparent 75%); filter: blur(20px); }
+.l-nebula { position: absolute; inset: 0; pointer-events: none; background:
+  radial-gradient(60% 40% at 15% 10%, rgba(124,92,255,.18), transparent 70%),
+  radial-gradient(50% 35% at 90% 35%, rgba(56,140,255,.12), transparent 70%),
+  radial-gradient(60% 40% at 30% 75%, rgba(150,80,255,.10), transparent 70%); }
+html.lite .l-btn-glass, html.lite .l-card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(20,22,48,.92); }
+
+/* moving between pages on this site fades softly instead of flashing */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out .28s ease both; }
+::view-transition-new(root) { animation: vt-in .38s ease both; }
+@keyframes vt-out { to { opacity: 0; transform: scale(.985); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+
+/* Dec 22: the top bar is solid and fixed, so section jumps stop below it. */
+html { scroll-padding-top: 76px; }
+
+/* Simple look: one dark base, soft color glows, clean glass cards. */
+.t-simple { background: #05070d; }
+.s-card { background: linear-gradient(140deg, rgba(255,255,255,.09), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.12); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: border-color .2s ease; }
+a.s-card:hover { border-color: color-mix(in srgb, var(--a) 60%, transparent); }
+.s-name { background: linear-gradient(100deg, var(--a), var(--a2)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .04em; }
+html.lite .s-card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(22,26,40,.92); }
+
+/* The click-through demo docks its steps at the bottom of a phone screen, so the floating chat button steps aside while it is in view. */
+@media (max-width: 767px) { html[data-demo] [aria-label="Ask me"] { opacity: 0; pointer-events: none; } }

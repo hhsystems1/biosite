@@ -8,10 +8,12 @@ import { hhs } from "../people/hhs";
 import type { BioPage } from "../types";
 import { linkLabel } from "../config";
 import ChatWidget from "../chat/ChatWidget";
+import { LivePhone } from "../build/Builder";
+import { emptyDraft, loadDraft, saveDraft, shrinkImage, PALETTES, type Draft } from "../build/draft";
 import { LANDING_TOPICS, MONKEY, HHS_WHATSAPP } from "../chat/scripts";
 
-// The page that sells link-in-bio pages. HHS's own look (deep space, neon blue).
-// Walks visitors down: what it is, what it does, real examples, the looks, how it works, start.
+// The page that sells link-in-bio pages. HHS's own look: deep space, light metal headings, glass, lots of room.
+// Walks visitors down: what an avatar page is, what it does, real examples, the looks, how it works, start.
 // Phones are pictures only; nothing on this page sends people away except into the builder.
 // Each section is kept simple: a heading, a line or two, checkmarks, one button, one picture.
 
@@ -22,21 +24,46 @@ const LOOKS: { id: "orbit" | "guide"; name: string; p: BioPage; other: string; l
     line: "When people need to learn before they buy, your guide leads the page and walks them down to the right product." },
 ];
 
+// Top bar: brand on the left and a menu button, nothing else (SITE-STANDARDS, Dec 22). The bar is fully solid.
+const MENU = [
+  { href: "#avatar", label: "What it is" }, { href: "#demo", label: "Try the demo" }, { href: "#what", label: "What it does" }, { href: "#examples", label: "Real examples" },
+  { href: "#looks", label: "Looks" }, { href: "#how", label: "How it works" }, { href: "#ways", label: "Pick how you get yours" },
+];
 function Header() {
-  const [solid, set] = useState(false);
-  useEffect(() => { const f = () => set(scrollY > 40); f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    addEventListener("keydown", k);
+    return () => removeEventListener("keydown", k);
+  }, [open]);
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${solid ? "border-b border-white/10 bg-[#0b0a1f]/55 backdrop-blur-xl" : ""}`}>
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-5">
-        <a href="#top" className="flex items-center gap-2.5" aria-label="Helping Hands Systems"><img src="/media/stephen/logo.webp" alt="" width={32} height={32} className="h-8 w-8" /><span className="text-[14px] font-semibold tracking-tight sm:text-[15px]">Helping Hands Systems</span></a>
-        <a href="/build/" className="btn-neon shrink-0 rounded-full px-4 py-2.5 text-sm font-semibold">Start building</a>
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/[.08] bg-[#05061a]">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <a href="#top" onClick={() => setOpen(false)} className="flex items-center gap-2.5" aria-label="Helping Hands Systems"><img src="/media/stephen/logo.webp" alt="" width={32} height={32} className="h-8 w-8" /><span className="text-[14px] font-semibold tracking-tight sm:text-[15px]">Helping Hands Systems</span></a>
+        <button type="button" aria-expanded={open} aria-controls="l-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((x) => !x)}
+          className="grid h-11 w-11 place-items-center rounded-full text-white/90 shadow-[inset_0_0_0_1px_rgba(255,255,255,.14)] hover:bg-white/[.06]">
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+          </svg>
+        </button>
       </div>
+      {open && (
+        <nav id="l-menu" aria-label="Page sections" className="border-t border-white/[.08] bg-[#05061a]">
+          <ul className="mx-auto flex max-w-6xl flex-col px-4 py-3 sm:px-6">
+            {MENU.map((m) => (
+              <li key={m.href}><a href={m.href} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3.5 text-[17px] font-medium text-white/85 hover:bg-white/[.05] hover:text-white">{m.label}</a></li>
+            ))}
+            <li className="px-3 pb-2 pt-3"><a href="/build/" className="l-btn l-btn-primary w-full sm:w-auto">Build my page <Arrow /></a></li>
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }
 
 // A phone showing a real page: a picture of its first screen, taken from the live page.
-// It's a picture only, not a link, so visitors stay on this page. The way forward is the Start building button.
+// It's a picture only, not a link, so visitors stay on this page. The way forward is the Build my page button.
 const SHOTS: Record<string, string> = {
   "/stephen/": "/media/posters/stephen-3.webp", "/stephen/guide/": "/media/posters/stephen-guide.webp",
   "/shayne/": "/media/posters/shayne.webp", "/shayne/orbit/": "/media/posters/shayne-orbit.webp",
@@ -79,8 +106,11 @@ function PhoneVideo({ mp4, poster, active = true, onLoop }: { mp4: string; poste
   }, [mp4, active]);
   if (still) return <img src={poster} alt="" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top" />;
   return (
+    <>
+    <img src={poster} alt="" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top" />
     <video key={mp4} ref={ref} src={mp4} poster={poster} muted loop playsInline preload="metadata" disablePictureInPicture
       aria-hidden="true" tabIndex={-1} className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top" />
+    </>
   );
 }
 // A real-looking phone: metal edge, black bezel, side buttons, the camera island, a little glass glare
@@ -113,7 +143,8 @@ function Screen({ src, p, active = true, onLoop }: { src: string; p: BioPage; ac
   const lite = useLite();
   const vid = VIDEOS[src];
   const shot = vid?.poster || SHOTS[src];
-  return vid && !lite
+  // A phone that isn't the one in front shows its still, so it never sits black while its recording loads.
+  return vid && !lite && active
     ? <PhoneVideo mp4={vid.mp4} poster={vid.poster} active={active} onLoop={onLoop} />
     : shot
     ? <img src={shot} alt="" loading="lazy" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top" />
@@ -141,43 +172,80 @@ function RotatingPhone({ items, i, label, onLoop, tilt = false }: { items: { src
   );
 }
 
-// Shared pieces for the simple section style: a heading with a short bar under it,
-// a checkmark list, one main button, and a quiet text link for anything extra.
-function Heading({ kicker, children, big = false }: { kicker?: string; children: React.ReactNode; big?: boolean }) {
+// Shared pieces, one system for the whole page (Dec 21, modeled on the clean, deep, spacious feel Stephen pointed to):
+// one heavy font, headings in light metal with the key words in a blue-to-violet gradient, glass pill buttons,
+// glass cards with a glow behind them, light arcs for depth, and a lot of room between sections.
+function Two({ a, b, stack = false }: { a: string; b?: string; stack?: boolean }) {
+  // stack: each part on its own line, so a two-part heading never breaks in an odd place.
+  if (stack) return <><span className="l-metal block">{a}</span>{b && <span className="l-accent block">{b}</span>}</>;
+  return <><span className="l-metal">{a}</span>{b && <> <span className="l-accent">{b}</span></>}</>;
+}
+function Heading({ kicker, children, big = false, center = false }: { kicker?: string; children: React.ReactNode; big?: boolean; center?: boolean }) {
   return (
-    <div>
-      {kicker && <p className="mb-2 font-mono text-[12px] tracking-[0.2em] text-violet-300">{kicker}</p>}
-      <h2 className={`font-semibold tracking-tight text-white ${big ? "text-[clamp(38px,9vw,64px)] leading-[1.02]" : "text-[clamp(30px,7vw,46px)] leading-[1.08]"}`}>{children}</h2>
-      <span aria-hidden="true" className="mt-4 block h-[3px] w-14 rounded-full bg-gradient-to-r from-sky-300 to-violet-500" />
+    <div className={center ? "text-center" : "max-md:text-center"}>
+      {kicker && <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.24em] text-indigo-200/70">{kicker}</p>}
+      <h2 className={`l-h pb-[.06em] [text-wrap:balance] ${big ? "text-[clamp(44px,9.5vw,88px)] lg:text-[clamp(44px,4.2vw,60px)]" : "text-[clamp(38px,8vw,64px)] lg:text-[clamp(38px,3.6vw,52px)]"}`}>{children}</h2>
     </div>
+  );
+}
+function Tick() {
+  return (
+    <span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-b from-indigo-300/25 to-violet-500/20 text-indigo-100 shadow-[inset_0_1px_0_rgba(255,255,255,.3),inset_0_0_0_1px_rgba(165,180,252,.35)]">
+      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+    </span>
   );
 }
 function Checks({ items }: { items: string[] }) {
   return (
-    <ul className="mt-6 flex flex-col gap-3.5">
+    <ul className="mt-7 flex flex-col gap-4 max-md:mx-auto max-md:w-fit">
       {items.map((x) => (
-        <li key={x} className="flex items-start gap-3 text-[16.5px] leading-snug text-white">
-          <span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-sky-300/15 text-sky-300 shadow-[inset_0_0_0_1px_rgba(125,211,252,.35)]">
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-          </span>
-          <span className="pt-[3px]">{x}</span>
-        </li>
+        <li key={x} className="flex items-start gap-3 text-[16.5px] leading-snug text-white/90"><Tick /><span className="pt-[3px]">{x}</span></li>
       ))}
     </ul>
   );
 }
-function Button({ href, children }: { href: string; children: React.ReactNode }) {
-  return <a href={href} className="btn-neon mt-7 inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full px-7 text-[16px] font-semibold sm:w-auto">{children} <Arrow /></a>;
-}
-function Quiet({ links }: { links: { href: string; label: string }[] }) {
+// The same checkmarks as glass pills in a centered row, for the centered sections.
+function Chips({ items, left = false }: { items: string[]; left?: boolean }) {
   return (
-    <p className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[15px] sm:justify-start">
-      {links.map((l) => <a key={l.href} href={l.href} className="font-medium text-sky-300 underline decoration-sky-300/40 underline-offset-4 hover:decoration-sky-300">{l.label}</a>)}
+    <ul className={`mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2.5 ${left ? "lg:mx-0 lg:justify-start" : ""}`}>
+      {items.map((x) => (
+        <li key={x} className="l-btn-glass flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 text-[15px] text-white/90"><Tick /><span className="text-left">{x}</span></li>
+      ))}
+    </ul>
+  );
+}
+function Button({ href, children, center = false }: { href: string; children: React.ReactNode; center?: boolean }) {
+  return <div className={`mt-9 ${center ? "flex justify-center" : ""}`}><a href={href} className="l-btn l-btn-primary w-full sm:w-auto">{children} <Arrow /></a></div>;
+}
+function Quiet({ links, left = false }: { links: { href: string; label: string }[]; left?: boolean }) {
+  return (
+    <p className={`mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px] ${left ? "lg:justify-start" : ""}`}>
+      {links.map((l) => <a key={l.href} href={l.href} className="font-medium text-indigo-200 underline decoration-indigo-200/30 underline-offset-4 hover:decoration-indigo-200">{l.label}</a>)}
     </p>
   );
 }
+// Sections rise in once as they come on screen. They start showing a little before they reach the screen,
+// and everything shows after a few seconds anyway, so a slow or odd browser never leaves a blank space.
 function Fade({ lite, className = "", children }: { lite: boolean; className?: string; children: React.ReactNode }) {
-  return <motion.div initial={lite ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-10% 0px" }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }} className={className}>{children}</motion.div>;
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(lite);
+  useEffect(() => {
+    if (lite || shown) return;
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) setShown(true); }, { rootMargin: "0px 0px 15% 0px" });
+    io.observe(el);
+    const t = setTimeout(() => setShown(true), 3500);
+    return () => { io.disconnect(); clearTimeout(t); };
+  }, [lite, shown]);
+  return (
+    <motion.div ref={ref} initial={lite ? false : { opacity: 0, y: 24 }} animate={shown ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className={className}>{children}</motion.div>
+  );
+}
+// A soft glow behind a picture, for depth. (The tilted light rings and planet arcs came out Dec 22: invented decoration.)
+function Depth(_: { ring?: boolean }) {
+  return <span aria-hidden="true" className="l-glow" />;
 }
 
 // The opening: a short line, what you get, one button, and the profile link that opens the page.
@@ -187,47 +255,65 @@ const HERO = [
   { src: "/hhs/", p: hhs, name: "Helping Hands Systems", line: "Websites, phone agents and RivRyn · Victoria, TX", photo: "/media/hhs/logo.webp", slug: "hhs" },
   { src: "/stephen/", p: stephen, name: "Stephen Curry", line: "Websites for local businesses · Victoria, TX", photo: stephen.portrait, slug: "stephen" },
 ];
+// Real screenshots of the Instagram profile, with the bio link showing, go here by page slug
+// (for example "hhs": "/media/hhs/instagram-profile.webp"). Until one is added, the plain card below shows instead.
+// Never draw a fake Instagram profile or make up follower numbers.
+const PROFILE_SHOTS: Record<string, string> = {};
 function HeroPhones({ lite }: { lite: boolean }) {
   const [i, setI] = useState(0);
   const next = () => setI((x) => (x + 1) % HERO.length); // after each recording plays through once
   const h = HERO[i];
   return (
-    <div className="relative mx-auto w-full max-w-[360px]">
-      {/* a social profile, drawn: photo, name, bio, and the one link that matters */}
-      <div className="glass relative z-10 rounded-[22px] p-4">
+    <div className="relative mx-auto w-full max-w-[360px] lg:max-w-[310px]">
+      {PROFILE_SHOTS[h.slug]
+        ? <figure className="l-card relative z-10 overflow-hidden rounded-[24px] p-2">
+            <img src={PROFILE_SHOTS[h.slug]} alt={`${h.name}'s Instagram profile with the bio link`} className="w-full rounded-[18px]" />
+            <figcaption className="px-2 pb-1 pt-2 text-[12px] text-white/50">The real profile, with the link in the bio</figcaption>
+          </figure>
+        : <>
+      {/* until a real screenshot is added: a plain card with photo, name, bio and the one link that matters */}
+      <div className="l-card relative z-10 rounded-[24px] p-4">
         <div className="flex items-center gap-3">
           <img src={h.photo} alt="" className="h-14 w-14 rounded-full bg-black/40 object-cover ring-2 ring-pink-400/70" />
-          <div><p className="text-[15px] font-semibold">{h.name}</p><p className="text-[13px] leading-snug text-mist">{h.line}</p></div>
+          <div><p className="text-[15px] font-semibold">{h.name}</p><p className="text-[15px] leading-snug text-mist">{h.line.replace(" · ", " ·\u00a0")}</p></div>
         </div>
         <p className="bio-link mt-3 inline-flex items-center gap-1.5 rounded-[4px] px-1.5 py-0.5 text-[14px] font-semibold text-sky-300">
           <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></svg>
           {linkLabel(h.slug)}
         </p>
-        <p className="mt-2 text-[11px] text-white/40">How it looks in a profile</p>
+        <p className="mt-2 text-[12px] text-white/50">How it looks in a profile</p>
       </div>
+          </>}
       <div aria-hidden="true" className="relative mx-auto h-12 w-[2px] bg-gradient-to-b from-sky-300 to-violet-500 shadow-[0_0_16px_rgba(56,189,248,.9)]"><span className="drop absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 rounded-full bg-sky-200 shadow-[0_0_14px_4px_rgba(56,189,248,.9)]" /></div>
-      <div className="relative mx-auto w-[76%]">
+      <div className="relative mx-auto w-[76%]"><Depth ring={false} />
         <RotatingPhone items={HERO} i={i} tilt onLoop={!lite ? next : undefined} label={`${h.name}'s link-in-bio page on a phone`} />
       </div>
     </div>
   );
 }
 
+// On wide screens the hero is two columns, words on the left and the real page on the right,
+// so the demo is in the first screen. On phones it stays centered with the page under the words.
 function Hero({ lite }: { lite: boolean }) {
   return (
-    <section id="top" className="relative px-5 pb-14 pt-24 md:pb-20 md:pt-36">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1.05fr_.95fr]">
-        <div>
-          <h1 className="font-display text-[clamp(44px,11vw,96px)] font-black uppercase leading-[0.9]">
-            <span className="name-a block">The link in your bio</span><span className="name-b block">is their first tap.</span>
+    <section id="top" className="relative px-5 pb-10 pt-28 md:pb-16 md:pt-32 lg:pb-20 lg:pt-28">
+      <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-[1.2fr_.8fr] lg:items-center lg:gap-14">
+        <div className="relative z-[2] mx-auto max-w-5xl text-center lg:mx-0 lg:text-left">
+          <p className="mb-5 text-[13px] font-semibold uppercase tracking-[0.24em] text-indigo-200/70">Avatar pages</p>
+          <h1 className="l-h pb-[.06em] [text-wrap:balance] text-[clamp(30px,8.2vw,100px)] lg:text-[clamp(50px,5vw,72px)] lg:[&_span]:whitespace-nowrap">
+            <span className="l-metal block">Is your bio link</span><span className="l-accent block">losing you customers?</span>
           </h1>
-          <span aria-hidden="true" className="mt-5 block h-[3px] w-14 rounded-full bg-gradient-to-r from-sky-300 to-violet-500" />
-          <p className="mt-5 max-w-[40ch] text-[18px] leading-relaxed text-mist">Most of the time it opens a plain list of buttons. It could open you. Build your own page in a few minutes, on one short link:</p>
-          <Checks items={["Your face and one line about you", "The way people reach you", "Your free offer", "What you sell", "Your socials"]} />
-          <Button href="/build/">Start building</Button>
-          <Quiet links={[{ href: "#examples", label: "See real examples" }, { href: "#looks", label: "See the looks" }]} />
+          <p className="mx-auto mt-7 max-w-[46ch] text-[18px] leading-relaxed text-white/75 md:text-[20px] lg:mx-0">Someone taps your link, sees a plain list of buttons, and leaves without messaging you. Your avatar page fixes that: they meet you and reach you in one tap. Build yours in minutes:</p>
+          <Chips items={["Your face and one line about you", "The way people reach you", "Your free offer", "What you sell", "Your socials"]} left />
+          <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start">
+            <a href="/build/" className="l-btn l-btn-primary">Build my page <Arrow /></a>
+            <a href="#examples" className="l-btn l-btn-glass">See real pages</a>
+          </div>
+          <Quiet links={[{ href: "#demo", label: "Try the demo" }, { href: "#looks", label: "See the looks" }]} left />
         </div>
-        <HeroPhones lite={lite} />
+        <div className="relative mx-auto mt-14 max-w-6xl md:mt-16 lg:mt-0 lg:w-full">
+          <div className="relative z-[1]"><HeroPhones lite={lite} /></div>
+        </div>
       </div>
     </section>
   );
@@ -241,10 +327,10 @@ const LOOK_CHECKS: Record<string, string[]> = {
 };
 function Switch({ value, onChange, label }: { value: "orbit" | "guide"; onChange: (v: "orbit" | "guide") => void; label: string }) {
   return (
-    <div role="group" aria-label={label} className="mx-auto mt-5 flex w-fit gap-1 rounded-full p-1 shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)]">
+    <div role="group" aria-label={label} className="l-btn-glass mx-auto mt-5 flex w-fit gap-1 rounded-full p-1">
       {(["orbit", "guide"] as const).map((v) => (
         <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)}
-          className={`min-h-[40px] rounded-full px-5 text-[14px] font-semibold ${value === v ? "bg-sky-300 text-[#04060c]" : "text-white"}`}>{v === "orbit" ? "Orbit" : "Guide"}</button>
+          className={`min-h-[40px] rounded-full px-5 text-[14px] font-semibold ${value === v ? "l-btn-primary text-white" : "text-white/80"}`}>{v === "orbit" ? "Orbit" : "Guide"}</button>
       ))}
     </div>
   );
@@ -253,17 +339,20 @@ function LookRow({ l, i, lite }: { l: (typeof LOOKS)[number]; i: number; lite: b
   const [shown, setShown] = useState<"orbit" | "guide">(l.id);
   const src = shown === l.p.template ? `/${l.p.slug}/` : `/${l.p.slug}/${shown}/`;
   return (
-    <Fade lite={lite} className={`grid items-center gap-10 md:grid-cols-2 md:gap-14 ${i % 2 ? "" : "md:[&>*:first-child]:order-2"}`}>
+    <Fade lite={lite} className={`grid items-center gap-12 md:grid-cols-2 md:gap-20 ${i % 2 ? "" : "md:[&>*:first-child]:order-2"}`}>
       <div>
-        <Heading kicker={`LOOK 0${i + 1}`}>{l.name}</Heading>
-        <p className="mt-5 max-w-[44ch] text-[17px] leading-relaxed text-mist">{l.line}</p>
+        <Heading kicker={`LOOK 0${i + 1}`}><Two a={l.name} /></Heading>
+        <p className="mt-6 max-w-[44ch] text-[17.5px] leading-relaxed max-md:mx-auto max-md:text-center text-white/70">{l.line}</p>
         <Checks items={LOOK_CHECKS[l.id]} />
-        <p className="mt-5 text-[14px] text-mist">Shown with {l.p.first} {l.p.last}'s page.</p>
-        <Button href={`/build/?look=${l.id}`}>Build with {l.name}</Button>
+        <p className="mt-6 text-[15px] text-white/65 max-md:text-center">Shown with {l.p.first} {l.p.last}'s page.</p>
+        <Button href={`/build/?look=${l.id}`}>Build mine with {l.name}</Button>
       </div>
       <div>
-        <Phone src={src} p={l.p} label={`${l.p.first} ${l.p.last}'s page in the ${shown === "orbit" ? "Orbit" : "Guide"} look`} className="mx-auto w-[74%] max-w-[320px]" />
-        <p className="mt-4 text-center text-[14px] text-mist">Same page in the other look:</p>
+        <div className="relative mx-auto w-[74%] max-w-[320px]">
+          <Depth />
+          <Phone src={src} p={l.p} label={`${l.p.first} ${l.p.last}'s page in the ${shown === "orbit" ? "Orbit" : "Guide"} look`} className="relative" />
+        </div>
+        <p className="mt-10 text-center text-[15px] text-white/65">Same page in the other look:</p>
         <Switch value={shown} onChange={setShown} label={`Show ${l.p.first}'s page in a look`} />
       </div>
     </Fade>
@@ -271,15 +360,239 @@ function LookRow({ l, i, lite }: { l: (typeof LOOKS)[number]; i: number; lite: b
 }
 function Looks({ lite }: { lite: boolean }) {
   return (
-    <section id="looks" className="relative scroll-mt-16 px-5 py-14 md:py-20">
+    <section id="looks" className="relative scroll-mt-16 px-5 py-16 md:py-20">
       <div className="mx-auto max-w-6xl">
-        <Fade lite={lite} className="max-w-[560px]">
-          <Heading big>Pick a look</Heading>
-          <p className="mt-5 text-[17px] leading-relaxed text-mist">Each one is a real page. Pick one, fill in your details, and switch looks any time without starting over.</p>
+        <Fade lite={lite} className="mx-auto max-w-[640px] text-center">
+          <Heading big center><Two a="Pick a" b="look" /></Heading>
+          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance] md:max-w-[700px]">Each one is a real page. Pick one, fill in your details, and switch looks any time without starting over.</p>
         </Fade>
-        <div className="mt-14 flex flex-col gap-20 md:gap-28">
+        <div className="mt-20 flex flex-col gap-28 md:mt-28 md:gap-40">
           {LOOKS.map((l, i) => <LookRow key={l.id} l={l} i={i} lite={lite} />)}
         </div>
+      </div>
+    </section>
+  );
+}
+
+// What an avatar page is, in plain words, before anything else. Shown with Shayne's real page.
+// Only says what the builder does today: you start from your photo. The moving cut-outs on Stephen's and
+// Shayne's pages were made for them by hand, so the note under the phone says so.
+// A click-through demo: the visitor taps through the same steps as the builder with a made-up
+// sample person, and the phone draws the real look as they go. Nothing is sent or charged, and
+// a photo they add stays on their phone. The last step hands the demo to the builder or the chat.
+const DEMO_LOOKS: { id: Draft["look"]; name: string; line: string }[] = [
+  { id: "orbit", name: "Orbit", line: "You in the middle, what you do around you" },
+  { id: "guide", name: "Guide", line: "Your free guide first, then what you sell" },
+  { id: "simple", name: "Simple", line: "Your photo, then a clean card for each link" },
+];
+const DEMO_ITEMS = [
+  { id: "d1", name: "Full detail", line: "Inside and out, in your driveway.", price: "$180", link: "", image: "" },
+  { id: "d2", name: "Interior refresh", line: "Seats, carpets and glass, done in two hours.", price: "$95", link: "", image: "" },
+  { id: "d3", name: "Ceramic coating", line: "A year of shine and easy washes.", price: "$650", link: "", image: "" },
+];
+const demoDraft = (look: Draft["look"]): Draft => ({
+  ...emptyDraft(look), first: "Jordan", last: "Reyes", business: "Reyes Mobile Detailing", town: "San Antonio, Texas",
+  tagline: "Mobile car detailing that comes to your driveway.", reach: { kind: "phone", value: "1 210 555 0147" },
+  items: DEMO_ITEMS, offerOn: look === "guide", offer: { title: "Free car care checklist", line: "Five things that keep your paint looking new.", link: "" },
+  socials: { Instagram: "reyesdetailing", TikTok: "reyesdetailing" }, colors: { ...PALETTES[look === "guide" ? 1 : look === "simple" ? 2 : 0] },
+});
+const DEMO_STEPS = ["Pick a look", "Your details", "Your offers", "Get it live"];
+const demoField = "mt-1 w-full rounded-[10px] bg-white/[.06] px-3.5 py-2.5 text-[16px] md:mt-1.5 md:py-3 text-white placeholder:text-white/35 shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)] outline-none focus:shadow-[inset_0_0_0_1.5px_#a5b4fc]";
+
+function Demo({ lite }: { lite: boolean }) {
+  const [step, setStep] = useState(0);
+  const [d, setD] = useState<Draft>(() => demoDraft("simple"));
+  const [on, setOn] = useState(false);
+  const [peek, setPeek] = useState("");
+  const box = useRef<HTMLElement>(null);
+  const file = useRef<HTMLInputElement>(null);
+  // The phone runs the real page, so it only starts once the demo is near the screen. While the demo is on
+  // screen, the page marks itself so the floating chat button steps aside on phones and covers no control.
+  useEffect(() => {
+    const el = box.current; if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect(); } }, { rootMargin: "400px 0px" });
+    const seen = new IntersectionObserver(([e]) => document.documentElement.toggleAttribute("data-demo", e.isIntersecting), { rootMargin: "-20% 0px" });
+    io.observe(el); seen.observe(el);
+    return () => { io.disconnect(); seen.disconnect(); document.documentElement.removeAttribute("data-demo"); };
+  }, []);
+  const up = (p: Partial<Draft>) => setD((x) => ({ ...x, ...p }));
+  const go = (i: number) => { setStep(i); setPeek(i === 2 ? (d.items[0]?.name ?? "") : ""); };
+  const pickLook = (look: Draft["look"]) => setD((x) => ({ ...x, look, offerOn: look === "guide", colors: { ...PALETTES[look === "guide" ? 1 : look === "simple" ? 2 : 0] } }));
+  const toggleItem = (id: string) => {
+    const has = d.items.some((i) => i.id === id);
+    const items = has ? d.items.filter((i) => i.id !== id) : DEMO_ITEMS.filter((i) => i.id === id || d.items.some((x) => x.id === i.id));
+    up({ items }); setPeek(has ? (items[0]?.name ?? "") : DEMO_ITEMS.find((i) => i.id === id)!.name);
+  };
+  // Carries the demo into the builder, unless they already started a page of their own there.
+  const keepGoing = () => { if (!loadDraft()?.first?.trim()) saveDraft({ ...d, username: "" }); location.href = `/build/?look=${d.look}`; };
+  const look = DEMO_LOOKS.find((l) => l.id === d.look)!;
+  const label = "block text-[13px] text-white/70 md:text-[15px]";
+  const photoInput = <input ref={file} type="file" accept="image/*" className="hidden" onChange={async (e) => { const f = e.target.files?.[0]; if (f) up({ photo: await shrinkImage(f, 640) }); e.target.value = ""; }} />;
+  const initials = d.photo ? <img src={d.photo} alt="" className="h-full w-full object-cover" /> : (d.first[0] ?? "") + (d.last[0] ?? "");
+  const nameFields = (
+    <>
+      <label className={label}>First name<input className={demoField} value={d.first} onFocus={() => setPeek("")} onChange={(e) => up({ first: e.target.value })} /></label>
+      <label className={label}>Last name<input className={demoField} value={d.last} onFocus={() => setPeek("")} onChange={(e) => up({ last: e.target.value })} /></label>
+    </>
+  );
+  const tagField = <label className={label}>One line about you<input className={demoField} value={d.tagline} onFocus={() => setPeek(d.tagline.slice(0, 24))} onChange={(e) => { up({ tagline: e.target.value }); setPeek(e.target.value.slice(0, 24)); }} /></label>;
+  const looks = (cls: string) => (
+    <div className={cls} role="radiogroup" aria-label="Looks">
+      {DEMO_LOOKS.map((l) => (
+        <button key={l.id} type="button" role="radio" aria-checked={d.look === l.id} onClick={() => pickLook(l.id)}
+          className={`rounded-[12px] text-left transition-shadow max-md:min-h-[52px] max-md:px-3.5 max-md:py-1.5 md:flex md:items-center md:justify-between md:gap-3 md:rounded-[14px] md:px-4 md:py-3.5 ${d.look === l.id ? "bg-white/[.08] shadow-[0_0_0_2px_#a5b4fc]" : "bg-white/[.03] text-white/85 shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)] hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,.3)]"}`}>
+          <span className="md:hidden"><span className="block text-[16px] font-semibold leading-5 text-white">{l.name}</span><span className="block text-[14px] font-normal leading-5 text-white/65">{l.line}</span></span>
+          <span className="max-md:hidden"><span className="block text-[18px] font-semibold text-white">{l.name}</span><span className="mt-0.5 block text-[15px] text-white/65">{l.line}</span></span>
+          <span aria-hidden="true" className={`h-5 w-5 shrink-0 rounded-full max-md:hidden ${d.look === l.id ? "bg-indigo-300 shadow-[inset_0_0_0_4px_#1b1840]" : "shadow-[inset_0_0_0_1.5px_rgba(255,255,255,.4)]"}`} />
+        </button>
+      ))}
+    </div>
+  );
+  const offers = (
+    <div className="flex flex-col gap-2 md:gap-3">
+      {DEMO_ITEMS.map((it) => {
+        const onIt = d.items.some((x) => x.id === it.id);
+        return (
+          <button key={it.id} type="button" role="switch" aria-checked={onIt} onClick={() => toggleItem(it.id)}
+            className={`flex min-h-[48px] items-center justify-between gap-3 rounded-[14px] px-4 py-2 text-left transition-shadow md:py-3.5 ${onIt ? "bg-white/[.07] shadow-[inset_0_0_0_1px_rgba(165,180,252,.5)]" : "bg-white/[.02] shadow-[inset_0_0_0_1px_rgba(255,255,255,.12)]"}`}>
+            <span><span className="block text-[16px] font-semibold md:text-[17px]">{it.name}{it.price && <span className="ml-2 font-normal text-white/60">{it.price}</span>}</span><span className="mt-0.5 block text-[15px] text-white/60 max-md:hidden">{it.line}</span></span>
+            <span aria-hidden="true" className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${onIt ? "bg-indigo-400" : "bg-white/15"}`}><span className={`absolute top-1 h-5 w-5 rounded-full bg-white transition-[left] ${onIt ? "left-6" : "left-1"}`} /></span>
+          </button>
+        );
+      })}
+    </div>
+  );
+  const finish = (
+    <div className="flex flex-col gap-2.5 md:gap-3">
+      <button type="button" onClick={keepGoing} className="l-btn l-btn-primary w-full">Keep going in the builder <Arrow /></button>
+      <a href="#chat" className="l-btn l-btn-glass w-full">Get mine built for me</a>
+      <p className="text-center text-[14px] text-white/55">Nothing is charged yet. Prices are coming soon.</p>
+    </div>
+  );
+  return (
+    <section ref={box} id="demo" className="relative scroll-mt-16 px-5 py-16 md:py-20">
+      <div className="mx-auto max-w-6xl">
+        <Fade lite={lite} className="mx-auto max-w-[720px] text-center">
+          <Heading big center><Two a="Try it before" b="you buy it" /></Heading>
+          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Tap through the four steps with a sample page and watch it come together on the phone. Nothing is sent or charged.</p>
+        </Fade>
+        <div className="mt-8 grid items-start gap-3.5 md:mt-16 md:grid-cols-[1.05fr_.95fr] md:gap-16">
+          {/* Phones: one compact card under the preview, sized so the two fit on one screen together. */}
+          <div className="l-card rounded-[22px] p-3.5 md:hidden">
+            <div className="flex items-center justify-between gap-2">
+              {step > 0 ? <button type="button" onClick={() => go(step - 1)} aria-label="Back"
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-white/75"><Arrow className="h-5 w-5 rotate-180" /></button> : <span className="w-11 shrink-0" />}
+              <p className="text-center text-[16px] font-semibold leading-tight" aria-live="polite"><span className="text-white/55">{step + 1} of 4 · </span>{DEMO_STEPS[step]}</p>
+              {step < 3 ? <button type="button" onClick={() => go(step + 1)} className="l-btn-primary inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-[15px] font-semibold text-white">Next <Arrow /></button> : <span className="w-11" />}
+            </div>
+            <div className="mt-2.5 grid grid-cols-4 gap-1.5" aria-hidden="true">
+              {DEMO_STEPS.map((t, i) => <span key={t} className={`h-1 rounded-full ${i <= step ? "bg-indigo-300" : "bg-white/12"}`} />)}
+            </div>
+            <div className="mt-3.5 h-[174px]">
+              {step === 0 && looks("flex flex-col gap-1.5")}
+              {step === 1 && (
+                <div className="flex flex-col gap-2.5">
+                  <div className="flex items-end gap-2.5">
+                    <button type="button" onClick={() => file.current?.click()} aria-label="Try it with your photo. It stays on your phone."
+                      className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/[.06] text-[14px] font-semibold text-white/75 ring-1 ring-white/20">
+                      <span className="grid h-full w-full place-items-center overflow-hidden rounded-full">{initials}</span>
+                      <span aria-hidden="true" className="absolute -bottom-0.5 -right-0.5 grid h-[18px] w-[18px] place-items-center rounded-full bg-indigo-400 text-[14px] font-bold leading-none text-white">+</span>
+                    </button>
+                    <div className="grid flex-1 grid-cols-2 gap-2.5">{nameFields}</div>
+                  </div>
+                  {tagField}
+                </div>
+              )}
+              {step === 2 && offers}
+              {step === 3 && finish}
+            </div>
+            {photoInput}
+          </div>
+          {/* Desktop: tabs, a roomier card, and the phone beside it. */}
+          <div className="l-card flex min-h-[664px] flex-col rounded-[28px] p-8 max-md:hidden">
+            <ol className="grid grid-cols-4 gap-2" aria-label="Demo steps">
+              {DEMO_STEPS.map((t, i) => (
+                <li key={t}>
+                  <button type="button" onClick={() => go(i)} aria-current={step === i ? "step" : undefined}
+                    className={`flex min-h-[44px] w-full flex-col items-center justify-center gap-1.5 rounded-[12px] px-1 py-2.5 text-center text-[14px] font-semibold leading-tight transition-colors ${step === i ? "bg-white/[.08] text-white" : "text-white/65 hover:text-white/85"}`}>
+                    <span className={`grid h-8 w-8 place-items-center rounded-full text-[15px] ${step >= i ? "l-btn-primary text-white" : "bg-white/[.06] text-white/60"}`}>{i + 1}</span>
+                    {t}
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-6 flex flex-1 flex-col border-t border-white/10 pt-6">
+              <h3 className="text-[22px] font-semibold leading-tight">{DEMO_STEPS[step]}</h3>
+              <div className="mt-5">
+                {step === 0 && looks("flex flex-col gap-3")}
+                {step === 1 && (
+                  <div className="flex flex-col gap-4">
+                    <div className="flex items-center gap-4">
+                      <span className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[.06] text-[20px] font-semibold text-white/70 ring-1 ring-white/15">{initials}</span>
+                      <div>
+                        <button type="button" onClick={() => file.current?.click()} className="min-h-[44px] text-left text-[16px] font-semibold text-indigo-200 hover:text-white">{d.photo ? "Change the photo" : "Try it with your photo"}</button>
+                        <p className="-mt-1.5 text-[14px] text-white/55">It stays on your phone.</p>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">{nameFields}</div>
+                    {tagField}
+                    <label className={label}>Business name<input className={demoField} value={d.business} onFocus={() => setPeek(d.business)} onChange={(e) => { up({ business: e.target.value }); setPeek(e.target.value); }} /></label>
+                  </div>
+                )}
+                {step === 2 && (<><p className="mb-3 text-[15px] text-white/65">Turn each one on or off and watch the page change.</p>{offers}</>)}
+                {step === 3 && (
+                  <>
+                    <p className="mb-5 text-[16px] leading-relaxed text-white/70">That's your page. Keep going with this one in the builder, or send us what you have and we build it for you.</p>
+                    {finish}
+                    <dl className="mt-7 grid grid-cols-3 gap-3 border-t border-white/10 pt-6 text-[15px]">
+                      <div><dt className="text-white/55">Look</dt><dd className="mt-1 font-semibold">{look.name}</dd></div>
+                      <div><dt className="text-white/55">Name</dt><dd className="mt-1 truncate font-semibold">{`${d.first} ${d.last}`.trim() || "Not set"}</dd></div>
+                      <div><dt className="text-white/55">Offers</dt><dd className="mt-1 font-semibold">{d.items.length} of {DEMO_ITEMS.length} on</dd></div>
+                    </dl>
+                  </>
+                )}
+              </div>
+            </div>
+            {step < 3 && (
+              <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-5">
+                <button type="button" onClick={() => go(Math.max(0, step - 1))} disabled={step === 0} className="min-h-[44px] px-2 text-[16px] font-semibold text-white/70 hover:text-white disabled:opacity-0">Back</button>
+                <button type="button" onClick={() => go(step + 1)} className="l-btn l-btn-primary">Next: {DEMO_STEPS[step + 1]} <Arrow /></button>
+              </div>
+            )}
+          </div>
+          <div className="max-md:order-first max-md:[mask-image:linear-gradient(#000_82%,transparent)] md:sticky md:top-24">
+            <div className="mx-auto w-[216px] md:w-[300px]">
+              {on ? <LivePhone d={d} peek={peek} screen="aspect-[390/560] max-md:[@media(max-height:719px)]:aspect-[390/470] md:aspect-[390/780]" /> : <div className="aspect-[390/580] w-full rounded-[44px] bg-white/[.04] md:aspect-[390/800]" />}
+            </div>
+            <p className="mx-auto mt-5 max-w-[34ch] text-center text-[15px] text-white/60 max-md:hidden">The real page, drawn live. Tap around inside it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Avatar({ lite }: { lite: boolean }) {
+  return (
+    <section id="avatar" className="relative scroll-mt-16 px-5 py-16 md:py-20">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-16">
+        <Fade lite={lite}>
+          <Heading big><Two a="What's an" b="avatar page?" stack /></Heading>
+          <p className="mt-6 max-w-[46ch] text-[17.5px] leading-relaxed max-md:mx-auto max-md:text-center text-white/70">It's the page that opens when someone taps the link in your bio. They meet you first: your photo in the middle, what you do around you, and one button to reach you.</p>
+          <Checks items={[
+            "Opens from the link in your Instagram, TikTok or Facebook bio",
+            "Puts you front and center the moment they tap",
+            "Lives on one short link that's yours to keep",
+          ]} />
+          <Button href="/build/">Build my page</Button>
+        </Fade>
+        <Fade lite={lite} className="relative">
+          <div className="relative mx-auto w-[74%] max-w-[320px] md:max-w-[290px]">
+            <Depth />
+            <Phone src="/shayne/" p={shayne} lite={lite} className="relative" label="Shayne McCarthy's avatar page on a phone" />
+          </div>
+          <p className="relative z-10 mx-auto mt-10 max-w-[38ch] text-center text-[15px] leading-relaxed text-white/65">Shayne's page, with a moving cut-out of him that we made. Want one of you? <a href="#chat" className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">Ask us</a>. Pages you build yourself start with your photo.</p>
+        </Fade>
       </div>
     </section>
   );
@@ -289,38 +602,39 @@ function Looks({ lite }: { lite: boolean }) {
 function Does({ lite }: { lite: boolean }) {
   const rows: [string, number][] = [["Message me on WhatsApp", 31], ["Free guide", 18], ["Shop", 12]];
   return (
-    <section id="what" className="relative scroll-mt-16 px-5 py-14 md:py-20">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2 md:gap-14">
+    <section id="what" className="relative scroll-mt-16 px-5 py-16 md:py-20">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-16">
         <Fade lite={lite}>
-          <Heading big>What it does for you</Heading>
-          <p className="mt-5 max-w-[44ch] text-[17px] leading-relaxed text-mist">One link that does what a plain list of buttons can't.</p>
+          <Heading big><Two a="Turn taps into" b="messages" stack /></Heading>
+          <p className="mt-6 max-w-[44ch] text-[17.5px] leading-relaxed max-md:mx-auto max-md:text-center text-white/70">When people don't know what to tap, they leave. Your page tells them who you are and what to do next, so more of those taps turn into messages, bookings and sales.</p>
           <Checks items={[
             "Shows who you are before anyone messages you",
-            "Puts your main button one tap away: WhatsApp, text, call or booking",
-            "Shows what you sell, with pictures and prices",
+            "Gets people to message, call or book you in one tap",
+            "Lets people see what you sell before they have to ask",
             "Collects interest with your free guide or offer",
             "Shows you who visited, where they came from and what they tapped",
           ]} />
-          <Button href="/build/">Start building</Button>
+          <Button href="/build/">Build my page</Button>
         </Fade>
-        <Fade lite={lite} className="mx-auto w-full max-w-[400px]">
-          <div className="glass rounded-[22px] p-5" role="img" aria-label="A sample of the stats you see for your page">
-            <p className="font-mono text-[11px] tracking-[0.2em] text-violet-300">SAMPLE · YOUR PAGE THIS WEEK</p>
-            <div className="mt-4 grid grid-cols-3">
+        <Fade lite={lite} className="relative mx-auto w-full max-w-[420px]">
+          <Depth />
+          <div className="l-card relative rounded-[28px] p-6 md:[transform:perspective(1400px)_rotateY(-7deg)_rotateX(3deg)]" role="img" aria-label="A sample of the stats you see for your page">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-indigo-200/70">SAMPLE · YOUR PAGE THIS WEEK</p>
+            <div className="mt-5 grid grid-cols-3">
               {[["Views", "214"], ["New visitors", "167"], ["Taps", "61"]].map(([k, v]) => (
-                <div key={k} className="border-l border-white/10 pl-3 first:border-l-0 first:pl-0"><p className="text-[12px] text-mist">{k}</p><p className="mt-1 text-[26px] font-semibold tabular-nums leading-none">{v}</p></div>
+                <div key={k} className="border-l border-white/10 pl-3 first:border-l-0 first:pl-0"><p className="text-[12px] text-white/55">{k}</p><p className="l-metal mt-1 text-[30px] font-bold tabular-nums leading-none tracking-tight">{v}</p></div>
               ))}
             </div>
-            <p className="mt-6 text-[13px] text-mist">Most tapped</p>
-            <ul className="mt-2 flex flex-col gap-3">
+            <p className="mt-7 text-[13px] text-white/55">Most tapped</p>
+            <ul className="mt-3 flex flex-col gap-3.5">
               {rows.map(([k, v]) => (
                 <li key={k}>
                   <div className="flex justify-between text-[14px]"><span>{k}</span><span className="tabular-nums">{v}</span></div>
-                  <div className="mt-1 h-[6px] rounded-full bg-white/[.06]"><div className="h-full rounded-full bg-sky-300" style={{ width: `${(v / 31) * 100}%` }} /></div>
+                  <div className="mt-1.5 h-[6px] rounded-full bg-white/[.06]"><div className="h-full rounded-full bg-gradient-to-r from-sky-300 to-violet-400 shadow-[0_0_12px_rgba(139,123,255,.7)]" style={{ width: `${(v / 31) * 100}%` }} /></div>
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-[13px] text-mist">Top source: <span className="text-white">Instagram</span> · Mostly <span className="text-white">phones</span></p>
+            <p className="mt-6 text-[13px] text-white/55">Top source: <span className="text-white">Instagram</span> · Mostly <span className="text-white">phones</span></p>
           </div>
         </Fade>
       </div>
@@ -335,6 +649,8 @@ const EXAMPLES: { src: string; p: BioPage; look: string; line: string }[] = [
   { src: "/stephen/guide/", p: stephen, look: "Guide", line: "The same details as his Orbit page, laid out as a guide." },
   { src: "/shayne/orbit/", p: shayne, look: "Orbit", line: "The same details as his Guide page, his machines circling him." },
 ];
+// Real examples: the pages we've built, fanned out on a lit horizon. The middle one plays; tap a side one to bring it forward.
+// They're pictures only, nothing taps away to. On a phone only the middle one shows, so they never overlap.
 function Examples({ lite }: { lite: boolean }) {
   const [i, setI] = useState(0);
   const [held, setHeld] = useState(false);
@@ -346,29 +662,44 @@ function Examples({ lite }: { lite: boolean }) {
     return () => clearTimeout(t);
   }, [lite, held, i]);
   const e = EXAMPLES[i];
+  const N = EXAMPLES.length;
+  const pick = (n: number) => { setI(n); setHeld(true); };
   return (
-    <section id="examples" className="relative scroll-mt-16 px-5 py-14 md:py-20">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2 md:gap-14">
-        <Fade lite={lite}>
-          <Heading big>Real examples</Heading>
-          <p className="mt-5 max-w-[44ch] text-[17px] leading-relaxed text-mist">These are real pages, shown the way people see them on a phone.</p>
-          <Checks items={["Two real people, two different businesses", "Each page shown in both looks", "Yours gets your photo, your links and your colors"]} />
-          <Button href="/build/">Start building</Button>
-        </Fade>
-        <Fade lite={lite}>
-          <div className="relative mx-auto w-[74%] max-w-[320px]">
-            <RotatingPhone items={EXAMPLES} i={i} onLoop={!lite && !held ? () => setI((k) => (k + 1) % EXAMPLES.length) : undefined} label={`${e.p.first} ${e.p.last}'s page in the ${e.look} look`} />
-          </div>
-          <p className="mt-5 text-center text-[16px] font-semibold" aria-live="polite">{e.p.first} {e.p.last} · {e.look}</p>
-          <p className="mx-auto mt-1 max-w-[36ch] text-center text-[14px] text-mist">{e.line}</p>
-          <div className="mt-4 flex justify-center gap-1" role="group" aria-label="Pick an example">
-            {EXAMPLES.map((x, n) => (
-              <button key={x.src} type="button" aria-label={`${x.p.first} ${x.p.last}, ${x.look}`} aria-pressed={n === i} onClick={() => { setI(n); setHeld(true); }}
-                className="grid h-10 w-10 place-items-center"><span className={`block h-2.5 rounded-full transition-all ${n === i ? "w-6 bg-sky-300" : "w-2.5 bg-white/30"}`} /></button>
-            ))}
-          </div>
-        </Fade>
+    <section id="examples" className="relative scroll-mt-16 px-5 py-16 md:py-20">
+      <Fade lite={lite} className="relative z-[2] mx-auto max-w-[720px] text-center">
+        <Heading big center><Two a="Real pages," b="real people" /></Heading>
+        <p className="mx-auto mt-6 max-w-[44ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance] md:max-w-[60ch]">These are real pages, shown the way people see them on a phone.</p>
+      </Fade>
+      <div className="relative mx-auto mt-16 max-w-6xl md:mt-24">
+        <div className="relative z-[1] mx-auto w-[70%] max-w-[300px]">
+          {EXAMPLES.map((x, n) => {
+            const rel = (n - i + N) % N;
+            const pos = rel === 0 ? "c" : rel === 1 ? "r" : rel === N - 1 ? "l" : "h";
+            const transform = { c: "translate3d(0,0,0) scale(1)", r: "translate3d(106%,7%,0) scale(.8) rotate(6deg)", l: "translate3d(-106%,7%,0) scale(.8) rotate(-6deg)", h: "translate3d(0,12%,0) scale(.6)" }[pos];
+            const label = `${x.p.first} ${x.p.last}'s page in the ${x.look} look`;
+            return (
+              <div key={x.src} aria-hidden={pos !== "c"} style={{ transform }}
+                className={`${n === 0 ? "relative" : "absolute inset-0"} transition-[transform,opacity,filter] duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${pos === "c" ? "z-20 opacity-100" : pos === "h" ? "pointer-events-none z-0 opacity-0" : "z-10 opacity-0 brightness-[.7] max-md:pointer-events-none md:opacity-70 md:hover:opacity-90"}`}>
+                {pos === "c"
+                  ? <Phone src={x.src} p={x.p} active onLoop={!lite && !held ? () => setI((k) => (k + 1) % N) : undefined} label={label} />
+                  : <button type="button" tabIndex={-1} onClick={() => pick(n)} className="block w-full cursor-pointer text-left"><Phone src={x.src} p={x.p} active={false} label={label} /></button>}
+              </div>
+            );
+          })}
+        </div>
       </div>
+      <Fade lite={lite} className="relative z-[2] mx-auto mt-14 max-w-[720px] text-center">
+        <p className="text-[17px] font-semibold" aria-live="polite">{e.p.first} {e.p.last} · {e.look}</p>
+        <p className="mx-auto mt-1 max-w-[44ch] text-[15px] text-white/65 [text-wrap:balance]">{e.line}</p>
+        <div className="mt-4 flex justify-center gap-1" role="group" aria-label="Pick an example">
+          {EXAMPLES.map((x, n) => (
+            <button key={x.src} type="button" aria-label={`${x.p.first} ${x.p.last}, ${x.look}`} aria-pressed={n === i} onClick={() => pick(n)}
+              className="grid h-10 w-10 place-items-center"><span className={`block h-2.5 rounded-full transition-all ${n === i ? "w-7 bg-gradient-to-r from-sky-300 to-violet-400" : "w-2.5 bg-white/30"}`} /></button>
+          ))}
+        </div>
+        <Chips items={["Two real people, two different businesses", "See which look fits you best", "Yours gets your photo, links and colors"]} />
+        <Button href="/build/" center>Build my page</Button>
+      </Fade>
     </section>
   );
 }
@@ -393,38 +724,79 @@ function Address({ lite }: { lite: boolean }) {
 }
 
 const STEPS: { t: string; b: string; list?: string[]; addr?: boolean }[] = [
-  { t: "Pick a look", b: "Orbit or Guide, the two above. More looks are on the way, and you can switch any time." },
+  { t: "Pick a look", b: "Orbit or Guide, the two above, or Simple for a lighter page." },
   { t: "Fill it in", b: "Everything on one screen, and your phone preview changes as you type:", list: ["Your photo, name and one line about you", "Your main button: WhatsApp, text, Instagram, booking or email", "What you offer, with prices and pictures", "Your socials and your colors"] },
-  { t: "Pay and publish", b: "Pick your username, check out, and your page goes live." },
+  { t: "Send it in", b: "Pick your username and send your page in. Checkout isn't switched on yet, so nothing is charged. Your details come to us, and your page stays saved on your phone." },
   { t: "Put it in your bio", b: "Paste your link into Instagram, TikTok and Facebook. Change anything later from the same screen.", addr: true },
 ];
 
 // Four short steps, one button, and one picture: the same page shown in the other look.
 function How({ lite }: { lite: boolean }) {
   return (
-    <section id="how" className="relative px-5 py-14 md:py-20">
-      <div className="mx-auto grid max-w-6xl items-start gap-12 md:grid-cols-[1.1fr_.9fr] md:gap-14">
+    <section id="how" className="relative px-5 py-16 md:py-20">
+      <div className="mx-auto grid max-w-6xl items-start gap-14 md:grid-cols-[1.1fr_.9fr] md:gap-20">
         <Fade lite={lite}>
-          <Heading big>How it works</Heading>
-          <ol className="mt-8 flex flex-col gap-7">
+          <Heading big><Two a="Yours in" b="four steps" /></Heading>
+          <ol className="mt-10 flex flex-col gap-9">
             {STEPS.map((s, i) => (
-              <li key={s.t} className="grid grid-cols-[36px_1fr] gap-4">
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-sky-300 font-display text-[19px] font-black text-[#04060c]">{i + 1}</span>
-                <div className="min-w-0 pt-1">
-                  <h3 className="text-[20px] font-semibold leading-tight">{s.t}</h3>
-                  <p className="mt-1.5 max-w-[50ch] text-[15.5px] leading-relaxed text-mist">{s.b}</p>
-                  {s.list && <div className="-mt-2"><Checks items={s.list} /></div>}
+              <li key={s.t} className="grid grid-cols-[44px_1fr] gap-4">
+                <span className="l-btn-glass grid h-11 w-11 place-items-center rounded-full text-[18px] font-bold"><span className="l-accent">{i + 1}</span></span>
+                <div className="min-w-0 pt-1.5">
+                  <h3 className="text-[21px] font-semibold leading-tight tracking-tight">{s.t}</h3>
+                  <p className="mt-2 max-w-[50ch] text-[16px] leading-relaxed text-white/65">{s.b}</p>
+                  {s.list && <div className="-mt-1 [&_ul]:!mx-0"><Checks items={s.list} /></div>}
                   {s.addr && <div className="mt-4 min-w-0 max-w-full"><Address lite={lite} /></div>}
                 </div>
               </li>
             ))}
           </ol>
-          <div className="pl-0 sm:pl-[52px]"><Button href="/build/">Start building</Button></div>
+          <Button href="/build/">Build my page</Button>
         </Fade>
         <Fade lite={lite} className="md:sticky md:top-24">
-          <Phone src="/stephen/guide/" p={stephen} lite={lite} className="mx-auto w-[74%] max-w-[320px]" />
-          <p className="mt-4 text-center text-[14px] text-mist">Stephen's page again, switched to Guide.</p>
+          <div className="relative mx-auto w-[74%] max-w-[320px]">
+            <Depth />
+            <Phone src="/stephen/guide/" p={stephen} lite={lite} className="relative" />
+          </div>
+          <p className="relative z-10 mt-10 text-center text-[15px] text-white/65">Stephen's page in the Guide look.</p>
         </Fade>
+      </div>
+    </section>
+  );
+}
+
+// Three ways to get a page: build an avatar page yourself, have Helping Hands Systems build it, or make a simple page.
+// Prices aren't set yet, so each card says so and nothing here takes payment. The "have us build it"
+// button opens the chat helper, which takes their name and how to reach them.
+const WAYS: { id: string; name: string; line: string; lead?: string; items: string[]; href: string; cta: string }[] = [
+  { id: "diy", name: "Build it yourself", line: "Use the builder on your own time, at your own pace.",
+    items: ["You choose every word and picture", "Watch your page change as you type", "Change it whenever you like"], href: "/build/", cta: "Build my page" },
+  { id: "dfy", name: "We build it for you", line: "Send us what you have, and we build your page and send you the link.", lead: "You can send it any of these ways.",
+    items: ["A shared Google Drive folder with your photos and links", "A short form with your details", "Your social media links, and we work from those"], href: "#chat", cta: "Get mine built for me" },
+  { id: "simple", name: "A simple page", line: "A lighter page you make in the builder: your photo, then a clean card for each link.",
+    items: ["Your name set big over your photo", "Each link on a clean card with a short line", "Quick to make, quick to load"], href: "/build/?look=simple", cta: "Start my simple page" },
+];
+function Ways({ lite }: { lite: boolean }) {
+  return (
+    <section id="ways" className="relative scroll-mt-16 px-5 py-16 md:py-20">
+      <div className="mx-auto max-w-6xl">
+        <Fade lite={lite} className="mx-auto max-w-[680px] text-center">
+          <Heading big center><Two a="Pick how you" b="get yours" /></Heading>
+          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Want it your way? Build it in minutes. Short on time? We build it for you.</p>
+        </Fade>
+        <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2 lg:grid-cols-3 md:[&>*:last-child]:col-span-2 lg:[&>*:last-child]:col-span-1">
+          {WAYS.map((w) => (
+            <Fade key={w.id} lite={lite} className="l-card flex flex-col rounded-[28px] p-6 md:p-8">
+              <h3 className="l-h text-[30px] leading-tight [text-wrap:balance]"><span className="l-metal">{w.name}</span></h3>
+              <p className="mt-4 text-[16.5px] leading-relaxed text-white/70">{w.line}</p>
+              {w.lead && <p className="mt-5 text-[16.5px] leading-relaxed text-white/70">{w.lead}</p>}
+              <div className={`[&_ul]:!mx-0 [&_ul]:!w-auto ${w.lead ? "[&_ul]:!mt-4" : ""}`}><Checks items={w.items} /></div>
+              <div className="mt-auto pt-7">
+                <p className="border-t border-white/10 pt-5 text-[15px] text-white/65">Price: <span className="text-white">coming soon</span></p>
+                <a href={w.href} className="l-btn l-btn-primary mt-6 w-full">{w.cta} <Arrow /></a>
+              </div>
+            </Fade>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -432,20 +804,20 @@ function How({ lite }: { lite: boolean }) {
 
 function Start({ lite }: { lite: boolean }) {
   return (
-    <section id="start" className="relative scroll-mt-16 px-5 py-14 md:py-20">
-      <Fade lite={lite} className="mx-auto max-w-[640px]">
-        <Heading big>Start yours</Heading>
-        <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-mist">Pick a look and start filling it in.</p>
-        <Checks items={["It saves on your phone as you go", "Nothing is charged until you publish", "Switch looks any time"]} />
-        <div className="mt-8 grid grid-cols-2 gap-3">
+    <section id="start" className="relative scroll-mt-16 overflow-hidden px-5 pb-28 pt-16 md:pb-40 md:pt-20">
+      <Fade lite={lite} className="relative z-[1] mx-auto max-w-[760px] text-center">
+        <Heading big center><Two a="Get your page" b="started today" /></Heading>
+        <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Every day your link stays as it is, people who would have messaged you leave. Pick a look, add your photo and links, and see your page before you send it in.</p>
+        <Chips items={["It saves on your phone as you go", "Nothing is charged yet", "Ready in minutes"]} />
+        <div className="mx-auto mt-12 grid max-w-[560px] grid-cols-2 gap-4">
           {LOOKS.map((l) => (
-            <a key={l.id} href={`/build/?look=${l.id}`} className="group overflow-hidden rounded-[14px] shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)] hover:shadow-[0_0_0_2px_#38bdf8]">
-              <img src={SHOTS[`/${l.p.slug}/`]} alt="" loading="lazy" className={`aspect-[4/3] w-full object-cover object-top ${lite ? "" : "transition-transform duration-300 group-hover:scale-[1.03]"}`} />
-              <span className="flex items-center justify-between gap-2 px-3 py-3"><span className="text-[18px] font-semibold">{l.name}</span><Arrow /></span>
+            <a key={l.id} href={`/build/?look=${l.id}`} className="l-card group overflow-hidden rounded-[22px] text-left transition-[border-color,box-shadow] hover:border-indigo-300/50 hover:shadow-[0_0_0_1px_rgba(165,180,252,.5),0_30px_80px_-30px_rgba(110,80,255,.8)]">
+              <img src={SHOTS[`/${l.p.slug}/`]} alt="" loading="lazy" className={`aspect-[4/3] w-full object-cover object-top ${lite ? "" : "transition-transform duration-500 group-hover:scale-[1.04]"}`} />
+              <span className="flex items-center justify-between gap-2 px-4 py-3.5"><span className="text-[18px] font-semibold tracking-tight">{l.name}</span><Arrow /></span>
             </a>
           ))}
         </div>
-        <Button href="/build/">Start building</Button>
+        <Button href="/build/" center>Build my page</Button>
       </Fade>
     </section>
   );
@@ -454,22 +826,26 @@ function Start({ lite }: { lite: boolean }) {
 export default function Landing() {
   const lite = useLite();
   return (
-    <div className="t-orbit relative min-h-screen overflow-x-clip text-white">
+    <div className="t-orbit relative min-h-screen overflow-x-clip text-white [&_li]:[text-wrap:pretty] [&_p]:[text-wrap:pretty]">
       <Stars lite={lite} />
+      <div aria-hidden="true" className="l-nebula" />
       <div className="relative z-[1]">
         <Header />
         <main>
           <Hero lite={lite} />
+          <Avatar lite={lite} />
+          <Demo lite={lite} />
           <Does lite={lite} />
           <Examples lite={lite} />
           <Looks lite={lite} />
           <How lite={lite} />
+          <Ways lite={lite} />
           <Start lite={lite} />
         </main>
-        <footer className="border-t border-white/10 px-5 py-10 text-[14px] text-mist">
+        <footer className="border-t border-white/[.08] px-5 pb-28 pt-10 text-[14px] text-white/55 md:pb-10">
           <div className="mx-auto flex max-w-6xl flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <span className="flex items-center gap-2.5"><img src="/media/stephen/logo.webp" alt="" width={26} height={26} className="h-6 w-6" />Helping Hands Systems · Victoria, Texas</span>
-            <span className="text-white/80">Helping Hands Systems, <span className="text-sky-300">powered by RivRyn</span></span>
+            <span className="text-white/80">Helping Hands Systems, <span className="l-accent">powered by RivRyn</span></span>
           </div>
         </footer>
       </div>
