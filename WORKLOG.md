@@ -9,6 +9,14 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 
 
 
+## Dec 26, 12:32 PM: Last name no longer hidden behind the photo circle (preview, PR 1)
+- Ask (via the main chat, found while recording the build-along video): in the demo's Orbit look the initials circle covered most of "REYES"; fix so the name reads in every look, with or without a photo.
+- Change: Orbit and Guide now start the photo/initials circle just below the name when the person has no cut-out. Pages with a cut-out (Stephen's, Shayne's) keep the person standing in front of the name as designed. Nothing else changed.
+- How: src/templates/Orbit.tsx and src/templates/Guide.tsx (stage top margin depends on cut-out or not).
+- Checks: separate reviewer A- at 390, 430 and desktop; name reads in full in Orbit, Guide and Simple; Stephen's pages unchanged.
+- Credits: none.
+- Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/#demo
+
 ## Dec 26, 11:26 AM: Click-through demo, polish to A- (preview, PR 1)
 - Ask: same as below ("full click through demo for the avatar page").
 - Change: phones now show a whole phone preview above one compact step card (Back arrow, "2 of 4", Next, progress bar) so both fit one screen; looks are rows with a line each; Simple is the first look shown; the floating chat button hides on phones while the demo is on screen; the preview glides to what changed (offers) and the live phone got a black status strip and a soft bottom edge so nothing sits half under the camera or the rounded corners (also improves the builder's phone). Desktop: steps renamed "Your details" / "Your offers", steady card height, recap (look, name, offers) on the last step. Sample: Ceramic coating $650, "in your driveway".
