@@ -509,7 +509,7 @@ function Demo({ lite }: { lite: boolean }) {
             {photoInput}
           </div>
           {/* Desktop: tabs, a roomier card, and the phone beside it. */}
-          <div className="l-card flex min-h-[664px] flex-col rounded-[28px] p-8 max-md:hidden">
+          <div className="l-card flex min-h-[620px] flex-col rounded-[28px] p-8 max-md:hidden">
             <ol className="grid grid-cols-4 gap-2" aria-label="Demo steps">
               {DEMO_STEPS.map((t, i) => (
                 <li key={t}>
@@ -560,7 +560,7 @@ function Demo({ lite }: { lite: boolean }) {
               </div>
             )}
           </div>
-          <div className="max-md:order-first max-md:[mask-image:linear-gradient(#000_82%,transparent)] md:sticky md:top-24">
+          <div className="max-md:order-first md:sticky md:top-24">
             <div className="mx-auto w-[216px] md:w-[300px]">
               {on ? <LivePhone d={d} peek={peek} screen="aspect-[390/560] max-md:[@media(max-height:719px)]:aspect-[390/470] md:aspect-[390/780]" /> : <div className="aspect-[390/580] w-full rounded-[44px] bg-white/[.04] md:aspect-[390/800]" />}
             </div>
