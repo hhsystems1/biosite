@@ -430,7 +430,7 @@ function Demo({ lite }: { lite: boolean }) {
           <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Tap through the four steps with a sample page and watch it come together on the phone. Nothing is sent or charged.</p>
         </Fade>
         <div className="mt-10 grid items-start gap-8 md:mt-16 md:grid-cols-[1.05fr_.95fr] md:gap-16">
-          <div className="l-card rounded-[28px] p-5 md:p-8">
+          <div className="l-card rounded-[28px] p-4 md:p-8">
             <ol className="grid grid-cols-4 gap-2" aria-label="Demo steps">
               {DEMO_STEPS.map((t, i) => (
                 <li key={t}>
@@ -442,7 +442,7 @@ function Demo({ lite }: { lite: boolean }) {
                 </li>
               ))}
             </ol>
-            <div className="mt-6 min-h-[340px] border-t border-white/10 pt-6">
+            <div className="mt-4 border-t border-white/10 pt-5 md:mt-6 md:min-h-[340px] md:pt-6">
               <h3 className="text-[22px] font-semibold leading-tight">{DEMO_STEPS[step]}</h3>
               {step === 0 && (
                 <div className="mt-5 flex flex-col gap-3" role="radiogroup" aria-label="Looks">
@@ -506,9 +506,12 @@ function Demo({ lite }: { lite: boolean }) {
               </div>
             )}
           </div>
-          <div className="max-md:order-first max-md:mx-auto max-md:w-[244px] md:sticky md:top-24">
-            {on ? <LivePhone d={d} peek={peek} /> : <div className="mx-auto aspect-[390/780] w-full max-w-[340px] rounded-[44px] bg-white/[.04]" />}
-            <p className="mx-auto mt-5 max-w-[34ch] text-center text-[15px] text-white/60">The real page, drawn live. Tap around inside it.</p>
+          {/* On a phone the preview stays pinned under the top bar while the steps scroll beneath it, so every tap shows. */}
+          <div className="max-md:sticky max-md:top-[64px] max-md:z-20 max-md:order-first max-md:-mx-5 max-md:bg-[linear-gradient(#05061a_88%,rgba(5,6,26,0))] max-md:px-5 max-md:pb-6 max-md:pt-3 md:sticky md:top-24">
+            <div className="mx-auto max-md:w-[178px]">
+              {on ? <LivePhone d={d} peek={peek} /> : <div className="mx-auto aspect-[390/800] w-full max-w-[340px] rounded-[44px] bg-white/[.04]" />}
+            </div>
+            <p className="mx-auto mt-5 max-w-[34ch] text-center text-[15px] text-white/60 max-md:hidden">The real page, drawn live. Tap around inside it.</p>
           </div>
         </div>
       </div>
