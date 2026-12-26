@@ -386,9 +386,9 @@ const DEMO_LOOKS: { id: Draft["look"]; name: string; line: string }[] = [
   { id: "simple", name: "Simple", line: "Your photo, then a clean card for each link" },
 ];
 const DEMO_ITEMS = [
-  { id: "d1", name: "Full detail", line: "Inside and out, at your driveway.", price: "$180", link: "", image: "" },
+  { id: "d1", name: "Full detail", line: "Inside and out, in your driveway.", price: "$180", link: "", image: "" },
   { id: "d2", name: "Interior refresh", line: "Seats, carpets and glass, done in two hours.", price: "$95", link: "", image: "" },
-  { id: "d3", name: "Ceramic coating", line: "A year of shine and easy washes.", price: "", link: "", image: "" },
+  { id: "d3", name: "Ceramic coating", line: "A year of shine and easy washes.", price: "$650", link: "", image: "" },
 ];
 const demoDraft = (look: Draft["look"]): Draft => ({
   ...emptyDraft(look), first: "Jordan", last: "Reyes", business: "Reyes Mobile Detailing", town: "San Antonio, Texas",

@@ -100,7 +100,7 @@ export function LivePhone({ d, peek, screen = "aspect-[390/780]" }: { d: Draft; 
         const el = [...w.document.querySelectorAll("h1,h2,h3,h4,p,span,strong,a")].filter((n) => n.textContent?.includes(peek))
           .sort((a, b) => (a.textContent?.length ?? 0) - (b.textContent?.length ?? 0))[0];
         if (!el) return;
-        top = w.scrollY + el.getBoundingClientRect().top - 230;
+        top = w.scrollY + el.getBoundingClientRect().top - 300;
       }
       w.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
     }, 450);
