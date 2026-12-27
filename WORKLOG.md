@@ -9,6 +9,13 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 
 
 
+## Dec 27, 11:25 AM Central: sample pictures started, stopped by Higgsfield's daily limit
+- Ask (Stephen): "Go with 70" (free Soul pictures, 2 walk-in clips at 35 credits each).
+- Made with free Soul generations (0 credits): full-body photos of all four sample people (Jasmine, Lena, Marcus, Tasha) and one med spa treatment picture. Higgsfield jobs 51cae4f2, fd22f69b, 30aa10b4, 13de70f3, fe3e7469. Contact sheet: https://d2ol7oe51mr4n9.cloudfront.net/user_32HmnlrLmAdtc9VabobL9Kk51Ae/2b44e079-eba1-4b0a-88fc-ad8ea293b82e.jpg
+- Stopped: after those five, Higgsfield refused every further picture and both clips with "You've reached the daily generation limit for your grace period." Soul Location (house pictures) also isn't free from this connection. Nothing charged: balance still 173.39 credits.
+- Left: 18 item pictures, 2 walk-in clips (quoted 35 credits each, end frame = the photo), cut-outs, swap the landing to the samples, recordings, grade.
+- Credits: 0.
+
 ## Dec 27, 9:10 AM Central: voice agent add-on, sample people set up
 - Ask (Stephen): "There will also be the voice agent part so usage is going to be separate. We're need to package these and have legit examples on the site. Not these fake Turdy and Shayne and me."
 - Change: pricing now has a Voice agent add-on card under Standard and Signature: $497 setup (my proposal, his to confirm), plus talk time billed by the minute apart from the monthly (no rate shown, his to set). Signature line no longer names Stephen or Shayne. Chat price answer mentions the add-on. Four made-up sample people written in src/people/samples.ts (realtor Jasmine Ortega, Guide, moving; med spa Lena Park, Orbit, moving; barber Marcus Bell, Simple, still; fitness coach Tasha Monroe, Guide, still), each marked as a sample page. Not shown on the landing yet: the swap waits for their pictures, so the old examples stay until then.
