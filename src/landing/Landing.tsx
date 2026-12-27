@@ -464,7 +464,7 @@ function Demo({ lite }: { lite: boolean }) {
     <div className="flex flex-col gap-2.5 md:gap-3">
       <a href="#chat" className="l-btn l-btn-primary w-full">Get mine built <Arrow /></a>
       <a href="#ways" className="l-btn l-btn-glass w-full">See what we build</a>
-      <p className="text-center text-[14px] text-white/55">Nothing is charged yet. Prices are coming soon.</p>
+      <p className="text-center text-[14px] text-white/55">Standard is $497 setup + $29/mo. Signature, with a moving cut-out of you, is $1,497 + $49/mo.</p>
     </div>
   );
   return (
@@ -724,7 +724,7 @@ function Address({ lite }: { lite: boolean }) {
 const STEPS: { t: string; b: string; list?: string[]; addr?: boolean }[] = [
   { t: "Pick a look", b: "Orbit or Guide, the two above, or Simple for a lighter page." },
   { t: "Send us what you have", b: "Your photo, name and one line about you, your main button (WhatsApp, text, Instagram, booking or email), what you offer with prices and pictures, and your socials and colors. Send it whichever way is easiest:", list: ["A shared Google Drive folder with your photos and links", "A short form with your details", "Your social media links, and we work from those"] },
-  { t: "We build it and send you a preview", b: "We build your page, check it on real phones, and send you a link to see it before it goes live. Tell us what to change. Nothing is charged yet." },
+  { t: "We build it and send you a preview", b: "We build your page, check it on real phones, and send you a link to see it before it goes live. Tell us what to change." },
   { t: "Put it in your bio", b: "Paste your link into Instagram, TikTok and Facebook. Want something changed later? Tell us and we update it.", addr: true },
 ];
 
@@ -762,16 +762,14 @@ function How({ lite }: { lite: boolean }) {
   );
 }
 
-// What we build: three done-for-you pages, from a simple page to one with a moving cut-out like Stephen's and Shayne's.
-// Prices aren't set yet, so each card says so and nothing here takes payment. Every button opens the chat helper,
-// which takes their name and how to reach them. (The self-serve builder isn't offered until it can match this finish.)
-const WAYS: { id: string; name: string; line: string; lead?: string; items: string[]; href: string; cta: string }[] = [
-  { id: "simple", name: "A simple page", line: "Your photo, then a clean card for each link. We build it from what you send.",
-    items: ["Your name set big over your photo", "Each link on a clean card with a short line", "Quick to load, easy to read"], href: "#chat", cta: "Get my simple page" },
-  { id: "dfy", name: "An avatar page", line: "Orbit or Guide, with your photo in the middle and what you do around you.", lead: "Send us what you have any of these ways.",
-    items: ["A shared Google Drive folder with your photos and links", "A short form with your details", "Your social media links, and we work from those"], href: "#chat", cta: "Get mine built" },
-  { id: "pro", name: "With your moving cut-out", line: "Like Stephen's and Shayne's pages: a moving cut-out of you, made from your photos.",
-    items: ["You, moving on your own page", "Built and checked by hand", "The same finish as the real pages above"], href: "#chat", cta: "Get the full version" },
+// What we build: two done-for-you tiers, priced by Stephen on Dec 26. Nothing here takes payment: every
+// button opens the chat helper, which takes their name and how to reach them. (The self-serve builder
+// isn't offered until it can match this finish.)
+const WAYS: { id: string; name: string; price: string; monthly: string; line: string; items: string[]; cta: string }[] = [
+  { id: "standard", name: "Standard", price: "$497", monthly: "+ $29/mo", line: "One of the three looks, built for you from what you send.",
+    items: ["Your photo cut out and placed on the page", "Your links, offers and socials set up", "The words on your page written for you", "Hosting and small edits included"], cta: "Get Standard" },
+  { id: "signature", name: "Signature", price: "$1,497", monthly: "+ $49/mo", line: "A moving avatar of you, like Stephen's and Shayne's pages.",
+    items: ["A custom moving cut-out of you", "A chat helper on your page that answers questions", "Everything in Standard", "Hosting and small edits included"], cta: "Get Signature" },
 ];
 function Ways({ lite }: { lite: boolean }) {
   return (
@@ -779,22 +777,22 @@ function Ways({ lite }: { lite: boolean }) {
       <div className="mx-auto max-w-6xl">
         <Fade lite={lite} className="mx-auto max-w-[680px] text-center">
           <Heading big center><Two a="Pick what we" b="build for you" /></Heading>
-          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Tell us what you want, and we build it, check it on real phones and send you a preview first.</p>
+          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Both are built by us, checked on real phones and sent to you as a preview before they go live.</p>
         </Fade>
-        <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2 lg:grid-cols-3 md:[&>*:last-child]:col-span-2 lg:[&>*:last-child]:col-span-1">
+        <div className="mx-auto mt-12 grid max-w-[920px] gap-6 md:mt-16 md:grid-cols-2">
           {WAYS.map((w) => (
-            <Fade key={w.id} lite={lite} className="l-card flex flex-col rounded-[28px] p-6 md:p-8">
-              <h3 className="l-h text-[30px] leading-tight [text-wrap:balance]"><span className="l-metal">{w.name}</span></h3>
-              <p className="mt-4 text-[16.5px] leading-relaxed text-white/70">{w.line}</p>
-              {w.lead && <p className="mt-5 text-[16.5px] leading-relaxed text-white/70">{w.lead}</p>}
-              <div className={`[&_ul]:!mx-0 [&_ul]:!w-auto ${w.lead ? "[&_ul]:!mt-4" : ""}`}><Checks items={w.items} /></div>
-              <div className="mt-auto pt-7">
-                <p className="border-t border-white/10 pt-5 text-[15px] text-white/65">Price: <span className="text-white">coming soon</span></p>
-                <a href={w.href} className="l-btn l-btn-primary mt-6 w-full">{w.cta} <Arrow /></a>
+            <Fade key={w.id} lite={lite} className={`l-card flex flex-col rounded-[28px] p-6 md:p-8 ${w.id === "signature" ? "shadow-[0_0_0_1px_rgba(165,180,252,.45),0_30px_80px_-30px_rgba(110,80,255,.7)]" : ""}`}>
+              <h3 className="l-h text-[30px] leading-tight"><span className="l-metal">{w.name}</span></h3>
+              <p className="mt-3 flex flex-wrap items-baseline gap-x-2"><span className="l-accent text-[40px] font-bold leading-none tracking-tight tabular-nums">{w.price}</span><span className="text-[16px] text-white/70">setup {w.monthly}</span></p>
+              <p className="mt-5 text-[16.5px] leading-relaxed text-white/70">{w.line}</p>
+              <div className="[&_ul]:!mx-0 [&_ul]:!w-auto"><Checks items={w.items} /></div>
+              <div className="mt-auto pt-8">
+                <a href="#chat" className="l-btn l-btn-primary w-full">{w.cta} <Arrow /></a>
               </div>
             </Fade>
           ))}
         </div>
+        <p className="mx-auto mt-8 max-w-[52ch] text-center text-[15px] text-white/60">Tap either one to tell us about you. We reply with next steps before anything is charged.</p>
       </div>
     </section>
   );
@@ -806,7 +804,7 @@ function Start({ lite }: { lite: boolean }) {
       <Fade lite={lite} className="relative z-[1] mx-auto max-w-[760px] text-center">
         <Heading big center><Two a="Get your page" b="started today" /></Heading>
         <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Every day your link stays as it is, people who would have messaged you leave. Pick a look, send us your photos and links, and we build your page and send you a preview.</p>
-        <Chips items={["Built by us, checked on real phones", "You see it before it goes live", "Nothing is charged yet"]} />
+        <Chips items={["Built by us, checked on real phones", "You see it before it goes live", "From $497 setup + $29/mo"]} />
         <div className="mx-auto mt-12 grid max-w-[560px] grid-cols-2 gap-4">
           {LOOKS.map((l) => (
             <a key={l.id} href="#chat" className="l-card group overflow-hidden rounded-[22px] text-left transition-[border-color,box-shadow] hover:border-indigo-300/50 hover:shadow-[0_0_0_1px_rgba(165,180,252,.5),0_30px_80px_-30px_rgba(110,80,255,.8)]">
