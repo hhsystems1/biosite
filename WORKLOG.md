@@ -9,6 +9,14 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 
 
 
+## Dec 26, 7:07 PM: Avatar landing sold done-for-you, with Stephen's prices (preview, PR 1)
+- Ask (Stephen, Dec 26 via the main chat): market the avatar page at the hand-made quality now and hold the self-serve builder until it can deliver that ("We need to get some money going"); prices: "Use these" for Standard $497 setup + $29/mo and Signature $1,497 setup + $49/mo.
+- Change: every main button is now "Get mine built" (or "Get Standard", "Get Signature", "Get mine in Orbit/Guide") and opens the chat, which starts with the pick and asks for name and email or phone. How it works = pick a look, send us what you have, we build it and send a preview, put it in your bio. Pricing section "Pick what we build for you" with the two tiers (Signature highlighted). Demo ends at "We build it" / "Get mine built". Chat answers rewritten (no builder, prices added). /build/ now sends visitors to the pricing (team can still open /build/?team); stats page no longer links to it. Removed the location from the landing's profile mock and footer. Self-serve wording removed everywhere; other content kept.
+- How: src/landing/Landing.tsx, src/chat/scripts.ts, src/chat/ChatWidget.tsx (data-chat prefill, chips hide while asking), src/App.tsx (BuildHold), src/stats/Stats.tsx.
+- Checks: separate reviewer B/B/B+ -> B+/B+/B+ -> A- at 390 and 430, A- desktop.
+- Credits: none. No checkout switched on.
+- Link: https://deploy-preview-1--hhs-linkinbio.netlify.app/#ways
+
 ## Dec 26, 12:32 PM: Last name no longer hidden behind the photo circle (preview, PR 1)
 - Ask (via the main chat, found while recording the build-along video): in the demo's Orbit look the initials circle covered most of "REYES"; fix so the name reads in every look, with or without a photo.
 - Change: Orbit and Guide now start the photo/initials circle just below the name when the person has no cut-out. Pages with a cut-out (Stephen's, Shayne's) keep the person standing in front of the name as designed. Nothing else changed.

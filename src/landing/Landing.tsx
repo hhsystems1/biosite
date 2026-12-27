@@ -364,7 +364,7 @@ function Looks({ lite }: { lite: boolean }) {
       <div className="mx-auto max-w-6xl">
         <Fade lite={lite} className="mx-auto max-w-[640px] text-center">
           <Heading big center><Two a="Pick a" b="look" /></Heading>
-          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance] md:max-w-[700px]">Each one is a real page we built. Pick the one you like, and we build yours in that look.</p>
+          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Each one is a real page we built. Pick the one you like, and we build yours in that look.</p>
         </Fade>
         <div className="mt-20 flex flex-col gap-28 md:mt-28 md:gap-40">
           {LOOKS.map((l, i) => <LookRow key={l.id} l={l} i={i} lite={lite} />)}
