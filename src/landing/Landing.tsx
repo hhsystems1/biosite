@@ -27,7 +27,7 @@ const LOOKS: { id: "orbit" | "guide"; name: string; p: BioPage; other: string; l
 // Top bar: brand on the left and a menu button, nothing else (SITE-STANDARDS, Dec 22). The bar is fully solid.
 const MENU = [
   { href: "#avatar", label: "What it is" }, { href: "#demo", label: "Try the demo" }, { href: "#what", label: "What it does" }, { href: "#examples", label: "Real examples" },
-  { href: "#looks", label: "Looks" }, { href: "#how", label: "How it works" }, { href: "#ways", label: "What we build" },
+  { href: "#looks", label: "Looks" }, { href: "#how", label: "How it works" }, { href: "#ways", label: "Pricing" },
 ];
 function Header() {
   const [open, setOpen] = useState(false);
@@ -49,7 +49,7 @@ function Header() {
         </button>
       </div>
       {open && (
-        <nav id="l-menu" aria-label="Page sections" className="border-t border-white/[.08] bg-[#05061a]">
+        <nav id="l-menu" aria-label="Page sections" className="h-[calc(100dvh-64px)] overflow-y-auto border-t border-white/[.08] bg-[#05061a]">
           <ul className="mx-auto flex max-w-6xl flex-col px-4 py-3 sm:px-6">
             {MENU.map((m) => (
               <li key={m.href}><a href={m.href} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3.5 text-[17px] font-medium text-white/85 hover:bg-white/[.05] hover:text-white">{m.label}</a></li>
@@ -214,13 +214,13 @@ function Chips({ items, left = false }: { items: string[]; left?: boolean }) {
     </ul>
   );
 }
-function Button({ href, children, center = false }: { href: string; children: React.ReactNode; center?: boolean }) {
-  return <div className={`mt-9 ${center ? "flex justify-center" : ""}`}><a href={href} className="l-btn l-btn-primary w-full sm:w-auto">{children} <Arrow /></a></div>;
+function Button({ href, children, center = false, chat }: { href: string; children: React.ReactNode; center?: boolean; chat?: string }) {
+  return <div className={`mt-9 ${center ? "flex justify-center" : ""}`}><a href={href} data-chat={chat} className="l-btn l-btn-primary w-full sm:w-auto">{children} <Arrow /></a></div>;
 }
 function Quiet({ links, left = false }: { links: { href: string; label: string }[]; left?: boolean }) {
   return (
     <p className={`mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px] ${left ? "lg:justify-start" : ""}`}>
-      {links.map((l) => <a key={l.href} href={l.href} className="font-medium text-indigo-200 underline decoration-indigo-200/30 underline-offset-4 hover:decoration-indigo-200">{l.label}</a>)}
+      {links.map((l) => <a key={l.href} href={l.href} className="inline-flex min-h-[44px] items-center font-medium text-indigo-200 underline decoration-indigo-200/30 underline-offset-4 hover:decoration-indigo-200">{l.label}</a>)}
     </p>
   );
 }
@@ -252,8 +252,8 @@ function Depth(_: { ring?: boolean }) {
 // The hero shows real pages: Helping Hands Systems' own link-in-bio page, then Stephen's.
 // Each starts as a social profile with its link, and the phone below plays that page.
 const HERO = [
-  { src: "/hhs/", p: hhs, name: "Helping Hands Systems", line: "Websites, phone agents and RivRyn · Victoria, TX", photo: "/media/hhs/logo.webp", slug: "hhs" },
-  { src: "/stephen/", p: stephen, name: "Stephen Curry", line: "Websites for local businesses · Victoria, TX", photo: stephen.portrait, slug: "stephen" },
+  { src: "/hhs/", p: hhs, name: "Helping Hands Systems", line: "Websites, phone agents and RivRyn", photo: "/media/hhs/logo.webp", slug: "hhs" },
+  { src: "/stephen/", p: stephen, name: "Stephen Curry", line: "Websites for local businesses", photo: stephen.portrait, slug: "stephen" },
 ];
 // Real screenshots of the Instagram profile, with the bio link showing, go here by page slug
 // (for example "hhs": "/media/hhs/instagram-profile.webp"). Until one is added, the plain card below shows instead.
@@ -330,7 +330,7 @@ function Switch({ value, onChange, label }: { value: "orbit" | "guide"; onChange
     <div role="group" aria-label={label} className="l-btn-glass mx-auto mt-5 flex w-fit gap-1 rounded-full p-1">
       {(["orbit", "guide"] as const).map((v) => (
         <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)}
-          className={`min-h-[40px] rounded-full px-5 text-[14px] font-semibold ${value === v ? "l-btn-primary text-white" : "text-white/80"}`}>{v === "orbit" ? "Orbit" : "Guide"}</button>
+          className={`min-h-[44px] rounded-full px-5 text-[14px] font-semibold ${value === v ? "l-btn-primary text-white" : "text-white/80"}`}>{v === "orbit" ? "Orbit" : "Guide"}</button>
       ))}
     </div>
   );
@@ -345,7 +345,7 @@ function LookRow({ l, i, lite }: { l: (typeof LOOKS)[number]; i: number; lite: b
         <p className="mt-6 max-w-[44ch] text-[17.5px] leading-relaxed max-md:mx-auto max-md:text-center text-white/70">{l.line}</p>
         <Checks items={LOOK_CHECKS[l.id]} />
         <p className="mt-6 text-[15px] text-white/65 max-md:text-center">Shown with {l.p.first} {l.p.last}'s page.</p>
-        <Button href="#chat">Get mine in {l.name}</Button>
+        <Button href="#chat" chat={`I'd like my page in ${l.name}`}>Get mine in {l.name}</Button>
       </div>
       <div>
         <div className="relative mx-auto w-[74%] max-w-[320px]">
@@ -462,7 +462,7 @@ function Demo({ lite }: { lite: boolean }) {
   );
   const finish = (
     <div className="flex flex-col gap-2.5 md:gap-3">
-      <a href="#chat" className="l-btn l-btn-primary w-full">Get mine built <Arrow /></a>
+      <a href="#chat" data-chat={`I'd like my page in ${look.name}`} className="l-btn l-btn-primary w-full">Get mine built <Arrow /></a>
       <a href="#ways" className="l-btn l-btn-glass w-full">See what we build</a>
       <p className="text-center text-[14px] text-white/55">Standard is $497 setup + $29/mo. Signature, with a moving cut-out of you, is $1,497 + $49/mo.</p>
     </div>
@@ -589,7 +589,7 @@ function Avatar({ lite }: { lite: boolean }) {
             <Depth />
             <Phone src="/shayne/" p={shayne} lite={lite} className="relative" label="Shayne McCarthy's avatar page on a phone" />
           </div>
-          <p className="relative z-10 mx-auto mt-10 max-w-[38ch] text-center text-[15px] leading-relaxed text-white/65">Shayne's page, with a moving cut-out of him that we made. We can make one of you too. <a href="#chat" className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">Ask us</a>.</p>
+          <p className="relative z-10 mx-auto mt-10 max-w-[38ch] text-center text-[15px] leading-relaxed text-white/65">Shayne's page, with a moving cut-out of him that we made. We can make one of you too. <a href="#chat" data-chat="I'd like a moving cut-out of me" className="inline-block py-3 -my-3 font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">Ask us</a>.</p>
         </Fade>
       </div>
     </section>
@@ -604,7 +604,7 @@ function Does({ lite }: { lite: boolean }) {
       <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-16">
         <Fade lite={lite}>
           <Heading big><Two a="Turn taps into" b="messages" stack /></Heading>
-          <p className="mt-6 max-w-[44ch] text-[17.5px] leading-relaxed max-md:mx-auto max-md:text-center text-white/70">When people don't know what to tap, they leave. Your page tells them who you are and what to do next, so more of those taps turn into messages, bookings and sales.</p>
+          <p className="mt-6 max-w-[44ch] text-[17.5px] leading-relaxed max-md:mx-auto max-md:text-center text-white/70">Your page tells them who you are and what to do next, so more of those taps turn into messages, bookings and sales.</p>
           <Checks items={[
             "Shows who you are before anyone messages you",
             "Gets people to message, call or book you in one tap",
@@ -692,7 +692,7 @@ function Examples({ lite }: { lite: boolean }) {
         <div className="mt-4 flex justify-center gap-1" role="group" aria-label="Pick an example">
           {EXAMPLES.map((x, n) => (
             <button key={x.src} type="button" aria-label={`${x.p.first} ${x.p.last}, ${x.look}`} aria-pressed={n === i} onClick={() => pick(n)}
-              className="grid h-10 w-10 place-items-center"><span className={`block h-2.5 rounded-full transition-all ${n === i ? "w-7 bg-gradient-to-r from-sky-300 to-violet-400" : "w-2.5 bg-white/30"}`} /></button>
+              className="grid h-11 w-11 place-items-center"><span className={`block h-2.5 rounded-full transition-all ${n === i ? "w-7 bg-gradient-to-r from-sky-300 to-violet-400" : "w-2.5 bg-white/30"}`} /></button>
           ))}
         </div>
         <Chips items={["Two real people, two different businesses", "See which look fits you best", "Yours gets your photo, links and colors"]} />
@@ -766,8 +766,8 @@ function How({ lite }: { lite: boolean }) {
 // button opens the chat helper, which takes their name and how to reach them. (The self-serve builder
 // isn't offered until it can match this finish.)
 const WAYS: { id: string; name: string; price: string; monthly: string; line: string; items: string[]; cta: string }[] = [
-  { id: "standard", name: "Standard", price: "$497", monthly: "+ $29/mo", line: "One of the three looks, built for you from what you send.",
-    items: ["Your photo cut out and placed on the page", "Your links, offers and socials set up", "The words on your page written for you", "Hosting and small edits included"], cta: "Get Standard" },
+  { id: "standard", name: "Standard", price: "$497", monthly: "+ $29/mo", line: "Orbit, Guide or Simple, built for you from what you send.",
+    items: ["Your photo cut out and placed on the page", "Your links, offers and socials set up", "The words on your page written for you", "Stats on who visits and what they tap", "Hosting and small edits included"], cta: "Get Standard" },
   { id: "signature", name: "Signature", price: "$1,497", monthly: "+ $49/mo", line: "A moving avatar of you, like Stephen's and Shayne's pages.",
     items: ["A custom moving cut-out of you", "A chat helper on your page that answers questions", "Everything in Standard", "Hosting and small edits included"], cta: "Get Signature" },
 ];
@@ -782,12 +782,15 @@ function Ways({ lite }: { lite: boolean }) {
         <div className="mx-auto mt-12 grid max-w-[920px] gap-6 md:mt-16 md:grid-cols-2">
           {WAYS.map((w) => (
             <Fade key={w.id} lite={lite} className={`l-card flex flex-col rounded-[28px] p-6 md:p-8 ${w.id === "signature" ? "shadow-[0_0_0_1px_rgba(165,180,252,.45),0_30px_80px_-30px_rgba(110,80,255,.7)]" : ""}`}>
-              <h3 className="l-h text-[30px] leading-tight"><span className="l-metal">{w.name}</span></h3>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h3 className="l-h text-[30px] leading-tight"><span className="l-metal">{w.name}</span></h3>
+                {w.id === "signature" && <span className="rounded-full bg-indigo-300/15 px-3 py-1 text-[13px] font-semibold text-indigo-100 shadow-[inset_0_0_0_1px_rgba(165,180,252,.45)]">Like the pages above</span>}
+              </div>
               <p className="mt-3 flex flex-wrap items-baseline gap-x-2"><span className="l-accent text-[40px] font-bold leading-none tracking-tight tabular-nums">{w.price}</span><span className="text-[16px] text-white/70">setup {w.monthly}</span></p>
               <p className="mt-5 text-[16.5px] leading-relaxed text-white/70">{w.line}</p>
               <div className="[&_ul]:!mx-0 [&_ul]:!w-auto"><Checks items={w.items} /></div>
               <div className="mt-auto pt-8">
-                <a href="#chat" className="l-btn l-btn-primary w-full">{w.cta} <Arrow /></a>
+                <a href="#chat" data-chat={`I'd like ${w.name} (${w.price} setup ${w.monthly})`} className={`l-btn w-full ${w.id === "signature" ? "l-btn-primary" : "l-btn-glass"}`}>{w.cta} <Arrow /></a>
               </div>
             </Fade>
           ))}
@@ -807,7 +810,7 @@ function Start({ lite }: { lite: boolean }) {
         <Chips items={["Built by us, checked on real phones", "You see it before it goes live", "From $497 setup + $29/mo"]} />
         <div className="mx-auto mt-12 grid max-w-[560px] grid-cols-2 gap-4">
           {LOOKS.map((l) => (
-            <a key={l.id} href="#chat" className="l-card group overflow-hidden rounded-[22px] text-left transition-[border-color,box-shadow] hover:border-indigo-300/50 hover:shadow-[0_0_0_1px_rgba(165,180,252,.5),0_30px_80px_-30px_rgba(110,80,255,.8)]">
+            <a key={l.id} href="#chat" data-chat={`I'd like my page in ${l.name}`} className="l-card group overflow-hidden rounded-[22px] text-left transition-[border-color,box-shadow] hover:border-indigo-300/50 hover:shadow-[0_0_0_1px_rgba(165,180,252,.5),0_30px_80px_-30px_rgba(110,80,255,.8)]">
               <img src={SHOTS[`/${l.p.slug}/`]} alt="" loading="lazy" className={`aspect-[4/3] w-full object-cover object-top ${lite ? "" : "transition-transform duration-500 group-hover:scale-[1.04]"}`} />
               <span className="flex items-center justify-between gap-2 px-4 py-3.5"><span className="text-[18px] font-semibold tracking-tight">{l.name}</span><Arrow /></span>
             </a>
@@ -840,7 +843,7 @@ export default function Landing() {
         </main>
         <footer className="border-t border-white/[.08] px-5 pb-28 pt-10 text-[14px] text-white/55 md:pb-10">
           <div className="mx-auto flex max-w-6xl flex-col gap-3 md:flex-row md:items-center md:justify-between">
-            <span className="flex items-center gap-2.5"><img src="/media/stephen/logo.webp" alt="" width={26} height={26} className="h-6 w-6" />Helping Hands Systems · Victoria, Texas</span>
+            <span className="flex items-center gap-2.5"><img src="/media/stephen/logo.webp" alt="" width={26} height={26} className="h-6 w-6" />Helping Hands Systems</span>
             <span className="text-white/80">Helping Hands Systems, <span className="l-accent">powered by RivRyn</span></span>
           </div>
         </footer>

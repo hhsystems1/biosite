@@ -48,8 +48,16 @@ export default function ChatWidget({ name, avatar, greeting, topics, whatsapp, p
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      const a = (e.target as Element | null)?.closest?.('a[href="#chat"]');
-      if (a) { e.preventDefault(); setOpen(true); }
+      const a = (e.target as Element | null)?.closest?.('a[href="#chat"]') as HTMLAnchorElement | null;
+      if (!a) return;
+      e.preventDefault(); setOpen(true);
+      // A button can say what they picked (data-chat="I'd like Standard"), so the chat starts there and the
+      // pick goes along with their name when they leave it.
+      const pick = a.dataset.chat;
+      if (pick) {
+        setMsgs((x) => x.some((m) => m.from === "me" && m.text === pick) ? x : [...x, { from: "me", text: pick }, { from: "bot", text: "Great choice. What's your name and the best email or phone to reach you? We'll send you the next steps." }]);
+        setAsking(true);
+      }
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
