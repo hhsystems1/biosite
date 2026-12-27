@@ -364,7 +364,7 @@ function Looks({ lite }: { lite: boolean }) {
       <div className="mx-auto max-w-6xl">
         <Fade lite={lite} className="mx-auto max-w-[640px] text-center">
           <Heading big center><Two a="Pick a" b="look" /></Heading>
-          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance] md:max-w-[700px]">Each one is a real page we built. Pick the one you like and we build yours in it.</p>
+          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance] md:max-w-[700px]">Each one is a real page we built. Pick the one you like, and we build yours in that look.</p>
         </Fade>
         <div className="mt-20 flex flex-col gap-28 md:mt-28 md:gap-40">
           {LOOKS.map((l, i) => <LookRow key={l.id} l={l} i={i} lite={lite} />)}
@@ -702,7 +702,7 @@ function Examples({ lite }: { lite: boolean }) {
   );
 }
 
-const NAMES = ["yourname", "mason", "aliyah", "jessica", "yourname"];
+const NAMES = ["yourname", "mason", "jordan", "maya", "yourname"];
 function Address({ lite }: { lite: boolean }) {
   const [i, set] = useState(0);
   const [n, setN] = useState(NAMES[0].length);
@@ -769,7 +769,7 @@ const WAYS: { id: string; name: string; price: string; monthly: string; line: st
   { id: "standard", name: "Standard", price: "$497", monthly: "+ $29/mo", line: "Orbit or Guide, or Simple for a lighter page, built for you from what you send.",
     items: ["Your photo cut out and placed on the page", "Your links, offers and socials set up", "The words on your page written for you", "Stats on who visits and what they tap", "Hosting and small edits included"], cta: "Get Standard" },
   { id: "signature", name: "Signature", price: "$1,497", monthly: "+ $49/mo", line: "A moving avatar of you, like Stephen's and Shayne's pages.",
-    items: ["Everything in Standard", "A custom moving cut-out of you", "A chat helper on your page that answers questions"], cta: "Get Signature" },
+    items: ["Everything in Standard", "A custom moving cut-out of you, made from photos you send", "A chat helper on your page that answers questions", "Built and checked by hand, like the pages above"], cta: "Get Signature" },
 ];
 function Ways({ lite }: { lite: boolean }) {
   return (
