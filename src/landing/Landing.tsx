@@ -768,9 +768,30 @@ function How({ lite }: { lite: boolean }) {
 const WAYS: { id: string; name: string; price: string; monthly: string; line: string; items: string[]; cta: string }[] = [
   { id: "standard", name: "Standard", price: "$497", monthly: "+ $29/mo", line: "Orbit or Guide, or Simple for a lighter page, built for you from what you send.",
     items: ["Your photo cut out and placed on the page", "Your links, offers and socials set up", "The words on your page written for you", "Stats on who visits and what they tap", "Hosting and small edits included"], cta: "Get Standard" },
-  { id: "signature", name: "Signature", price: "$1,497", monthly: "+ $49/mo", line: "A moving avatar of you, like Stephen's and Shayne's pages.",
+  { id: "signature", name: "Signature", price: "$1,497", monthly: "+ $49/mo", line: "A moving avatar of you that walks onto your page and stops their scroll.",
     items: ["Everything in Standard", "A custom moving cut-out of you, made from photos you send", "A chat helper on your page that answers questions", "Built and checked by hand, like the pages above"], cta: "Get Signature" },
 ];
+// The voice agent: an add-on to either package (Stephen, Dec 27). Talk time is billed on its own, by the
+// minute, apart from the monthly fee. The setup price is a proposal and the per-minute rate is his to set,
+// so no rate is shown.
+const VOICE = { price: "$497", note: "setup, plus talk time billed by the minute, apart from your monthly" };
+function VoiceAddOn({ lite }: { lite: boolean }) {
+  return (
+    <Fade lite={lite} className="l-card mx-auto mt-6 max-w-[920px] rounded-[28px] p-6 md:grid md:grid-cols-[1.25fr_.75fr] md:items-center md:gap-12 md:p-8">
+      <div>
+        <p className="text-[13px] font-semibold tracking-[.16em] text-indigo-200/80">ADD-ON FOR EITHER PACKAGE</p>
+        <h3 className="l-h mt-2 text-[28px] leading-tight"><span className="l-metal">Voice agent</span></h3>
+        <p className="mt-4 max-w-[46ch] text-[16.5px] leading-relaxed text-white/70">Some people won't read or type. They want to ask. With a voice agent they tap Talk on your page and get answers out loud, in your own voice, even when you're busy.</p>
+        <div className="[&_ul]:!mx-0 [&_ul]:!w-auto"><Checks items={["Your voice made from a short recording you send", "Answers about you and what you sell, from what you tell us", "Works on Standard or Signature"]} /></div>
+      </div>
+      <div className="mt-8 md:mt-0">
+        <p className="flex flex-wrap items-baseline gap-x-2"><span className="l-accent text-[40px] font-bold leading-none tracking-tight tabular-nums">{VOICE.price}</span></p>
+        <p className="mt-2 text-[15.5px] leading-relaxed text-white/70">{VOICE.note}</p>
+        <a href="#chat" data-chat={`I'd like the voice agent (${VOICE.price} setup + talk time)`} className="l-btn l-btn-glass mt-6 w-full">Add the voice agent <Arrow /></a>
+      </div>
+    </Fade>
+  );
+}
 function Ways({ lite }: { lite: boolean }) {
   return (
     <section id="ways" className="relative scroll-mt-16 px-5 py-16 md:py-20">
@@ -795,7 +816,8 @@ function Ways({ lite }: { lite: boolean }) {
             </Fade>
           ))}
         </div>
-        <p className="mx-auto mt-8 max-w-[52ch] text-center text-[15px] text-white/60">Tap either one to tell us about you. We reply with next steps before anything is charged.</p>
+        <VoiceAddOn lite={lite} />
+        <p className="mx-auto mt-8 max-w-[52ch] text-center text-[15px] text-white/60">Tap any of these to tell us about you. We reply with next steps before anything is charged.</p>
       </div>
     </section>
   );
