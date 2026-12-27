@@ -9,6 +9,13 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 
 
 
+## Dec 27, 9:10 AM Central: voice agent add-on, sample people set up
+- Ask (Stephen): "There will also be the voice agent part so usage is going to be separate. We're need to package these and have legit examples on the site. Not these fake Turdy and Shayne and me."
+- Change: pricing now has a Voice agent add-on card under Standard and Signature: $497 setup (my proposal, his to confirm), plus talk time billed by the minute apart from the monthly (no rate shown, his to set). Signature line no longer names Stephen or Shayne. Chat price answer mentions the add-on. Four made-up sample people written in src/people/samples.ts (realtor Jasmine Ortega, Guide, moving; med spa Lena Park, Orbit, moving; barber Marcus Bell, Simple, still; fitness coach Tasha Monroe, Guide, still), each marked as a sample page. Not shown on the landing yet: the swap waits for their pictures, so the old examples stay until then.
+- How: src/landing/Landing.tsx (VoiceAddOn), src/chat/scripts.ts, src/people/samples.ts. Checked the add-on at 390 and 1440 in the Higgsfield sandbox.
+- Quote (Higgsfield, Dec 27, balance 173 credits): pictures about 1 credit each on the default model (23 pictures: 2 photo tries per person plus 15 item pictures), or 0 with his free Soul image generations; walk-in clip 35 credits each (2 clips = 70). Nothing generated.
+- Credits: none. Preview only: https://deploy-preview-1--hhs-linkinbio.netlify.app/#ways
+
 ## Dec 26, 7:07 PM: Avatar landing sold done-for-you, with Stephen's prices (preview, PR 1)
 - Ask (Stephen, Dec 26 via the main chat): market the avatar page at the hand-made quality now and hold the self-serve builder until it can deliver that ("We need to get some money going"); prices: "Use these" for Standard $497 setup + $29/mo and Signature $1,497 setup + $49/mo.
 - Change: every main button is now "Get mine built" (or "Get Standard", "Get Signature", "Get mine in Orbit/Guide") and opens the chat, which starts with the pick and asks for name and email or phone. How it works = pick a look, send us what you have, we build it and send a preview, put it in your bio. Pricing section "Pick what we build for you" with the two tiers (Signature highlighted). Demo ends at "We build it" / "Get mine built". Chat answers rewritten (no builder, prices added). /build/ now sends visitors to the pricing (team can still open /build/?team); stats page no longer links to it. Removed the location from the landing's profile mock and footer. Self-serve wording removed everywhere; other content kept.
