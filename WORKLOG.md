@@ -9,6 +9,9 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 
 
 
+## Dec 27, 11:32 AM Central: retry refused
+- Ask (Stephen): "Try again". Retried the realtor walk-in clip once: Higgsfield refused again with the same daily grace-period limit. Stopped, no further retries. Credits: 0 (balance 173.39).
+
 ## Dec 27, 11:25 AM Central: sample pictures started, stopped by Higgsfield's daily limit
 - Ask (Stephen): "Go with 70" (free Soul pictures, 2 walk-in clips at 35 credits each).
 - Made with free Soul generations (0 credits): full-body photos of all four sample people (Jasmine, Lena, Marcus, Tasha) and one med spa treatment picture. Higgsfield jobs 51cae4f2, fd22f69b, 30aa10b4, 13de70f3, fe3e7469. Contact sheet: https://d2ol7oe51mr4n9.cloudfront.net/user_32HmnlrLmAdtc9VabobL9Kk51Ae/2b44e079-eba1-4b0a-88fc-ad8ea293b82e.jpg
