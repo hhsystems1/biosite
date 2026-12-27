@@ -133,7 +133,8 @@ export default function ChatWidget({ name, avatar, greeting, topics, whatsapp, p
             </div>
           </div>
           <div className="border-t border-white/10 px-3 pb-3 pt-2.5">
-            <div className="flex flex-wrap gap-1.5 pb-2.5">
+            {/* While they're leaving their name, the question chips step aside so the conversation has room. */}
+            <div className={`flex flex-wrap gap-1.5 pb-2.5 ${asking && !sent ? "hidden" : ""}`}>
               {topics.map((t) => (
                 <button key={t.q} type="button" onClick={() => answer(t, t.q)} className="shrink-0 rounded-full px-3 py-2 text-[13px] font-medium text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,.2)] hover:shadow-[inset_0_0_0_1px_#7dd3fc]">{t.q}</button>
               ))}

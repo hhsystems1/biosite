@@ -396,7 +396,7 @@ const demoDraft = (look: Draft["look"]): Draft => ({
   items: DEMO_ITEMS, offerOn: look === "guide", offer: { title: "Free car care checklist", line: "Five things that keep your paint looking new.", link: "" },
   socials: { Instagram: "reyesdetailing", TikTok: "reyesdetailing" }, colors: { ...PALETTES[look === "guide" ? 1 : look === "simple" ? 2 : 0] },
 });
-const DEMO_STEPS = ["Pick a look", "Your details", "Your offers", "Get it live"];
+const DEMO_STEPS = ["Pick a look", "Your details", "Your offers", "We build it"];
 const demoField = "mt-1 w-full rounded-[10px] bg-white/[.06] px-3.5 py-2.5 text-[16px] md:mt-1.5 md:py-3 text-white placeholder:text-white/35 shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)] outline-none focus:shadow-[inset_0_0_0_1.5px_#a5b4fc]";
 
 function Demo({ lite }: { lite: boolean }) {
@@ -766,10 +766,10 @@ function How({ lite }: { lite: boolean }) {
 // button opens the chat helper, which takes their name and how to reach them. (The self-serve builder
 // isn't offered until it can match this finish.)
 const WAYS: { id: string; name: string; price: string; monthly: string; line: string; items: string[]; cta: string }[] = [
-  { id: "standard", name: "Standard", price: "$497", monthly: "+ $29/mo", line: "Orbit, Guide or Simple, built for you from what you send.",
+  { id: "standard", name: "Standard", price: "$497", monthly: "+ $29/mo", line: "Orbit or Guide, or Simple for a lighter page, built for you from what you send.",
     items: ["Your photo cut out and placed on the page", "Your links, offers and socials set up", "The words on your page written for you", "Stats on who visits and what they tap", "Hosting and small edits included"], cta: "Get Standard" },
   { id: "signature", name: "Signature", price: "$1,497", monthly: "+ $49/mo", line: "A moving avatar of you, like Stephen's and Shayne's pages.",
-    items: ["A custom moving cut-out of you", "A chat helper on your page that answers questions", "Everything in Standard", "Hosting and small edits included"], cta: "Get Signature" },
+    items: ["Everything in Standard", "A custom moving cut-out of you", "A chat helper on your page that answers questions"], cta: "Get Signature" },
 ];
 function Ways({ lite }: { lite: boolean }) {
   return (
@@ -803,7 +803,7 @@ function Ways({ lite }: { lite: boolean }) {
 
 function Start({ lite }: { lite: boolean }) {
   return (
-    <section id="start" className="relative scroll-mt-16 overflow-hidden px-5 pb-28 pt-16 md:pb-40 md:pt-20">
+    <section id="start" className="relative scroll-mt-16 overflow-hidden px-5 pb-16 pt-16 md:pb-40 md:pt-20">
       <Fade lite={lite} className="relative z-[1] mx-auto max-w-[760px] text-center">
         <Heading big center><Two a="Get your page" b="started today" /></Heading>
         <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Every day your link stays as it is, people who would have messaged you leave. Pick a look, send us your photos and links, and we build your page and send you a preview.</p>
@@ -843,8 +843,7 @@ export default function Landing() {
         </main>
         <footer className="border-t border-white/[.08] px-5 pb-28 pt-10 text-[14px] text-white/55 md:pb-10">
           <div className="mx-auto flex max-w-6xl flex-col gap-3 md:flex-row md:items-center md:justify-between">
-            <span className="flex items-center gap-2.5"><img src="/media/stephen/logo.webp" alt="" width={26} height={26} className="h-6 w-6" />Helping Hands Systems</span>
-            <span className="text-white/80">Helping Hands Systems, <span className="l-accent">powered by RivRyn</span></span>
+            <span className="flex items-center gap-2.5 text-white/80"><img src="/media/stephen/logo.webp" alt="" width={26} height={26} className="h-6 w-6" />Helping Hands Systems, <span className="l-accent">powered by RivRyn</span></span>
           </div>
         </footer>
       </div>

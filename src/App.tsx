@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import type { BioPage } from "./types";
 import { stephen } from "./people/stephen";
 import { shayne } from "./people/shayne";
@@ -47,11 +48,29 @@ function Thanks() {
   );
 }
 
+// The self-serve builder is on hold (Stephen, Dec 26): avatar pages are sold done-for-you until the builder
+// can match the hand-made finish. Visitors to /build/ go to the pricing on the landing page; the team can
+// still open it with /build/?team.
+function BuildHold() {
+  const [team, setTeam] = useState(false);
+  useEffect(() => {
+    if (new URLSearchParams(location.search).has("team")) setTeam(true);
+    else location.replace("/#ways");
+  }, []);
+  if (team) return <Builder />;
+  return (
+    <main className="grid min-h-screen place-items-center bg-[#05061a] px-6 text-center text-white">
+      <div><p className="text-[20px] font-semibold">We build avatar pages for you now.</p>
+        <a href="/#ways" className="mt-6 inline-block min-h-[44px] font-semibold text-sky-300">See what we build</a></div>
+    </main>
+  );
+}
+
 export default function App({ route }: { route: string }) {
   const r = resolve(route);
   if (r.kind === "landing") return <Landing />;
   if (r.kind === "thanks") return <Thanks />;
-  if (r.kind === "build") return <Builder />;
+  if (r.kind === "build") return <BuildHold />;
   if (r.kind === "stats") return <Stats />;
   const T = TEMPLATES[r.look];
   if (r.p.slug === "stephen") return <><T p={r.p} /><StephenChat /></>;
