@@ -9,7 +9,7 @@ import type { BioPage } from "../types";
 import { linkLabel } from "../config";
 import ChatWidget from "../chat/ChatWidget";
 import { LivePhone } from "../build/Builder";
-import { emptyDraft, loadDraft, saveDraft, shrinkImage, PALETTES, type Draft } from "../build/draft";
+import { emptyDraft, shrinkImage, PALETTES, type Draft } from "../build/draft";
 import { LANDING_TOPICS, MONKEY, HHS_WHATSAPP } from "../chat/scripts";
 
 // The page that sells link-in-bio pages. HHS's own look: deep space, light metal headings, glass, lots of room.
@@ -27,7 +27,7 @@ const LOOKS: { id: "orbit" | "guide"; name: string; p: BioPage; other: string; l
 // Top bar: brand on the left and a menu button, nothing else (SITE-STANDARDS, Dec 22). The bar is fully solid.
 const MENU = [
   { href: "#avatar", label: "What it is" }, { href: "#demo", label: "Try the demo" }, { href: "#what", label: "What it does" }, { href: "#examples", label: "Real examples" },
-  { href: "#looks", label: "Looks" }, { href: "#how", label: "How it works" }, { href: "#ways", label: "Pick how you get yours" },
+  { href: "#looks", label: "Looks" }, { href: "#how", label: "How it works" }, { href: "#ways", label: "What we build" },
 ];
 function Header() {
   const [open, setOpen] = useState(false);
@@ -54,7 +54,7 @@ function Header() {
             {MENU.map((m) => (
               <li key={m.href}><a href={m.href} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3.5 text-[17px] font-medium text-white/85 hover:bg-white/[.05] hover:text-white">{m.label}</a></li>
             ))}
-            <li className="px-3 pb-2 pt-3"><a href="/build/" className="l-btn l-btn-primary w-full sm:w-auto">Build my page <Arrow /></a></li>
+            <li className="px-3 pb-2 pt-3"><a href="#chat" onClick={() => setOpen(false)} className="l-btn l-btn-primary w-full sm:w-auto">Get mine built <Arrow /></a></li>
           </ul>
         </nav>
       )}
@@ -303,10 +303,10 @@ function Hero({ lite }: { lite: boolean }) {
           <h1 className="l-h pb-[.06em] [text-wrap:balance] text-[clamp(30px,8.2vw,100px)] lg:text-[clamp(50px,5vw,72px)] lg:[&_span]:whitespace-nowrap">
             <span className="l-metal block">Is your bio link</span><span className="l-accent block">losing you customers?</span>
           </h1>
-          <p className="mx-auto mt-7 max-w-[46ch] text-[18px] leading-relaxed text-white/75 md:text-[20px] lg:mx-0">Someone taps your link, sees a plain list of buttons, and leaves without messaging you. Your avatar page fixes that: they meet you and reach you in one tap. Build yours in minutes:</p>
+          <p className="mx-auto mt-7 max-w-[46ch] text-[18px] leading-relaxed text-white/75 md:text-[20px] lg:mx-0">Someone taps your link, sees a plain list of buttons, and leaves without messaging you. Your avatar page fixes that: they meet you and reach you in one tap. We build yours with:</p>
           <Chips items={["Your face and one line about you", "The way people reach you", "Your free offer", "What you sell", "Your socials"]} left />
           <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start">
-            <a href="/build/" className="l-btn l-btn-primary">Build my page <Arrow /></a>
+            <a href="#chat" className="l-btn l-btn-primary">Get mine built <Arrow /></a>
             <a href="#examples" className="l-btn l-btn-glass">See real pages</a>
           </div>
           <Quiet links={[{ href: "#demo", label: "Try the demo" }, { href: "#looks", label: "See the looks" }]} left />
@@ -345,7 +345,7 @@ function LookRow({ l, i, lite }: { l: (typeof LOOKS)[number]; i: number; lite: b
         <p className="mt-6 max-w-[44ch] text-[17.5px] leading-relaxed max-md:mx-auto max-md:text-center text-white/70">{l.line}</p>
         <Checks items={LOOK_CHECKS[l.id]} />
         <p className="mt-6 text-[15px] text-white/65 max-md:text-center">Shown with {l.p.first} {l.p.last}'s page.</p>
-        <Button href={`/build/?look=${l.id}`}>Build mine with {l.name}</Button>
+        <Button href="#chat">Get mine in {l.name}</Button>
       </div>
       <div>
         <div className="relative mx-auto w-[74%] max-w-[320px]">
@@ -364,7 +364,7 @@ function Looks({ lite }: { lite: boolean }) {
       <div className="mx-auto max-w-6xl">
         <Fade lite={lite} className="mx-auto max-w-[640px] text-center">
           <Heading big center><Two a="Pick a" b="look" /></Heading>
-          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance] md:max-w-[700px]">Each one is a real page. Pick one, fill in your details, and switch looks any time without starting over.</p>
+          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance] md:max-w-[700px]">Each one is a real page we built. Pick the one you like and we build yours in it.</p>
         </Fade>
         <div className="mt-20 flex flex-col gap-28 md:mt-28 md:gap-40">
           {LOOKS.map((l, i) => <LookRow key={l.id} l={l} i={i} lite={lite} />)}
@@ -423,8 +423,6 @@ function Demo({ lite }: { lite: boolean }) {
     const items = has ? d.items.filter((i) => i.id !== id) : DEMO_ITEMS.filter((i) => i.id === id || d.items.some((x) => x.id === i.id));
     up({ items }); setPeek(has ? (items[0]?.name ?? "") : DEMO_ITEMS.find((i) => i.id === id)!.name);
   };
-  // Carries the demo into the builder, unless they already started a page of their own there.
-  const keepGoing = () => { if (!loadDraft()?.first?.trim()) saveDraft({ ...d, username: "" }); location.href = `/build/?look=${d.look}`; };
   const look = DEMO_LOOKS.find((l) => l.id === d.look)!;
   const label = "block text-[13px] text-white/70 md:text-[15px]";
   const photoInput = <input ref={file} type="file" accept="image/*" className="hidden" onChange={async (e) => { const f = e.target.files?.[0]; if (f) up({ photo: await shrinkImage(f, 640) }); e.target.value = ""; }} />;
@@ -464,8 +462,8 @@ function Demo({ lite }: { lite: boolean }) {
   );
   const finish = (
     <div className="flex flex-col gap-2.5 md:gap-3">
-      <button type="button" onClick={keepGoing} className="l-btn l-btn-primary w-full">Keep going in the builder <Arrow /></button>
-      <a href="#chat" className="l-btn l-btn-glass w-full">Get mine built for me</a>
+      <a href="#chat" className="l-btn l-btn-primary w-full">Get mine built <Arrow /></a>
+      <a href="#ways" className="l-btn l-btn-glass w-full">See what we build</a>
       <p className="text-center text-[14px] text-white/55">Nothing is charged yet. Prices are coming soon.</p>
     </div>
   );
@@ -542,7 +540,7 @@ function Demo({ lite }: { lite: boolean }) {
                 {step === 2 && (<><p className="mb-3 text-[15px] text-white/65">Turn each one on or off and watch the page change.</p>{offers}</>)}
                 {step === 3 && (
                   <>
-                    <p className="mb-5 text-[16px] leading-relaxed text-white/70">That's your page. Keep going with this one in the builder, or send us what you have and we build it for you.</p>
+                    <p className="mb-5 text-[16px] leading-relaxed text-white/70">That's the look. Send us your real photo and links, and we build yours and send you a preview.</p>
                     {finish}
                     <dl className="mt-7 grid grid-cols-3 gap-3 border-t border-white/10 pt-6 text-[15px]">
                       <div><dt className="text-white/55">Look</dt><dd className="mt-1 font-semibold">{look.name}</dd></div>
@@ -584,14 +582,14 @@ function Avatar({ lite }: { lite: boolean }) {
             "Puts you front and center the moment they tap",
             "Lives on one short link that's yours to keep",
           ]} />
-          <Button href="/build/">Build my page</Button>
+          <Button href="#chat">Get mine built</Button>
         </Fade>
         <Fade lite={lite} className="relative">
           <div className="relative mx-auto w-[74%] max-w-[320px] md:max-w-[290px]">
             <Depth />
             <Phone src="/shayne/" p={shayne} lite={lite} className="relative" label="Shayne McCarthy's avatar page on a phone" />
           </div>
-          <p className="relative z-10 mx-auto mt-10 max-w-[38ch] text-center text-[15px] leading-relaxed text-white/65">Shayne's page, with a moving cut-out of him that we made. Want one of you? <a href="#chat" className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">Ask us</a>. Pages you build yourself start with your photo.</p>
+          <p className="relative z-10 mx-auto mt-10 max-w-[38ch] text-center text-[15px] leading-relaxed text-white/65">Shayne's page, with a moving cut-out of him that we made. We can make one of you too. <a href="#chat" className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">Ask us</a>.</p>
         </Fade>
       </div>
     </section>
@@ -614,7 +612,7 @@ function Does({ lite }: { lite: boolean }) {
             "Collects interest with your free guide or offer",
             "Shows you who visited, where they came from and what they tapped",
           ]} />
-          <Button href="/build/">Build my page</Button>
+          <Button href="#chat">Get mine built</Button>
         </Fade>
         <Fade lite={lite} className="relative mx-auto w-full max-w-[420px]">
           <Depth />
@@ -668,7 +666,7 @@ function Examples({ lite }: { lite: boolean }) {
     <section id="examples" className="relative scroll-mt-16 px-5 py-16 md:py-20">
       <Fade lite={lite} className="relative z-[2] mx-auto max-w-[720px] text-center">
         <Heading big center><Two a="Real pages," b="real people" /></Heading>
-        <p className="mx-auto mt-6 max-w-[44ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance] md:max-w-[60ch]">These are real pages, shown the way people see them on a phone.</p>
+        <p className="mx-auto mt-6 max-w-[44ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance] md:max-w-[60ch]">We built these pages. This is how people see them on a phone.</p>
       </Fade>
       <div className="relative mx-auto mt-16 max-w-6xl md:mt-24">
         <div className="relative z-[1] mx-auto w-[70%] max-w-[300px]">
@@ -698,7 +696,7 @@ function Examples({ lite }: { lite: boolean }) {
           ))}
         </div>
         <Chips items={["Two real people, two different businesses", "See which look fits you best", "Yours gets your photo, links and colors"]} />
-        <Button href="/build/" center>Build my page</Button>
+        <Button href="#chat" center>Get mine built</Button>
       </Fade>
     </section>
   );
@@ -725,9 +723,9 @@ function Address({ lite }: { lite: boolean }) {
 
 const STEPS: { t: string; b: string; list?: string[]; addr?: boolean }[] = [
   { t: "Pick a look", b: "Orbit or Guide, the two above, or Simple for a lighter page." },
-  { t: "Fill it in", b: "Everything on one screen, and your phone preview changes as you type:", list: ["Your photo, name and one line about you", "Your main button: WhatsApp, text, Instagram, booking or email", "What you offer, with prices and pictures", "Your socials and your colors"] },
-  { t: "Send it in", b: "Pick your username and send your page in. Checkout isn't switched on yet, so nothing is charged. Your details come to us, and your page stays saved on your phone." },
-  { t: "Put it in your bio", b: "Paste your link into Instagram, TikTok and Facebook. Change anything later from the same screen.", addr: true },
+  { t: "Send us what you have", b: "Your photo, name and one line about you, your main button (WhatsApp, text, Instagram, booking or email), what you offer with prices and pictures, and your socials and colors. Send it whichever way is easiest:", list: ["A shared Google Drive folder with your photos and links", "A short form with your details", "Your social media links, and we work from those"] },
+  { t: "We build it and send you a preview", b: "We build your page, check it on real phones, and send you a link to see it before it goes live. Tell us what to change. Nothing is charged yet." },
+  { t: "Put it in your bio", b: "Paste your link into Instagram, TikTok and Facebook. Want something changed later? Tell us and we update it.", addr: true },
 ];
 
 // Four short steps, one button, and one picture: the same page shown in the other look.
@@ -750,7 +748,7 @@ function How({ lite }: { lite: boolean }) {
               </li>
             ))}
           </ol>
-          <Button href="/build/">Build my page</Button>
+          <Button href="#chat">Get mine built</Button>
         </Fade>
         <Fade lite={lite} className="md:sticky md:top-24">
           <div className="relative mx-auto w-[74%] max-w-[320px]">
@@ -764,24 +762,24 @@ function How({ lite }: { lite: boolean }) {
   );
 }
 
-// Three ways to get a page: build an avatar page yourself, have Helping Hands Systems build it, or make a simple page.
-// Prices aren't set yet, so each card says so and nothing here takes payment. The "have us build it"
-// button opens the chat helper, which takes their name and how to reach them.
+// What we build: three done-for-you pages, from a simple page to one with a moving cut-out like Stephen's and Shayne's.
+// Prices aren't set yet, so each card says so and nothing here takes payment. Every button opens the chat helper,
+// which takes their name and how to reach them. (The self-serve builder isn't offered until it can match this finish.)
 const WAYS: { id: string; name: string; line: string; lead?: string; items: string[]; href: string; cta: string }[] = [
-  { id: "diy", name: "Build it yourself", line: "Use the builder on your own time, at your own pace.",
-    items: ["You choose every word and picture", "Watch your page change as you type", "Change it whenever you like"], href: "/build/", cta: "Build my page" },
-  { id: "dfy", name: "We build it for you", line: "Send us what you have, and we build your page and send you the link.", lead: "You can send it any of these ways.",
-    items: ["A shared Google Drive folder with your photos and links", "A short form with your details", "Your social media links, and we work from those"], href: "#chat", cta: "Get mine built for me" },
-  { id: "simple", name: "A simple page", line: "A lighter page you make in the builder: your photo, then a clean card for each link.",
-    items: ["Your name set big over your photo", "Each link on a clean card with a short line", "Quick to make, quick to load"], href: "/build/?look=simple", cta: "Start my simple page" },
+  { id: "simple", name: "A simple page", line: "Your photo, then a clean card for each link. We build it from what you send.",
+    items: ["Your name set big over your photo", "Each link on a clean card with a short line", "Quick to load, easy to read"], href: "#chat", cta: "Get my simple page" },
+  { id: "dfy", name: "An avatar page", line: "Orbit or Guide, with your photo in the middle and what you do around you.", lead: "Send us what you have any of these ways.",
+    items: ["A shared Google Drive folder with your photos and links", "A short form with your details", "Your social media links, and we work from those"], href: "#chat", cta: "Get mine built" },
+  { id: "pro", name: "With your moving cut-out", line: "Like Stephen's and Shayne's pages: a moving cut-out of you, made from your photos.",
+    items: ["You, moving on your own page", "Built and checked by hand", "The same finish as the real pages above"], href: "#chat", cta: "Get the full version" },
 ];
 function Ways({ lite }: { lite: boolean }) {
   return (
     <section id="ways" className="relative scroll-mt-16 px-5 py-16 md:py-20">
       <div className="mx-auto max-w-6xl">
         <Fade lite={lite} className="mx-auto max-w-[680px] text-center">
-          <Heading big center><Two a="Pick how you" b="get yours" /></Heading>
-          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Want it your way? Build it in minutes. Short on time? We build it for you.</p>
+          <Heading big center><Two a="Pick what we" b="build for you" /></Heading>
+          <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Tell us what you want, and we build it, check it on real phones and send you a preview first.</p>
         </Fade>
         <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2 lg:grid-cols-3 md:[&>*:last-child]:col-span-2 lg:[&>*:last-child]:col-span-1">
           {WAYS.map((w) => (
@@ -807,17 +805,17 @@ function Start({ lite }: { lite: boolean }) {
     <section id="start" className="relative scroll-mt-16 overflow-hidden px-5 pb-28 pt-16 md:pb-40 md:pt-20">
       <Fade lite={lite} className="relative z-[1] mx-auto max-w-[760px] text-center">
         <Heading big center><Two a="Get your page" b="started today" /></Heading>
-        <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Every day your link stays as it is, people who would have messaged you leave. Pick a look, add your photo and links, and see your page before you send it in.</p>
-        <Chips items={["It saves on your phone as you go", "Nothing is charged yet", "Ready in minutes"]} />
+        <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-relaxed text-white/70 [text-wrap:balance]">Every day your link stays as it is, people who would have messaged you leave. Pick a look, send us your photos and links, and we build your page and send you a preview.</p>
+        <Chips items={["Built by us, checked on real phones", "You see it before it goes live", "Nothing is charged yet"]} />
         <div className="mx-auto mt-12 grid max-w-[560px] grid-cols-2 gap-4">
           {LOOKS.map((l) => (
-            <a key={l.id} href={`/build/?look=${l.id}`} className="l-card group overflow-hidden rounded-[22px] text-left transition-[border-color,box-shadow] hover:border-indigo-300/50 hover:shadow-[0_0_0_1px_rgba(165,180,252,.5),0_30px_80px_-30px_rgba(110,80,255,.8)]">
+            <a key={l.id} href="#chat" className="l-card group overflow-hidden rounded-[22px] text-left transition-[border-color,box-shadow] hover:border-indigo-300/50 hover:shadow-[0_0_0_1px_rgba(165,180,252,.5),0_30px_80px_-30px_rgba(110,80,255,.8)]">
               <img src={SHOTS[`/${l.p.slug}/`]} alt="" loading="lazy" className={`aspect-[4/3] w-full object-cover object-top ${lite ? "" : "transition-transform duration-500 group-hover:scale-[1.04]"}`} />
               <span className="flex items-center justify-between gap-2 px-4 py-3.5"><span className="text-[18px] font-semibold tracking-tight">{l.name}</span><Arrow /></span>
             </a>
           ))}
         </div>
-        <Button href="/build/" center>Build my page</Button>
+        <Button href="#chat" center>Get mine built</Button>
       </Fade>
     </section>
   );
