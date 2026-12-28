@@ -9,6 +9,10 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 
 
 
+## Dec 28, 2:45 AM Central: 5 more free sample pictures
+- Refresh (morning brief pick, no new word from Stephen). Higgsfield's daily limit had reset: made 5 more pictures free with Soul (lips, facial, laser for Lena; two haircuts for Marcus), then the limit refused the rest again. It allows about 5 a day. Jobs adf5982c, 5c4379f3, ef424460, 16c4539f, b0b8b1a9.
+- Left: 9 pictures (4 homes for Jasmine, 2 barber, 3 fitness) and the 2 walk-in clips. Credits: 0 (balance 173.39).
+
 ## Dec 27, 11:32 AM Central: retry refused
 - Ask (Stephen): "Try again". Retried the realtor walk-in clip once: Higgsfield refused again with the same daily grace-period limit. Stopped, no further retries. Credits: 0 (balance 173.39).
 
