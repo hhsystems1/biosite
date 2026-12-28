@@ -22,7 +22,7 @@ export const hhs: BioPage = {
     { id: "phone", name: "Phone agent", line: "Picks up when you can't, books the job and texts you the details.", href: "https://wa.me/13612833333", cta: "Ask us about it", image: S + "front-office.webp", mark: H + "turdy-head.webp", glow: "rgba(45,212,191,.6)" },
     { id: "rivryn", name: "RivRyn", line: "Every customer, lead and follow-up in one place, so nothing slips.", href: "https://core.helpinghandssystems.com", cta: "Open RivRyn", image: S + "rivryn.webp", fit: "contain", mark: S + "rivryn.webp", glow: "rgba(124,58,237,.8)" },
     { id: "bio", name: "Link in bio", line: "A page like this one for the link in your bio, built in a few minutes.", href: "/", cta: "Build yours", image: "/media/posters/stephen-rec.webp", mark: S + "portrait.webp", glow: "rgba(236,72,153,.6)" },
-    { id: "solar", name: "Solar", line: "Solar and battery for homes and buildings, with nothing to pay upfront.", href: "/solar-v3/", cta: "See the solar site", image: S + "solar.webp", glyph: "sun", glow: "rgba(251,191,36,.7)" },
+    { id: "solar", name: "Solar", line: "Solar and battery for homes and buildings, with nothing to pay upfront.", href: "https://helpinghandssystems.com/solar", cta: "See the solar site", image: S + "solar.webp", glyph: "sun", glow: "rgba(251,191,36,.7)" },
   ],
   quiz: {
     q: "What would help your business most right now?",

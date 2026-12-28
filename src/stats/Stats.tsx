@@ -110,7 +110,7 @@ export default function Stats() {
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#070917]/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[760px] items-center justify-between gap-3 px-5 py-3">
           <a href="/" className="flex items-center gap-2.5"><img src="/media/stephen/logo.webp" alt="" width={28} height={28} className="h-7 w-7" /><span className="text-[15px] font-semibold">Page stats</span></a>
-          <a href="/build/" className="text-[14px] font-medium text-sky-300">Builder</a>
+          <a href="/" className="text-[14px] font-medium text-sky-300">Avatar pages</a>
         </div>
       </header>
       <main className="mx-auto max-w-[760px] px-5 pb-20 pt-9">

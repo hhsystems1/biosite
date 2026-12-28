@@ -59,6 +59,8 @@ function Hero({ p, lite }: { p: BioPage; lite: boolean }) {
     const d = drag.current;
     if (d && d.id === e.pointerId) { const dx = e.clientX - d.x; if (Math.abs(dx) > 4) d.moved = true; angle.set(angle.get() + dx / 160); d.x = e.clientX; }
   };
+  // A cut-out stands in front of the name on purpose. A round photo or initials would hide the last name,
+  // so without a cut-out the stage starts just below the name.
   const n = p.items.length;
   const { card, rx, ry, cx, cy } = ring(size.w, size.h);
   return (
@@ -71,7 +73,7 @@ function Hero({ p, lite }: { p: BioPage; lite: boolean }) {
         onPointerDown={(e) => { if (e.pointerType !== "mouse" || e.button === 0) drag.current = { x: e.clientX, id: e.pointerId, moved: false }; }}
         onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}
         style={{ touchAction: "pan-y" }}
-        className="relative z-[1] -mt-[clamp(120px,26vw,300px)] h-[clamp(420px,106vw,680px)] select-none">
+        className={`relative z-[1] ${p.walk || p.cutout ? "-mt-[clamp(120px,26vw,300px)]" : "-mt-[clamp(50px,calc(19vw-26px),96px)]"} h-[clamp(420px,106vw,680px)] select-none`}>
         {/* the ring of light they stand in */}
         <div aria-hidden="true" className="absolute rounded-[50%] border border-sky-300/30 shadow-[0_0_60px_rgba(56,189,248,.25),inset_0_0_40px_rgba(124,58,237,.25)]"
           style={{ left: cx - rx, top: cy - ry, width: rx * 2, height: ry * 2 }} />

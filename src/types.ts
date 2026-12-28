@@ -29,7 +29,7 @@ export type Walk = { src: string; n: number; cols: number; fw: number; fh: numbe
 export type BioPage = {
   slug: string;
   kind?: "person" | "business"; // a business page is described as an organization to search engines
-  template: "orbit" | "guide";
+  template: "orbit" | "guide" | "simple";
   first: string;
   last: string;
   tagline: string; // who, what, where, in one line
@@ -37,6 +37,7 @@ export type BioPage = {
   town: string;
   portrait: string; // square photo
   cutout?: string; // standing, background removed
+  standing?: string; // a still of them standing, cut out, for looks that show a still (Simple)
   walk?: Walk; // optional walk-in frames, cut out
   contact: Contact;
   extra?: { label: string; href: string; download?: boolean }[];
