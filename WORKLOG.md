@@ -343,3 +343,5 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 - Not done yet: Stripe payment (the form says we send the payment link; no Stripe product made), the name-based addresses (no DNS changes), the Drive folder step (manual for now), a chat helper on the landing page.
 - How: new Vite + React + Tailwind + motion app, prerendered into site/bio. netlify.toml: two image routes for /bio/m/ and /bio/r/ (same Higgsfield storage the other demos use).
 - Credits: 0.
+
+- Dec 29: Brendon biosite demo pushed as draft PR #2 for free preview (base main for Netlify preview trigger; contains clean-structure, do not merge).
