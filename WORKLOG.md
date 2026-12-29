@@ -7,11 +7,27 @@ Every change, newest first. Times are Central. Each entry: the ask, the change, 
 
 ---
 
+## Dec 27, 9:58 PM Mountain: phone out, Brendon waves and walks up (staging only)
+- Ask (Brendon): "can we take the phone out and have me wave and walk up?"
+- Change: his picture was edited phone-free into a wave pose, animated into a 4-second walk-toward-camera clip waving, and cut into the same walk-in sheet format as Stephen's (61 frames, 8 across, 540x900, 3.8 seconds, public/media/brendon/walk.webp). The page now walks him in and holds the last frame; standing/portrait are the phone-free wave. Guide and Simple use the same still.
+- How: generated still + clip (clip kept with the staging work), frames cut out locally, src/people/brendon.ts walk. Built, typechecked, checked at 390px (Orbit walk + lite still). Still staging only, nothing pushed.
 
+## Dec 27, 9:46 PM Mountain: Brendon's picture is in (staging only)
+- Ask (Brendon): uploaded his full-body picture for his page.
+- Change: the green "B" placeholder is gone. His picture is cut out (public/media/brendon/standing.webp, 75 KB) and stands in the middle of the green Orbit page like Stephen, with a face portrait (public/media/brendon/portrait.webp) for the contact card and share image. Guide and Simple show the same cut-out. Turdy stays the helper avatar only.
+- How: background removed locally, chair fragment cleaned, src/people/brendon.ts cutout/standing. Built and checked at 390px in all three looks. Still staging only, nothing pushed.
 
-## Dec 28, 2:45 AM Central: 5 more free sample pictures
-- Refresh (morning brief pick, no new word from Stephen). Higgsfield's daily limit had reset: made 5 more pictures free with Soul (lips, facial, laser for Lena; two haircuts for Marcus), then the limit refused the rest again. It allows about 5 a day. Jobs adf5982c, 5c4379f3, ef424460, 16c4539f, b0b8b1a9.
-- Left: 9 pictures (4 homes for Jasmine, 2 barber, 3 fitness) and the 2 walk-in clips. Credits: 0 (balance 173.39).
+## Dec 27, 9:28 PM Mountain: Brendon corrected the shape — green, Turdy is the helper (staging only)
+- Ask (Brendon): Turdy is just the avatar like the monkey Stephen has; he will upload a picture of himself; his page needs to be like Stephen's, almost the same, but green.
+- Change: Brendon's page now mirrors Stephen's (Websites, Phone agent, RivRyn, then Avatar pages in place of Solar; same picker and links shape) in green (#4ade80 to #15803d), and Orbit's hard-coded blue/violet glow now follows each page's own colors, so Stephen's page stays blue/violet and Brendon's is green all the way down. Turdy is Brendon's chat helper ("Turdy, Brendon's helper", green accent, same questions as Stephen's monkey) and the Phone agent mark; he is no longer the person in the middle. The middle and portrait are a green "B" placeholder until Brendon uploads his picture, then it becomes his cut-out/walk-in like Stephen's.
+- How: src/people/brendon.ts, src/chat/scripts.ts (BRENDON_TOPICS, TURDY), src/App.tsx (BrendonChat), src/chat/ChatWidget.tsx (accent), src/templates/Orbit.tsx and src/index.css (page colors). Built, typechecked, checked at 390px (Brendon Orbit/Guide, Stephen regression top). Still staging only, nothing pushed, per Brendon's tap.
+
+## Dec 27, 9:15 PM Mountain: Brendon's own page, from Stephen's and Shayne's (preview, branch clean-structure)
+- Ask (Brendon): take the latest of Stephen's and Shayne's biosites and make one for Brendon, based in Colorado, Turdy as the mascot, Brendon as the software engineer behind Helping Hands Systems.
+- Change: new page at /brendon/ (src/people/brendon.ts), Orbit look like Stephen's with Turdy standing in the middle, plus Shayne's Guide pieces in the same file (a "See what I'm building" offer with four chapters), so /brendon/guide/ dives through them and /brendon/simple/ shows the plain cards. What he builds: RivRyn, Websites, Phone agent, Avatar pages, with the one-question picker, links to Stephen's page and the HHS page, and Instagram (@brendonch17) as the main button. No personal phone or email shown. "brendon" is reserved in the builder so nobody else can take the name.
+- Fix along the way: hero names longer than eight letters a line (Curry-Hobbs) now shrink to fit on one line in all three looks instead of wrapping; Stephen's and Shayne's names are unchanged.
+- How: src/people/brendon.ts, src/App.tsx (PEOPLE), src/build/Builder.tsx (taken names), src/shared.tsx (nameFont) and the three templates. Built and checked at 390px in the phone lab (Orbit, Guide, Simple, plus Stephen/Shayne regression tops); Stephen's and Shayne's walk-in sheets only load on Netlify, so their people are blank in the local check, as before.
+- Credits: none. Preview only, nothing pushed or live yet.
 
 ## Dec 27, 11:32 AM Central: retry refused
 - Ask (Stephen): "Try again". Retried the realtor walk-in clip once: Higgsfield refused again with the same daily grace-period limit. Stopped, no further retries. Credits: 0 (balance 173.39).

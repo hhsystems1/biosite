@@ -2,6 +2,8 @@ import type { Topic } from "./ChatWidget";
 
 // What the monkey helper can answer. Keep answers short and true; anything else goes to a person.
 export const MONKEY = "/m/12576c8d-1a1a-461b-b966-f9d645ca25f5.webp";
+// Turdy is Brendon's helper avatar, the way the monkey is Stephen's.
+export const TURDY = "/media/hhs/turdy-head.webp";
 export const HHS_WHATSAPP = "https://wa.me/13612833333";
 
 // On the link-in-bio landing page: questions about the product.
@@ -23,4 +25,13 @@ export const STEPHEN_TOPICS: Topic[] = [
   { q: "RivRyn", words: ["rivryn", "crm", "leads", "follow"], a: "Every customer, lead and follow-up in one place, so nothing slips.", link: { label: "Open RivRyn", href: "https://core.helpinghandssystems.com" } },
   { q: "Solar", words: ["solar", "battery", "power", "bill"], a: "Solar and battery for homes and buildings, with nothing to pay upfront.", link: { label: "See the solar site", href: "https://helpinghandssystems.com/solar" } },
   { q: "Talk to Stephen", words: ["stephen", "person", "human", "talk", "call me", "price", "cost"], a: "Sure. What's your name and the best email or phone to reach you?", ask: true },
+];
+
+// On Brendon's page: the same questions as Stephen's, answered by Turdy, his helper.
+export const BRENDON_TOPICS: Topic[] = [
+  { q: "Websites", words: ["website", "site", "web"], a: "Sites that bring in customers, built around how your business really runs.", link: { label: "See sites we've built", href: "https://deploy-preview-39--hhsdemos.netlify.app/work/" } },
+  { q: "Phone agent", words: ["phone", "agent", "calls", "answer"], a: "It picks up when you can't, books the job and texts you the details. Want Brendon to show you how it would work for you?", ask: true },
+  { q: "RivRyn", words: ["rivryn", "crm", "leads", "follow"], a: "Every customer, lead and follow-up in one place, so nothing slips. Brendon is building it.", link: { label: "Open RivRyn", href: "https://core.helpinghandssystems.com" } },
+  { q: "Avatar pages", words: ["avatar", "bio", "link"], a: "A page like this one for the link in your bio, with you in the middle and a helper like me.", link: { label: "Build yours", href: "/" } },
+  { q: "Talk to Brendon", words: ["brendon", "person", "human", "talk", "call me", "price", "cost"], a: "Sure. What's your name and the best email or phone to reach you?", ask: true },
 ];

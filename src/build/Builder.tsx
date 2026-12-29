@@ -9,7 +9,7 @@ import { PALETTES, PLATFORMS, REACH, emptyDraft, loadDraft, saveDraft, shrinkIma
 // Everything saves on this device as you type. Built mobile first: on a phone you flip between
 // Edit and Preview; on a wide screen the phone sits beside the form.
 
-const TAKEN = new Set(["stephen", "shayne", "build", "thanks", "app", "media", "m", "r", "admin", "hhs"]);
+const TAKEN = new Set(["stephen", "shayne", "build", "thanks", "app", "media", "m", "r", "admin", "hhs", "brendon"]);
 const field = "mt-1.5 w-full rounded-[8px] bg-white/[.06] px-3.5 py-3 text-[16px] text-white placeholder:text-white/35 shadow-[inset_0_0_0_1px_rgba(255,255,255,.16)] outline-none focus:shadow-[inset_0_0_0_1.5px_#38bdf8]";
 
 // The Simple look's picture in the look picker: the real look, drawn small with Stephen's page.

@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { motion, useScroll, useTransform, useSpring } from "motion/react";
 import type { BioPage, Chapter } from "../types";
-import { Arrow, CONTACT_COLOR, MadeWith, PlatformIcon, Person, ext, personRatio, useLite } from "../shared";
+import { Arrow, CONTACT_COLOR, MadeWith, PlatformIcon, Person, ext, nameFont, personRatio, useLite } from "../shared";
 
 // GUIDE: the free thing comes first. The person stands in a beam of light under water, and the
 // page dives down through their guide one chapter at a time, then their products, then how to reach them.
@@ -30,8 +30,8 @@ function Hero({ p, lite }: { p: BioPage; lite: boolean }) {
   return (
     <section id="top" className="relative overflow-hidden pt-[clamp(18px,4vh,48px)]">
       <h1 className="pointer-events-none relative z-0 select-none text-center font-display font-black uppercase leading-[0.8]">
-        <span className="gname-a block text-[clamp(70px,20vw,230px)]">{p.first}</span>
-        <span className="gname-b block text-[clamp(70px,20vw,230px)]">{p.last}</span>
+        <span className="gname-a block" style={{ fontSize: nameFont(p, 20, 70, 230) }}>{p.first}</span>
+        <span className="gname-b block" style={{ fontSize: nameFont(p, 20, 70, 230) }}>{p.last}</span>
       </h1>
       {/* A cut-out stands in front of the name on purpose; a round photo or initials starts just below it so the last name reads. */}
       <div className={`relative z-[1] mx-auto ${p.walk || p.cutout ? "-mt-[clamp(110px,24vw,280px)]" : "-mt-[clamp(60px,calc(20.8vw-16px),106px)]"} h-[clamp(430px,112vw,660px)] w-full max-w-[720px]`}>

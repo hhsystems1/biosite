@@ -8,8 +8,8 @@ import { useEffect, useRef, useState } from "react";
 export type Topic = { q: string; words: string[]; a: string; link?: { label: string; href: string }; ask?: boolean };
 type Msg = { from: "bot" | "me"; text: string; link?: Topic["link"] };
 
-export default function ChatWidget({ name, avatar, greeting, topics, whatsapp, page, lite }: {
-  name: string; avatar: string; greeting: string; topics: Topic[]; whatsapp: string; page: string; lite: boolean;
+export default function ChatWidget({ name, avatar, greeting, topics, whatsapp, page, lite, accent = "#7dd3fc" }: {
+  name: string; avatar: string; greeting: string; topics: Topic[]; whatsapp: string; page: string; lite: boolean; accent?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([{ from: "bot", text: greeting }]);
@@ -100,7 +100,7 @@ export default function ChatWidget({ name, avatar, greeting, topics, whatsapp, p
     <>
       {!open && scrolled && (
         <button type="button" onClick={() => { setOpen(true); setTimeout(() => input.current?.focus(), 50); }}
-          aria-label="Ask me" className={`fixed right-4 z-50 flex items-center ${lift ? "bottom-[72px]" : "bottom-[92px]"} gap-2 rounded-full bg-[#0d1124]/90 p-1.5 sm:pr-4 text-[15px] font-semibold text-white shadow-[0_12px_40px_-10px_rgba(56,189,248,.7),inset_0_0_0_1px_rgba(125,211,252,.4)] backdrop-blur`}>
+          aria-label="Ask me" className={`fixed right-4 z-50 flex items-center ${lift ? "bottom-[72px]" : "bottom-[92px]"} gap-2 rounded-full bg-[#0d1124]/90 p-1.5 sm:pr-4 text-[15px] font-semibold text-white backdrop-blur`} style={{ boxShadow: `0 12px 40px -10px ${accent}b3, inset 0 0 0 1px ${accent}66` }}>
           <img src={avatar} alt="" className="h-11 w-11 rounded-full bg-[#141a33] object-contain" />
           <span className="max-sm:hidden" aria-hidden="true">Ask me</span>
         </button>
@@ -117,9 +117,9 @@ export default function ChatWidget({ name, avatar, greeting, topics, whatsapp, p
           <div className="flex-1 overflow-y-auto px-4 py-4" aria-live="polite">
             <div className="flex flex-col gap-2.5">
               {msgs.map((m, i) => (
-                <div key={i} className={`max-w-[85%] rounded-[16px] px-3.5 py-2.5 text-[15px] leading-snug ${m.from === "me" ? "self-end bg-sky-300 text-[#04060c]" : "self-start bg-white/[.07]"}`}>
+                <div key={i} className={`max-w-[85%] rounded-[16px] px-3.5 py-2.5 text-[15px] leading-snug ${m.from === "me" ? "self-end text-[#04060c]" : "self-start bg-white/[.07]"}`} style={m.from === "me" ? { background: accent } : undefined}>
                   {m.text}
-                  {m.link && <a href={m.link.href} className="mt-2 block font-semibold text-sky-300 underline underline-offset-4">{m.link.label}</a>}
+                  {m.link && <a href={m.link.href} className="mt-2 block font-semibold underline underline-offset-4" style={{ color: accent }}>{m.link.label}</a>}
                 </div>
               ))}
               {asking && !sent && (

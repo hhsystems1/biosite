@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { BioPage } from "../types";
-import { Arrow, CONTACT_COLOR, MadeWith, PlatformIcon, ext } from "../shared";
+import { Arrow, CONTACT_COLOR, MadeWith, PlatformIcon, ext, nameFont } from "../shared";
 
 // SIMPLE: the plain-and-fast look. A big photo with the name set bold across it, one main button,
 // then everything else as clean cards with a picture, a name and a line. No moving avatar, no
@@ -62,8 +62,8 @@ export default function Simple({ p }: { p: BioPage }) {
               : <div className="grid aspect-[4/5] w-full place-items-center font-display text-[120px] font-black uppercase text-white/25" style={{ background: "linear-gradient(160deg,var(--a2),#0b0e1a 70%)" }}>{(p.first[0] ?? "") + (p.last[0] ?? "")}</div>}
             <div aria-hidden="true" className={`absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent,rgba(5,7,13,.78)_42%,#05070d_92%)] ${p.standing ? "h-[44%]" : "h-[62%]"}`} />
             <h1 className="absolute inset-x-0 bottom-0 px-5 pb-4 font-display font-black uppercase leading-[0.82] [text-shadow:0_1px_3px_rgba(0,0,0,.35)] [text-wrap:balance]">
-              <span className="block text-[clamp(54px,17vw,88px)]">{p.first}</span>
-              <span className="s-name block text-[clamp(54px,17vw,88px)]">{p.last}</span>
+              <span className="block" style={{ fontSize: nameFont(p, 17, 54, 88) }}>{p.first}</span>
+              <span className="s-name block" style={{ fontSize: nameFont(p, 17, 54, 88) }}>{p.last}</span>
             </h1>
           </div>
           <p className="mt-5 text-[17px] leading-snug text-white/90 [text-wrap:pretty]">{p.tagline}</p>
