@@ -6,7 +6,6 @@ import { portrait, standing, walk } from "./brendon-media";
 // His picture (uploaded Dec 27), phone removed, waving and walking up like Stephen's:
 // the walk-in sheet plays once and holds the last frame; standing is that last frame. The offer chapters are Shayne's Guide piece,
 // so /brendon/guide/ dives through them. No personal phone or email is shown.
-const S = "/media/stephen/";
 const H = "/media/hhs/";
 export const brendon: BioPage = {
   slug: "brendon",
@@ -20,8 +19,8 @@ export const brendon: BioPage = {
   cutout: standing,
   standing,
   walk: { src: walk, n: 61, cols: 8, fw: 540, fh: 900, ms: 3800 },
-  contact: { kind: "instagram", label: "Message me on Instagram", detail: "@brendonch17", href: "https://www.instagram.com/brendonch17/" },
-  extra: [{ label: "Helping Hands Systems", href: "https://web.helpinghandssystems.com" }],
+  contact: { kind: "whatsapp", label: "Message us on WhatsApp", detail: "+1 361 283 3333", href: "https://wa.me/13612833333" },
+  extra: [{ label: "Message me on Instagram", href: "https://www.instagram.com/brendonch17/" }, { label: "Helping Hands Systems", href: "https://web.helpinghandssystems.com" }],
   offer: {
     kicker: "Start here",
     title: "See what I'm building",
@@ -29,7 +28,7 @@ export const brendon: BioPage = {
     cta: "Open RivRyn",
     href: "https://core.helpinghandssystems.com",
     chapters: [
-      { title: "Websites", line: "Sites that bring in customers, built around how your business really runs.", href: "https://deploy-preview-39--hhsdemos.netlify.app/work/" },
+      { title: "Websites", line: "Sites that bring in customers, built around how your business really runs.", href: "https://hhsdemos.netlify.app/" },
       { title: "Phone agent", line: "Picks up when you can't, books the job and texts you the details.", href: "https://web.helpinghandssystems.com" },
       { title: "RivRyn", line: "Every customer, lead and follow-up in one place, so nothing slips.", href: "https://core.helpinghandssystems.com" },
       { title: "Avatar pages", line: "A page like this one for the link in your bio, with you in the middle.", href: "/" },
@@ -37,10 +36,10 @@ export const brendon: BioPage = {
   },
   itemsTitle: "What I build",
   items: [
-    { id: "web", name: "Websites", line: "Sites that bring in customers, built around how your business really runs.", href: "https://deploy-preview-39--hhsdemos.netlify.app/work/", cta: "See sites we've built", image: S + "victory-work.webp", mark: S + "victory-work.webp", glow: "rgba(74,222,128,.75)" },
-    { id: "phone", name: "Phone agent", line: "Picks up when you can't, books the job and texts you the details.", href: "#chat", cta: "Ask Turdy about it", image: S + "front-office.webp", mark: H + "turdy-head.webp", glow: "rgba(74,222,128,.65)" },
-    { id: "rivryn", name: "RivRyn", line: "Every customer, lead and follow-up in one place, so nothing slips. I'm building it, with Sidekick in your pocket.", href: "https://core.helpinghandssystems.com", cta: "Open RivRyn", image: S + "rivryn.webp", fit: "contain", mark: S + "rivryn.webp", glow: "rgba(34,197,94,.8)" },
-    { id: "bio", name: "Avatar pages", line: "A page like this one for the link in your bio. Stephen's, Shayne's and mine are the first three.", href: "/", cta: "Build yours", image: "/media/posters/stephen-rec.webp", mark: H + "logo.webp", glow: "rgba(163,230,53,.6)" },
+    { id: "web", name: "Websites", line: "Sites that bring in customers, built around how your business really runs.", href: "https://hhsdemos.netlify.app/", cta: "See sites we've built", image: standing, mark: H + "logo.webp", glow: "rgba(74,222,128,.75)" },
+    { id: "phone", name: "Phone agent", line: "Picks up when you can't, books the job and texts you the details.", href: "#chat", cta: "Ask about it", image: H + "turdy.webp", mark: H + "turdy-head.webp", glow: "rgba(74,222,128,.65)" },
+    { id: "rivryn", name: "RivRyn", line: "Every customer, lead and follow-up in one place, so nothing slips. I'm building it, with Sidekick in your pocket.", href: "https://core.helpinghandssystems.com", cta: "Open RivRyn", image: H + "logo.webp", fit: "contain", mark: H + "logo.webp", glow: "rgba(34,197,94,.8)" },
+    { id: "bio", name: "Avatar pages", line: "A page like this one for the link in your bio. Mine is one of the first.", href: "/", cta: "Build yours", image: portrait, mark: H + "logo.webp", glow: "rgba(163,230,53,.6)" },
   ],
   quiz: {
     q: "What would help your business most right now?",
@@ -56,7 +55,7 @@ export const brendon: BioPage = {
     { platform: "X", handle: "@FIASH___", url: "https://www.x.com/FIASH___" },
   ],
   links: [
-    { label: "Sites we've built", note: "Demo sites for local businesses", href: "https://deploy-preview-39--hhsdemos.netlify.app/work/" },
+    { label: "Sites we've built", note: "Demo sites for local businesses", href: "https://hhsdemos.netlify.app/" },
     { label: "Helping Hands Systems", note: "web.helpinghandssystems.com", href: "https://web.helpinghandssystems.com" },
     { label: "Stephen Curry", note: "Founder's page", href: "/stephen/" },
   ],
