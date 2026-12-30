@@ -17,7 +17,7 @@ export function render(route: string) {
   let theme = "#04060c";
   if (r.kind === "page") {
     title = r.p.title; desc = r.p.description; image = r.p.portrait;
-    theme = r.look === "guide" ? "#06223a" : "#04060c";
+    theme = r.look === "guide" ? "#06223a" : r.look === "simple" ? "#05070d" : "#04060c";
     ld = r.p.kind === "business"
       ? { "@context": "https://schema.org", "@type": "Organization", name: r.p.business, description: r.p.tagline, address: { "@type": "PostalAddress", addressLocality: "Victoria", addressRegion: "TX", addressCountry: "US" }, sameAs: r.p.socials.map((s) => s.url) }
       : { "@context": "https://schema.org", "@type": "Person", name: `${r.p.first} ${r.p.last}`, description: r.p.tagline, worksFor: { "@type": "Organization", name: r.p.business }, homeLocation: r.p.town, sameAs: r.p.socials.map((s) => s.url) };

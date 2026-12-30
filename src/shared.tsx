@@ -20,6 +20,14 @@ export function useSize<T extends HTMLElement>(ref: React.RefObject<T>, init = {
   return s;
 }
 
+// Hero name size: the looks are drawn for names up to eight letters a line (Stephen, McCarthy).
+// A longer line (Curry-Hobbs) shrinks to fit on one line instead of wrapping under itself.
+export const nameFont = (p: BioPage, vw: number, min: number, max: number) => {
+  const len = Math.max(p.first.length, p.last.length);
+  const k = len > 8 ? 8 / len : 1;
+  return `clamp(${Math.round(min * k)}px, ${(vw * k).toFixed(2)}vw, ${Math.round(max * k)}px)`;
+};
+
 // Width-to-height of the person's frames, for the box that holds them.
 export const personRatio = (p: BioPage) => (p.walk ? p.walk.fw / p.walk.fh : p.cutout ? 0.36 : 1);
 
